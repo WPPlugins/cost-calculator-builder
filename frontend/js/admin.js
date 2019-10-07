@@ -43,6 +43,7 @@ $('.ccb-main-calc').each(function () {
                 nextButton: true,
                 settingsId: null,
                 hasAccess: false,
+                location_url: '',
                 showTools: false,
                 toolZIndex: false,
                 stmDisplay: false,
@@ -78,6 +79,10 @@ $('.ccb-main-calc').each(function () {
 
         created() {
             let vm = this;
+
+            let url = location.href;
+            vm.location_url = url.slice(0, url.indexOf('wp-admin'));
+
             vm.setOption();
             vm.editItem();
             vm.getListings().then(function (response) {
@@ -126,7 +131,7 @@ $('.ccb-main-calc').each(function () {
             checkAvailable() {
                 let vm = this;
                 vm.readyFields.forEach((value, index) => {
-                    if (typeof value === "undefined"|| !value.hasOwnProperty('_id')) {
+                    if (typeof value === "undefined" || !value.hasOwnProperty('_id')) {
                         vm.readyFields.splice(index, 1);
                     }
                 });
@@ -187,7 +192,7 @@ $('.ccb-main-calc').each(function () {
 
             getListings: function () {
                 let vm = this;
-                return vm.$http.post('/wp-json/cost-calc/v1/stm-listing/');
+                return vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/stm-listing/');
             },
 
             checkURI: function (parameterName) {
@@ -203,7 +208,7 @@ $('.ccb-main-calc').each(function () {
 
             sendForm: function (userEmail, subject, fields, ccb_recaptcha) {
                 let vm = this;
-                vm.$http.post('/wp-json/cost-calc/v1/send-form/', {
+                vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/send-form/', {
                     mainInfo: {
                         subject: subject,
                         userEmail: userEmail,
@@ -254,7 +259,7 @@ $('.ccb-main-calc').each(function () {
                         vm.payment.status = 'success';
                         vm.payment.message = 'Redirecting to PayPal';
 
-                        vm.$http.post('/wp-json/cost-calc/v1/ccb-paypal/', {
+                        vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/ccb-paypal/', {
                             item_name: item_name,
                             calcTotals: vm.formula,
                             paypal_info: data.paypal,
@@ -270,7 +275,7 @@ $('.ccb-main-calc').each(function () {
                                 vm.payment.status = result.error;
                             } else {
                                 data = data[0];
-                                vm.$http.post('/wp-json/cost-calc/v1/ccb-stripe/', {
+                                vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/ccb-stripe/', {
                                     item_name: item_name,
                                     calcTotals: vm.formula,
                                     stripe_info: data.stripe,
@@ -299,7 +304,7 @@ $('.ccb-main-calc').each(function () {
                 vm.extraInfo = [];
                 vm.extraInfo.push(id);
                 vm.extraInfo.push(vm.projectNameMain);
-                vm.$http.post('/wp-json/cost-calc/v1/save-settings/', {
+                vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/save-settings/', {
                     formula: temp,
                     settings: vm.settings,
                     extraInfo: vm.extraInfo,
@@ -452,7 +457,7 @@ $('.ccb-main-calc').each(function () {
                 let vm = this;
                 if (vm.checkURI('action') === 'edit' && vm.checkURI('id')) {
                     let id = vm.checkURI('id');
-                    vm.$http.post('/wp-json/cost-calc/v1/edit-listing/', {id: id}).then(function (response) {
+                    vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/edit-listing/', {id: id}).then(function (response) {
                         let data = response.body.message.field;
                         if (response.body.success) {
                             vm.access = true;
@@ -505,7 +510,7 @@ $('.ccb-main-calc').each(function () {
 
             setOption: function () {
                 let vm = this;
-                vm.$http.post('/wp-json/cost-calc/v1/get-styles/').then(function (response) {
+                vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/get-styles/').then(function (response) {
                     if (response.body.success) {
                         vm.load = true;
                         vm.styles = response.body.message;
@@ -599,7 +604,7 @@ $('.ccb-main-calc').each(function () {
 
             removeItem: function () {
                 let vm = this;
-                vm.$http.post('/wp-json/cost-calc/v1/remove-existing/', {
+                vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/remove-existing/', {
                     id: vm.removeId,
                 }).then(function (response) {
                     if (response.body.success) {
@@ -616,7 +621,7 @@ $('.ccb-main-calc').each(function () {
                 vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.boxShadow.replace(/inset/gi, ' ');
                 vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.inset + ' ' + vm.styles.containerStyles.boxShadow;
 
-                vm.$http.post('/wp-json/cost-calc/v1/save-styles/', {
+                vm.$http.post(vm.location_url + 'wp-json/cost-calc/v1/save-styles/', {
                     styles: vm.styles,
                 }).then(function () {
                     vm.stmCloseModal('.ccb-changes-saved');

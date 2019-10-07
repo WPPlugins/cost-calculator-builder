@@ -2527,15 +2527,15 @@ section.ccb-modal-section {
     transform: translateX(0);
 }
 
-#ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(101px);
 }
 
-#ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(202px);
 }
 
-#ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(303px);
 }
 
@@ -2590,9 +2590,9 @@ section.ccb-modal-section {
 }
 
 #ccb-form-radio:checked ~ #ccb-content #ccb-content-form,
+#ccb-woocommerce-radio:checked ~ #ccb-content #ccb-content-woocommerce,
 #ccb-stripe-radio:checked ~ #ccb-content #ccb-content-stripe,
 #ccb-paypal-radio:checked ~ #ccb-content #ccb-content-paypal,
-#ccb-woocommerce-radio:checked ~ #ccb-content #ccb-content-woocommerce,
 #ccb-recaptcha-radio:checked ~ #ccb-content #ccb-content-recaptcha {
     transform: translateY(0);
     opacity: 1;
@@ -2608,7 +2608,6 @@ section.ccb-modal-section {
 }
 
 /*checkboxes*/
-
 .ccb-available-form-fields-container {
     font-size: 13px;
     display: flex;
@@ -2700,7 +2699,6 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 }
 
 /*Access form*/
-
 .ccb-switch-form h1 {
     font-size: 1.2em;
     padding-left: 15px;
@@ -2768,7 +2766,6 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 #ccb-calc-wrap .ccb-zIndex {
     z-index: -1;
 }
-
 
 @media screen and (max-width: 1380px) {
     .ccb-calc-preview-wrapper {
@@ -2869,8 +2866,6 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 }
 
 /*import button*/
-
-
 #ccb-calc-wrap a.ccb-import-listing {
     border: 4px solid #3F3F3F;
     color: #3F3F3F;
@@ -2973,7 +2968,6 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 }
 
 /*lock*/
-
 .ccb-locked-section {
     padding: 0 40px;
     background-color: #fff;

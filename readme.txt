@@ -62,6 +62,9 @@ Demo sample XML file included in plugin archive.
 
 == Changelog ==
 
+= 1.0.3 =
+* Minor bug fixes.
+
 = 1.0.2 =
 * Refactoring.
 

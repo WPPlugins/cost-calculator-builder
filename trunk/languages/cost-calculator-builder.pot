@@ -1,0 +1,273 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Stylemix - Cost Calculator Builder\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-07-31 07:11+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.3.0; wp-5.2.2"
+
+#: backend/helpers/post_type/cost-calc.php:47
+#: backend/helpers/post_type/cost-calc.php:52
+#, php-format
+msgctxt " name"
+msgid "%s"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:9
+msgid "Actions"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:21
+msgid "Add"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:48
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#: backend/includes/admin/view/partials/modal.php:37
+msgid "Are you sure to delete this item?"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:90
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:174
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:224
+msgid "Background-Color"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:78
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:162
+msgid "Border"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:84
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:168
+msgid "Border-Radius"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:205
+msgid "Box-shadow"
+msgstr ""
+
+#: backend/includes/admin/view/partials/info.php:2
+#: backend/includes/admin/view/partials/info.php:14
+msgid "Calculator created"
+msgstr ""
+
+#. Description of the plugin
+msgid "Calculator for your website"
+msgstr ""
+
+#: backend/includes/admin/view/partials/info.php:6
+msgid "Calculator saved"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:57
+msgid "Cancel"
+msgstr ""
+
+#: backend/includes/admin/view/partials/info.php:22
+msgid "Changes saved"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:9
+msgid "Container"
+msgstr ""
+
+#: backend/includes/Controllers/STM_SettingsController.php:12
+#: backend/includes/Controllers/STM_SettingsController.php:13
+#: backend/includes/admin/view/main.php:12
+msgid "Cost Calculator"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-menu.php:4
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:44
+msgid "Create"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:1
+msgid "Create Cost Calculator"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-menu.php:11
+msgid "Custom"
+msgstr ""
+
+#: backend/includes/admin/view/main.php:34
+msgid "Customize Form"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:25
+msgid "DELETE"
+msgstr ""
+
+#: backend/includes/admin/view/partials/modal.php:40
+msgid "Delete"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:23
+msgid "EDIT"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:50
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-menu.php:7
+msgid "Existing"
+msgstr ""
+
+#: backend/includes/admin/view/main.php:28
+msgid "Existing Calculators"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:8
+msgid "Field"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:19
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:103
+msgid "Font-Color"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:29
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:113
+msgid "Font-Family"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:24
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:108
+msgid "Font-Size"
+msgstr ""
+
+#. URI of the plugin
+#. Author URI of the plugin
+msgid "https://stylemixthemes.com/"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:6
+msgid "ID"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:211
+msgid "Inset Box-Shadow"
+msgstr ""
+
+#: backend/includes/admin/view/partials/info.php:18
+msgid "Item deleted"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:7
+msgid "Label"
+msgstr ""
+
+#: backend/includes/admin/view/main.php:4
+msgid "Loading"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:72
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:156
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:193
+msgid "Margin"
+msgstr ""
+
+#: backend/includes/admin/view/partials/info.php:10
+msgid "Name field is empty"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:49
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:56
+#, php-format
+msgid "No %s found in Trash."
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:55
+#, php-format
+msgid "No %s found."
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:66
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:150
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:199
+msgid "Padding"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:54
+#, php-format
+msgid "Parent %s:"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:45
+msgctxt "post type singular name"
+msgid "Calc"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:5
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:7
+msgid "Project Name"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:15
+msgid "Project Name:"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:51
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:240
+msgid "Save"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:53
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:8
+msgid "Short Code"
+msgstr ""
+
+#. Name of the plugin
+msgid "Stylemix - Cost Calculator Builder"
+msgstr ""
+
+#. Author of the plugin
+msgid "StylemixThemes"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:60
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:144
+msgid "Text-shadow"
+msgstr ""
+
+#: backend/helpers/post_type/cost-calc.php:51
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:43
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:127
+msgid "Weight/Style"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:188
+msgid "Width"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:35
+msgid ""
+"You can select one of provided signs in order to change calculation logic:"
+msgstr ""
