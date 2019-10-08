@@ -55,7 +55,7 @@ class STM_EnqueueController
             wp_enqueue_script('ccb-vue-free-main-settings', plugins_url('/frontend/js/components/free-main-settings.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-form', plugins_url('/frontend/js/form.js', STM_CALCULATE), array('ccb-free-vue', 'ccb-vue-resource'), time(), true);
             wp_enqueue_script('ccb-bundle', plugins_url('/frontend/dist/bundle.js', STM_CALCULATE), array('ccb-free-vue', 'ccb-vue-resource'), time(), true);
-
+            wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl') ));
             do_action('ccb-pro-add-admin-scripts');
             if (empty(get_option("permalink_structure"))) {
                 wp_enqueue_script('ccb-permalink', plugins_url('/frontend/js/permalink.js', STM_CALCULATE), array('ccb-free-vue', 'ccb-vue-resource'), time(), true);

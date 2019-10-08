@@ -62,6 +62,9 @@ Demo sample XML file included in plugin archive.
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed problem with subdomain/subfolder websites.
+
 = 1.0.3 =
 * Minor bug fixes.
 

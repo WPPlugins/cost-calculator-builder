@@ -35,7 +35,7 @@ Vue.component('cost-drop-down', {
             let readyOptions = '<optgroup label="' + this.label + '">';
 
             for (let optionCount in options) {
-                let value = parseInt(options[optionCount].optionValue) ? parseInt(options[optionCount].optionValue) : 0;
+                let value = parseInt(options[optionCount].optionValue) ? options[optionCount].optionValue : 0;
                 readyOptions += `<option value="` + value + `" :class="classes">` + options[optionCount].optionText + `</option>`
             }
 

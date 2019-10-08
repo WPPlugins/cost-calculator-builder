@@ -10,7 +10,6 @@ class STM_Rest_Api
 
     public function stm_init()
     {
-
         $this->callbacks = new STM_Rest_Api_Callbacks();
 
         add_action('rest_api_init', array($this, 'stm_get_review'));

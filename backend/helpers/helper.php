@@ -56,6 +56,7 @@ function stm_sanitize_extra($data)
 
 function stm_calc_short_code($atts)
 {
+
     wp_enqueue_script("jquery");
     wp_enqueue_script('ccb-vue', plugins_url('/frontend/js/libs/vue.min.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vuex', plugins_url('/frontend/js/libs/vuex.js', STM_CALCULATE));
@@ -77,6 +78,7 @@ function stm_calc_short_code($atts)
     wp_enqueue_script('ccb-form', plugins_url('/frontend/js/form.js', STM_CALCULATE), array('ccb-vue', 'ccb-vue-resource'), time(), true);
     wp_enqueue_script('ccb-bundle', plugins_url('/frontend/dist/bundle.js', STM_CALCULATE), array('ccb-vue', 'ccb-vue-resource'), time(), true);
 
+    wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl') ));
     do_action('ccb-pro-enqueue-front-scripts');
 
 
@@ -261,7 +263,6 @@ function stm_calc_short_code($atts)
         } else {
             $temp1 .= '</div></div></div></div></div>';
         }
-
 
         return $temp1;
     }
