@@ -41,19 +41,19 @@ class STM_COST_CALC_POST
     {
         $admin_bar_name = (!empty($admin_bar_name)) ? $admin_bar_name : $plural;
         return array(
-            'name'               => _x(sprintf('%s', $plural), 'post type general name', 'cost-calculator-builder-pro'),
-            'singular_name'      => sprintf(_x('Calc', 'post type singular name', 'cost-calculator-builder-pro'), $singular),
-            'menu_name'          => _x(sprintf('%s', $plural), 'admin menu', 'cost-calculator-builder-pro'),
-            'name_admin_bar'     => sprintf(_x('%s', 'Admin bar ' . $singular . ' name', 'cost-calculator-builder-pro'), $admin_bar_name),
-            'add_new_item'       => sprintf(__('Add New %s', 'cost-calculator-builder-pro'), $singular),
-            'new_item'           => sprintf(__('New %s', 'cost-calculator-builder-pro'), $singular),
-            'edit_item'          => sprintf(__('Edit %s', 'cost-calculator-builder-pro'), $singular),
-            'view_item'          => sprintf(__('View %s', 'cost-calculator-builder-pro'), $singular),
-            'all_items'          => sprintf(_x('%s', 'Admin bar ' . $singular . ' name', 'cost-calculator-builder-pro'), $admin_bar_name),
-            'search_items'       => sprintf(__('Search %s', 'cost-calculator-builder-pro'), $plural),
-            'parent_item_colon'  => sprintf(__('Parent %s:', 'cost-calculator-builder-pro'), $plural),
-            'not_found'          => sprintf(__('No %s found.', 'cost-calculator-builder-pro'), $plural),
-            'not_found_in_trash' => sprintf(__('No %s found in Trash.', 'cost-calculator-builder-pro'), $plural),
+            'name'               => _x(sprintf('%s', $plural), 'post type general name', 'cost-calculator-builder'),
+            'singular_name'      => sprintf(_x('Calc', 'post type singular name', 'cost-calculator-builder'), $singular),
+            'menu_name'          => _x(sprintf('%s', $plural), 'admin menu', 'cost-calculator-builder'),
+            'name_admin_bar'     => sprintf(_x('%s', 'Admin bar ' . $singular . ' name', 'cost-calculator-builder'), $admin_bar_name),
+            'add_new_item'       => sprintf(__('Add New %s', 'cost-calculator-builder'), $singular),
+            'new_item'           => sprintf(__('New %s', 'cost-calculator-builder'), $singular),
+            'edit_item'          => sprintf(__('Edit %s', 'cost-calculator-builder'), $singular),
+            'view_item'          => sprintf(__('View %s', 'cost-calculator-builder'), $singular),
+            'all_items'          => sprintf(_x('%s', 'Admin bar ' . $singular . ' name', 'cost-calculator-builder'), $admin_bar_name),
+            'search_items'       => sprintf(__('Search %s', 'cost-calculator-builder'), $plural),
+            'parent_item_colon'  => sprintf(__('Parent %s:', 'cost-calculator-builder'), $plural),
+            'not_found'          => sprintf(__('No %s found.', 'cost-calculator-builder'), $plural),
+            'not_found_in_trash' => sprintf(__('No %s found in Trash.', 'cost-calculator-builder'), $plural),
         );
     }
 

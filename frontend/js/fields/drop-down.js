@@ -23,6 +23,7 @@ Vue.component('drop-down-field', {
             return {
                 label: '',
                 _id: null,
+                default: '',
                 _event: 'change',
                 type: 'Drop Down',
                 additionalStyles: '',
@@ -37,6 +38,7 @@ Vue.component('drop-down-field', {
                 ],
             };
         },
+
         addOption: function () {
             this.dropField.options.push({optionValue: '', optionText: ''});
         },
@@ -45,7 +47,7 @@ Vue.component('drop-down-field', {
     template: ` <div class="ccb-modal-view" data-id="2">
                     <div class="ccb-modal-row">
                         <h4 class="ccb-title">
-                            <i v-bind:class="dropField.icon"></i>
+                           <i v-bind:class="dropField.icon"></i>
                            {{dropField.type}}
                         </h4>
                         <div class="ccb-input-group ccb-input-group-icon">
@@ -53,7 +55,13 @@ Vue.component('drop-down-field', {
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
                     </div>
-                
+                    <div class="ccb-input-group ccb-input-group-icon" v-if="dropField.hasOwnProperty('default')"> 
+                        <select v-model="dropField.default">
+                            <option value="">Select a default value</option>
+                            <option v-for="(value, index) in dropField.options" :key="index" :value="value.optionValue">{{value.optionValue}}</option>
+                        </select>
+                        <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                    </div>
                     <div class="ccb-modal-row">
                         <div id="ccb-add-option" class="ccb-col-half">
                             <h4>Add Option</h4>

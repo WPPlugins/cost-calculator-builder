@@ -3,10 +3,10 @@
         <table class="ccb-calc-listing-table" cellpadding="0" cellspacing="0" border="0">
             <thead>
             <tr>
-                <th><?php echo __("ID", "cost-calculator-builder-pro"); ?></th>
-                <th><?php echo __("Project Name", "cost-calculator-builder-pro"); ?></th>
-                <th><?php echo __("Short Code", "cost-calculator-builder-pro"); ?></th>
-                <th><?php echo __("Actions", "cost-calculator-builder-pro"); ?></th>
+                <th><?php echo __("ID", "cost-calculator-builder"); ?></th>
+                <th><?php echo __("Project Name", "cost-calculator-builder"); ?></th>
+                <th><?php echo __("Short Code", "cost-calculator-builder"); ?></th>
+                <th><?php echo __("Actions", "cost-calculator-builder"); ?></th>
             </tr>
             </thead>
         </table>
@@ -20,17 +20,17 @@
                 <td>[stm-calc id="{{item.id}}"]</td>
                 <td>
                     <a class="ccb-listing-buttons ccb-green"
-                       :href="'/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + item.id">
+                       :href="location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + item.id">
                         <div class="circle">
                             <span class="ccb-icon ccb-arrow"></span>
                         </div>
-                        <p class="button-text"><?php echo __("Edit", "cost-calculator-builder-pro"); ?></p>
+                        <p class="button-text"><?php echo __("Edit", "cost-calculator-builder"); ?></p>
                     </a>
                     <a class="ccb-listing-buttons ccb-red" @click.prevent="removeFromListing(item.id, index)" href="#listing-delete-modal" rel="modal:open">
                         <div class="circle">
                             <span class="ccb-icon ccb-arrow"></span>
                         </div>
-                        <p class="button-text"><?php echo __("Delete", "cost-calculator-builder-pro"); ?></p>
+                        <p class="button-text"><?php echo __("Delete", "cost-calculator-builder"); ?></p>
                     </a>
 
                 </td>
@@ -40,6 +40,6 @@
         </table>
     </div>
     <div v-if="!listings.length">
-        <p class="ccb-no-posts"><?php echo __('There are no listings yet', 'cost-calculator-builder-pro') ?></p>
+        <p class="ccb-no-posts"><?php echo __('There are no listings yet', 'cost-calculator-builder') ?></p>
     </div>
 </section>

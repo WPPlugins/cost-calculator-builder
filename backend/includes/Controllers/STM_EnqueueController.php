@@ -11,11 +11,11 @@ class STM_EnqueueController
         $page = !empty($_GET['page']) ? sanitize_text_field($_GET['page']) : null;
 
         if ($page && $page === 'cost_calculator_builder') {
-
+            $v = CALC_VERSION;
             wp_enqueue_script("jquery");
-            wp_enqueue_style('ccb-admin', plugins_url('/frontend/css/admin.css', STM_CALCULATE));
+            wp_enqueue_style('ccb-admin', plugins_url('/frontend/css/admin.css', STM_CALCULATE), [], $v);
+            wp_enqueue_style('ccb-calc-form', plugins_url('/frontend/css/calc-form.css', STM_CALCULATE), []);
             wp_enqueue_script('ccb-free-vue', plugins_url('/frontend/js/libs/vue.min.js', STM_CALCULATE), array(), time(), true);
-            wp_enqueue_style('ccb-calc-form', plugins_url('/frontend/css/calc-form.css', STM_CALCULATE));
             wp_enqueue_style('ccb-modal-css', plugins_url('/frontend/css/modal.min.css', STM_CALCULATE));
             wp_enqueue_script('ccb-modal-js', plugins_url('/frontend/js/libs/modal.min.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_style('ccb-bootstrap', plugins_url('/frontend/css/bootstrap.min.css', STM_CALCULATE));
@@ -24,7 +24,6 @@ class STM_EnqueueController
 
             wp_enqueue_script('ccb-date', plugins_url('/frontend/js/libs/vue2-datepicker.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-resource', plugins_url('/frontend/js/libs/vue-resource.min.js', STM_CALCULATE), array(), time(), true);
-            wp_enqueue_script('ccb-vue-form-field', plugins_url('/frontend/js/components/form-field.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-stm-show-preview', plugins_url('/frontend/js/components/stm-show-preview.js', STM_CALCULATE), array(), time(), true);
 
             wp_enqueue_script('ccb-vue-html', plugins_url('/frontend/dist/html.js', STM_CALCULATE), array(), time(), true);

@@ -1,7 +1,7 @@
 <div class="ccb-main-calc">
     <div class="ccb-preloader-container" v-if="preloader">
         <div class="inner-loader">
-            <span class="text-loader"><?php echo __('Loading', 'cost-calculator-builder-pro') ?></span>
+            <span class="text-loader"><?php echo __('Loading', 'cost-calculator-builder') ?></span>
         </div>
     </div>
     <div class="ccb-wrapper" :class="{showContent : !preloader}">
@@ -31,11 +31,11 @@
                                             $template = '<div class="export_and_import_wrapper">
                                                             <div class="ccb-export-import-wrapper">
                                                                 <div class="listing-install-wrapper">
-                                                                    <a class="ccb-circle-export" href="/wp-admin/admin.php?import=wordpress" target="_blank">
+                                                                    <a class="ccb-circle-export" :href="location_url + \'/wp-admin/admin.php?import=wordpress\'" target="_blank">
                                                                         <i class="fas fa-download"></i>
                                                                     </a>
                                                                     <span class="ccb-install-button">
-                                                                    ' . __("Import Calculators", "cost-calculator-builder-pro") . '
+                                                                    ' . __("Import Calculators", "cost-calculator-builder") . '
                                                                     </span>
                                                                 </div>
                                                                 <div class="listing-install-wrapper">
@@ -43,8 +43,8 @@
                                                                         <i class="fas fa-upload"></i>
                                                                     </a>
                                                                     <a href="https://stylemixthemes.com/plugins/cost-calculator-builder-pro/" id="export_description">
-                                                                        <span>This feature is part of</span>
-                                                                        <span>Premium Add-on</span>
+                                                                        <span>'. __('This feature is part of', 'cost-calculator-builder') .'</span>
+                                                                        <span>'. __('Premium Add-on', 'cost-calculator-builder') .'</span>
                                                                     </a>
                                                                 </div>
                                                              </div>
@@ -55,13 +55,13 @@
                                             ?>
                                         </div>
                                         <?php
-                                        require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/listing-page.php';
+                                         require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/listing-page.php';
                                         ?>
                                     </li>
                                     <li class="ccb-content ccb-tab-custom ccb-tab-custom-for-pos ccb-list">
-                                        <h1><?php echo __("Customize Form", "cost-calculator-builder-pro"); ?></h1>
-                                        <?
-                                        require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/custom-page.php';
+                                        <h1><?php echo __("Customize Form", "cost-calculator-builder"); ?></h1>
+                                        <?php
+                                          require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/custom-page.php';
                                         ?>
 
                                     </li>

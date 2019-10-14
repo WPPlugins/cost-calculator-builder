@@ -24,6 +24,7 @@ Vue.component('quantity-field', {
                 unit: 1,
                 label: '',
                 _id:  null,
+                default: '',
                 placeholder: '',
                 _event: 'keyup',
                 type: 'Quantity',
@@ -49,6 +50,10 @@ Vue.component('quantity-field', {
                         <div class="ccb-input-group ccb-input-group-icon">
                             <input type="text" placeholder="Placeholder" v-model="quantityField.placeholder" />
                             <div class="ccb-input-icon"><i class="fas fa-ellipsis-h"></i></div>
+                        </div>
+                        <div class="ccb-input-group ccb-input-group-icon" v-if="quantityField.hasOwnProperty('default')">
+                            <input type="text" placeholder="Default Value" v-model="quantityField.default" />
+                            <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                         </div>
                         <div class="ccb-input-group ccb-input-group-icon">
                             <input type="number" placeholder="Add A Unit" v-model="quantityField.unit" />

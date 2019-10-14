@@ -24,6 +24,7 @@ Vue.component('range-field', {
                 step: 1,
                 unit: 1,
                 label: '',
+                default: '',
                 _id:  null,
                 minValue: 0,
                 maxValue: 100,
@@ -62,7 +63,11 @@ Vue.component('range-field', {
                             <input type="number" placeholder="Step" class="ccb-num" v-model="rangeField.step"/>
                             <div class="ccb-input-icon"><i class="far fa-signal"></i></div>
                         </div>
-                         <div class="ccb-input-group ccb-input-group-icon ccb-num">
+                        <div class="ccb-input-group ccb-input-group-icon" v-if="rangeField.hasOwnProperty('default')">
+                            <input type="text" placeholder="Default Value" v-model="rangeField.default" />
+                            <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
+                        </div>
+                        <div class="ccb-input-group ccb-input-group-icon ccb-num">
                             <input type="number" placeholder="Add A Unit" class="ccb-num" v-model="rangeField.unit"/>
                             <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                         </div>

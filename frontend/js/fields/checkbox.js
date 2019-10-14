@@ -1,5 +1,5 @@
 Vue.component('checkbox-field', {
-    props: ['field', 'id', 'order', 'index'],
+    props: ['field', 'id', 'order', 'index', 'default'],
     data: function () {
         return {
             btnMsg: 'Add',
@@ -23,6 +23,7 @@ Vue.component('checkbox-field', {
             return {
                 _id: null,
                 label: '',
+                default: '',
                 _event: 'change',
                 type: 'Checkbox',
                 additionalStyles: '',
@@ -37,7 +38,6 @@ Vue.component('checkbox-field', {
                 ],
             };
         },
-
         addOption: function () {
             this.checkboxField.options.push({optionText: '', optionValue: '',});
         },
@@ -54,7 +54,13 @@ Vue.component('checkbox-field', {
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
                     </div>
-                
+                    <div class="ccb-input-group ccb-input-group-icon" v-if="checkboxField.hasOwnProperty('default')">
+                        <select v-model="checkboxField.default">
+                            <option value="">Select a default value</option>
+                            <option v-for="(value, index) in checkboxField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
+                        </select>
+                        <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                    </div>
                     <div class="ccb-modal-row">
                         <div id="ccb-add-option" class="ccb-col-half">
                             <h4>Add Checkbox</h4>
@@ -63,7 +69,7 @@ Vue.component('checkbox-field', {
                             </div>
                         </div>
                     </div>
-                
+                   
                     <div class="ccb-options">
                         <div class="ccb-item">
                             <template v-for="(option, index) in checkboxField.options">

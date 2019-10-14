@@ -23,6 +23,7 @@ Vue.component('radio-button', {
             return {
                 label: '',
                 _id: null,
+                default: '',
                 onValue: null,
                 _event: 'change',
                 _tag: 'cost-radio',
@@ -54,6 +55,14 @@ Vue.component('radio-button', {
                             <input type="text" placeholder="Label" v-model="radioField.label"/>
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
+                    </div>
+                    
+                    <div class="ccb-input-group ccb-input-group-icon" v-if="radioField.hasOwnProperty('default')">
+                        <select v-model="radioField.default">
+                            <option value="">Select a default value</option>
+                            <option v-for="(value, index) in radioField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
+                        </select>
+                        <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                     </div>
                     
                     <div class="ccb-modal-row">

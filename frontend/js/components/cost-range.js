@@ -1,5 +1,5 @@
 Vue.component('cost-range', {
-    props: ['args', 'id', 'labels', 'fields', 'total'],
+    props: ['args', 'id', 'labels', 'total'],
     data: function () {
         return {
             unit: 1,
@@ -14,14 +14,19 @@ Vue.component('cost-range', {
     },
 
     created() {
-        if (this.args) {
-            this.alias = this.args.alias;
-            this.classes = this.args.additionalStyles;
-            this.label = this.args.label ? this.args.label : '';
-            this.unit = parseInt(this.args.unit) ? parseInt(this.args.unit) : 1;
-            this.step = parseInt(this.args.step) ? parseInt(this.args.step) : 100;
-            this.minValue = parseInt(this.args.minValue) ? parseInt(this.args.minValue) : 0;
-            this.maxValue = parseInt(this.args.maxValue) ? parseInt(this.args.maxValue) : 100;
+        let vm = this;
+        if (vm.args) {
+            vm.alias = vm.args.alias;
+            vm.classes = vm.args.additionalStyles;
+            vm.label = vm.args.label ? vm.args.label : '';
+            vm.unit = parseInt(vm.args.unit) ? parseInt(vm.args.unit) : 1;
+            vm.step = parseInt(vm.args.step) ? parseInt(vm.args.step) : 100;
+            vm.minValue = parseInt(vm.args.minValue) ? parseInt(vm.args.minValue) : 0;
+            vm.maxValue = parseInt(vm.args.maxValue) ? parseInt(vm.args.maxValue) : 100;
+
+            let defVal = parseFloat(vm.args.default) ? parseFloat(vm.args.default) : vm.rangeValue;
+            defVal = defVal > vm.maxValue || defVal < vm.minValue ? vm.rangeValue : defVal;
+            vm.rangeValue = defVal;
         }
     },
 

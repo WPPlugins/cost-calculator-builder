@@ -4,7 +4,7 @@
                 </template>';
 
     $main_settings_template = '<template v-else-if="modalField === \'main-settings\'">
-                                   <free-main-settings v-on:click="closeModal"></free-main-settings>
+                                   <free-main-settings v-on:set-settings="setSettings" v-bind:products="wcProducts" v-bind:forms="contactForms" v-bind:field="settings[settingsId]" v-bind:id="settingsId"></free-main-settings>
                                </template>'
 ?>
 
@@ -61,6 +61,6 @@
 </div>
 
 <div id="listing-delete-modal" class="modal">
-    <p><?php echo __('Are you sure to delete this item?', 'cost-calculator-builder-pro') ?></p>
-    <a href="#" rel="modal:close" v-on:click.prevent="removeItem"><?php echo __('Delete', 'cost-calculator-builder-pro') ?></a>
+    <p><?php echo __('Are you sure to delete this item?', 'cost-calculator-builder') ?></p>
+    <a href="#" rel="modal:close" v-on:click.prevent="removeItem"><?php echo __('Delete', 'cost-calculator-builder') ?></a>
 </div>

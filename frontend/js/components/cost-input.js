@@ -1,5 +1,5 @@
 Vue.component('cost-input', {
-    props: ['args', 'id', 'labels', 'fields'],
+    props: ['args', 'id', 'labels'],
     data: function () {
         return {
             type: '',
@@ -24,7 +24,7 @@ Vue.component('cost-input', {
     template: ` 
                 <div class="ccb-inner-wrapper">
                     <label  :style="labels" :for="id_for_label">{{label}}:</label>
-                    <input :type="type" :placeholder="placeholder"  :class="classes" :style="fields" :id="id_for_label" v-model="inputValue">
+                    <input :type="type" :placeholder="placeholder"  :class="classes" :id="id_for_label" v-model="inputValue">
                 </div>
               `,
 });

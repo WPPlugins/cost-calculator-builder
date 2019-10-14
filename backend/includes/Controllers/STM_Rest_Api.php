@@ -19,7 +19,7 @@ class STM_Rest_Api
         add_action('rest_api_init', array($this, 'stm_save_styles'));
         add_action('rest_api_init', array($this, 'stm_save_settings'));
         add_action('rest_api_init', array($this, 'stm_edit_existing'));
-        add_action('rest_api_init', array($this, 'stm_show_cost_calc'));
+        add_action('rest_api_init', array($this, 'stm_auto_cost_calc'));
         add_action('rest_api_init', array($this, 'stm_remove_existing'));
     }
 
@@ -65,10 +65,10 @@ class STM_Rest_Api
         ));
     }
 
-    public function stm_show_cost_calc()
+    public function stm_auto_cost_calc()
     {
-        register_rest_route('cost-calc/v1', '/view-calc/(?P<id>\d+)', array('methods' => WP_REST_Server::READABLE,
-            'callback' => array($this->callbacks, 'stm_view_calc'),
+        register_rest_route('cost-calc/v1', '/auto-calc/', array('methods' => WP_REST_Server::CREATABLE,
+            'callback' => array($this->callbacks, 'stm_auto_calc'),
         ));
     }
 

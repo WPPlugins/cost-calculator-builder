@@ -73,11 +73,15 @@ class STM_Rest_Api_Callbacks
         wp_send_json(['success' => true, 'message' => ['main' => $main, 'forms' => $forms, 'products' => $all_products]]);
     }
 
-    public function stm_view_calc($data)
+    public function stm_auto_calc($data)
     {
         $post = get_post_meta($data['id']);
         if (!empty($post)) {
             $post['stm-fields'] = unserialize($post['stm-fields'][0]);
+            foreach ($post['stm-formula'] as $key => $value){
+                $post['stm-formula'] = unserialize($value);
+            }
+
             wp_send_json(['success' => true, 'message' => $post]);
         }
         wp_send_json(['success' => false, 'message' => 'post not found']);

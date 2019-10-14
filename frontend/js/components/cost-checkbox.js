@@ -1,5 +1,5 @@
 Vue.component('cost-checkbox',{
-   props:['args', 'total', 'id', 'labels', 'fields'],
+   props:['args', 'total', 'id', 'labels'],
    data:function(){
        return {
            label: '',
@@ -17,6 +17,9 @@ Vue.component('cost-checkbox',{
             this.classes = this.args.additionalStyles;
             this.label = this.args.label ? this.args.label : '';
             this.checkboxes = this.args.options  ? this.args.options : '';
+            if(this.args.default && parseFloat(this.args.default)){
+                this.checkboxValue.push(parseFloat(this.args.default));
+            }
         }
     },
 

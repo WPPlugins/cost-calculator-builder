@@ -87,6 +87,7 @@ $('.ccb-main-calc').each(function () {
                     vm.wcProducts = response.body.message.products;
                 }
             });
+            vm.stmAutoCalc();
         },
 
         computed: {
@@ -122,7 +123,6 @@ $('.ccb-main-calc').each(function () {
         },
 
         methods: {
-
             checkAvailable() {
                 let vm = this;
                 vm.readyFields.forEach((value, index) => {
@@ -236,10 +236,9 @@ $('.ccb-main-calc').each(function () {
                     },
                     success: function (data) {
                         if (data.status) {
+                            data.page = data.page ? data.page : '';
                             vm.isActive = false;
                             window.location.href = data.page;
-                        } else {
-                            //
                         }
                     }
                 });
@@ -541,7 +540,30 @@ $('.ccb-main-calc').each(function () {
 
             stmCancel: function () {
                 let vm = this;
-                window.location.replace(vm.location_url+ 'wp-admin/admin.php?page=cost_calculator_builder&action=listing');
+                window.location.replace(vm.location_url+ '/wp-admin/admin.php?page=cost_calculator_builder&action=listing');
+            },
+
+            stmAutoCalc: function(){
+                let vm = this;
+                if(typeof stmCalculate !== 'undefined' && stmCalculate.hasOwnProperty('id')) {
+                    let currentId = stmCalculate.id;
+                    vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/auto-calc/', {
+                        id: currentId,
+                    }).then(function (response) {
+                        if(response.body.success){
+                            let fields = response.body.message;
+                            let formula = fields['stm-formula'];
+                            if(fields['stm-fields']){
+                                fields['stm-fields'].forEach(function (elem, index) {
+                                    let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
+                                    if(elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker'){
+                                        vm.stmToCalculate(elem.default, formula, index, elem.alias, unit);
+                                    }
+                                });
+                            }
+                        }
+                    });
+                }
             },
 
             stmToCalculate(value, mainFormula, id, alias, unit = 1) {
@@ -557,7 +579,7 @@ $('.ccb-main-calc').each(function () {
                     for (let j in value) {
                         total += parseFloat(value[j]);
                     }
-                    vm.calcTotal[id] = {value: total.toFixed(2), alias: alias};
+                    vm.calcTotal[id] = {value: total, alias: alias};
                 }
 
                 _formula.forEach(function (item) {
@@ -613,7 +635,6 @@ $('.ccb-main-calc').each(function () {
             changeStyles: function () {
                 let vm = this;
                 vm.styles.labelStyles.fontSize = parseInt(vm.styles.labelStyles.fontSize) + 'px';
-                vm.styles.fieldStyles.fontSize = parseInt(vm.styles.fieldStyles.fontSize) + 'px';
                 vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.boxShadow.replace(/inset/gi, ' ');
                 vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.inset + ' ' + vm.styles.containerStyles.boxShadow;
 

@@ -10,7 +10,6 @@ Vue.component('total-field', {
         resetValue: function () {
             return {
                 _id: null,
-                symbol: '',
                 type: 'Total',
                 _tag: 'cost-total',
                 costCalcFormula: '',
@@ -97,10 +96,6 @@ Vue.component('total-field', {
                             <span class="formula-title" title="Math.ceil(x) returns the value of x rounded up to its nearest integer:" v-on:click="insertAtCursor('Math.ceil(')">ceil</span>
                             <span class="formula-title" title="Math.floor(x) returns the value of x rounded down to its nearest integer:" v-on:click="insertAtCursor('Math.floor(')">floor</span>
                         </div>
-                    </div>
-                    <div class="ccb-input-group ccb-input-group-icon">
-                        <input type="text" placeholder="Currency Symbol" v-model="totalField.symbol" />
-                        <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                     </div>
                     <div class="ccb-additional-classes">
                         <div class="ccb-modal-row">

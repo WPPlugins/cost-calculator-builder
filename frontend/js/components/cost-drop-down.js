@@ -1,7 +1,7 @@
 $ = jQuery;
 
 Vue.component('cost-drop-down', {
-    props: ['args', 'total', 'id', 'labels', 'fields'],
+    props: ['args', 'total', 'id', 'labels'],
     data: function () {
         return {
             alias: '',
@@ -18,7 +18,7 @@ Vue.component('cost-drop-down', {
             this.classes = this.args.additionalStyles;
             this.label = this.args.label ? this.args.label : '';
             this.options = this.args.options ? this.getOptions(this.args.options) : '';
-
+            this.selectValue = this.args.default && parseFloat(this.args.default) ? parseFloat(this.args.default) : '';
             this.label_id += '_' + this.id;
         }
     },
@@ -54,7 +54,7 @@ Vue.component('cost-drop-down', {
 
     template: ` <div class="ccb-inner-wrapper">
                     <label :style="labels" :f1or="label_id">{{label}}:</label>
-                    <select :id="label_id" :style="fields" v-model="selectValue" v-on:change="$emit(\'change\', selectValue, total, id, alias)" v-html="options"></select>
+                    <select :id="label_id" v-model="selectValue" v-on:change="$emit(\'change\', selectValue, total, id, alias)" v-html="options"></select>
                 </div>
               `,
 });

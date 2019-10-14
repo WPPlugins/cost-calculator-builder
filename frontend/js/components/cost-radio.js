@@ -1,5 +1,5 @@
 Vue.component('cost-radio',{
-    props: ['args', 'total', 'id', 'styles', 'labels', 'fields'],
+    props: ['args', 'total', 'id', 'styles', 'labels'],
 
     data:function () {
         return {
@@ -13,11 +13,13 @@ Vue.component('cost-radio',{
     },
 
     created(){
-        if(this.args){
-            this.alias = this.args.alias;
-            this.classes = this.args.additionalStyles;
-            this.label = this.args.label ? this.args.label : '';
-            this.radioButtons = this.args.options ? this.args.options : [];
+        let vm = this;
+        if(vm.args){
+            vm.alias = vm.args.alias;
+            vm.classes = vm.args.additionalStyles;
+            vm.label = vm.args.label ? vm.args.label : '';
+            vm.radioButtons = vm.args.options ? vm.args.options : [];
+            vm.radioValue = this.args.default && parseFloat(this.args.default) ?  parseFloat(this.args.default) : [];
         }
     },
 

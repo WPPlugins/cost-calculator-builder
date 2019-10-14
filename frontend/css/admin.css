@@ -2523,24 +2523,28 @@ section.ccb-modal-section {
     margin: 10px auto;
 }
 
-#ccb-form-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-general:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(0);
 }
 
-#ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-form-radio:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(101px);
 }
 
-#ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(202px);
 }
 
-#ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(303px);
 }
 
-#ccb-recaptcha-radio:checked ~ #ccb-tabs-wrap::after {
+#ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
     transform: translateX(404px);
+}
+
+#ccb-recaptcha-radio:checked ~ #ccb-tabs-wrap::after {
+    transform: translateX(505px);
 }
 
 
@@ -2589,6 +2593,7 @@ section.ccb-modal-section {
     content: 'W';
 }
 
+#ccb-general-radio:checked ~ #ccb-content #ccb-general,
 #ccb-form-radio:checked ~ #ccb-content #ccb-content-form,
 #ccb-woocommerce-radio:checked ~ #ccb-content #ccb-content-woocommerce,
 #ccb-stripe-radio:checked ~ #ccb-content #ccb-content-stripe,
@@ -2767,7 +2772,7 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
     z-index: -1;
 }
 
-@media screen and (max-width: 1380px) {
+@media screen and (max-width: 1585px) {
     .ccb-calc-preview-wrapper {
         width: 63%;
     }
@@ -2789,28 +2794,83 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
         width: 81px;
     }
 
-    #ccb-form-radio:checked ~ #ccb-tabs-wrap::after {
+    #ccb-general-radio:checked ~ #ccb-tabs-wrap::after {
         transform: translateX(0);
     }
 
-    #ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
+    #ccb-form-radio:checked ~ #ccb-tabs-wrap::after {
         transform: translateX(81px);
     }
 
-    #ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
+    #ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
         transform: translateX(162px);
     }
 
-    #ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
+    #ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
         transform: translateX(243px);
     }
 
-    #ccb-recaptcha-radio:checked ~ #ccb-tabs-wrap::after {
+    #ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
         transform: translateX(324px);
+    }
+
+    #ccb-recaptcha-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(405px);
     }
 
     #ccb-tabs-wrap i {
         font-size: 25px;
+    }
+}
+
+@media screen and (max-width: 1380px) {
+    .ccb-calc-preview-wrapper {
+        width: 63%;
+    }
+
+    .form-wrapper {
+        min-width: unset !important;
+    }
+
+    #ccb-tabs-wrap {
+        padding: 0 10%;
+    }
+
+    #ccb-tabs-wrap label {
+        width: 71px;
+        font-size: 8px;
+    }
+
+    #ccb-tabs-wrap::after {
+        width: 71px;
+    }
+
+    #ccb-general-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(0);
+    }
+
+    #ccb-form-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(71px);
+    }
+
+    #ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(142px);
+    }
+
+    #ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(213px);
+    }
+
+    #ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(284px);
+    }
+
+    #ccb-recaptcha-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(355px);
+    }
+
+    #ccb-tabs-wrap i {
+        font-size: 21px;
     }
 }
 
@@ -3174,11 +3234,24 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
     position: relative;
 }
 
-#permalink-modal .ccb-red{
+#permalink-modal .ccb-red {
     padding: 0 0 10px;
     color: red;
 }
 
 #permalink-modal p {
     font-size: 15px;
+}
+
+.ccb-general-locked {
+    margin: 10% 0;
+}
+
+.form-wrapper-horizontal-summary {
+    padding: 25px !important;
+    width: 100%;
+}
+
+#ccb-add-option i.fa-plus {
+    line-height: 0 !important;
 }
