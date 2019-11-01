@@ -1,5 +1,5 @@
 Vue.component('cost-text', {
-    props: ['args', 'id', 'labels'],
+    props: ['args', 'id', 'labels', 'calc'],
     data: function(){
         return {
             label: '',
@@ -12,7 +12,7 @@ Vue.component('cost-text', {
     created(){
         if(this.args){
             this.classes = this.args.additionalStyles;
-            this.id_for_label = this.id_for_label + this.id;
+            this.id_for_label = this.id_for_label + this.id + '_calc_id_' + this.calc;
             this.label = this.args.label ? this.args.label : '';
         }
     },

@@ -1,5 +1,5 @@
 Vue.component('cost-input', {
-    props: ['args', 'id', 'labels'],
+    props: ['args', 'id', 'labels', 'calc'],
     data: function () {
         return {
             type: '',
@@ -14,10 +14,10 @@ Vue.component('cost-input', {
     created() {
         if (this.args) {
             this.classes = this.args.additionalStyles;
-            this.id_for_label = this.id_for_label + this.id;
             this.label = this.args.label ? this.args.label : '';
             this.type = this.args.inputType ? this.args.inputType : 'text';
             this.placeholder = this.args.placeholder ? this.args.placeholder : '';
+            this.id_for_label = this.id_for_label + this.id + 'calc_id' + this.calc;
         }
     },
 

@@ -1,5 +1,5 @@
 Vue.component('cost-quantity', {
-    props: ['args', 'total', 'id', 'labels'],
+    props: ['args', 'total', 'id', 'labels', 'calc'],
 
     data: function () {
         return {
@@ -18,7 +18,7 @@ Vue.component('cost-quantity', {
         if (vm.args) {
             vm.alias = vm.args.alias;
             vm.classes = vm.args.additionalStyles;
-            vm.id_for_label = vm.id_for_label + vm.id;
+            vm.id_for_label = vm.id_for_label + vm.id + '_calc_id_' + vm.calc;
             vm.label = vm.args.label ? vm.args.label : '';
             vm.placeholder = vm.args.placeholder ? vm.args.placeholder : '';
             vm.unit = parseFloat(vm.args.unit) ? parseFloat(vm.args.unit) : 1;

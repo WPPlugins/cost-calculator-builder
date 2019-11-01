@@ -1,5 +1,5 @@
 Vue.component('cost-range', {
-    props: ['args', 'id', 'labels', 'total'],
+    props: ['args', 'id', 'labels', 'total', 'calc'],
     data: function () {
         return {
             unit: 1,
@@ -32,9 +32,9 @@ Vue.component('cost-range', {
 
     template: `
                   <div class="ccb-inner-wrapper">
-                        <label :style="labels" for="">{{label}}</label>
+                        <label :style="labels" for="'calc_id_' + calc">{{label}}</label>
                         <div class="ccb-range-slider">
-                            <input class="ccb-range-slider__range" type="range" value="0" :class="classes" :min="minValue" :step="step" :max="maxValue" v-model="rangeValue" v-on:change="$emit(\'change\', rangeValue, total, id, alias, unit)">
+                            <input class="ccb-range-slider__range" type="range" :id="'calc_id_' + calc" value="0" :class="classes" :min="minValue" :step="step" :max="maxValue" v-model="rangeValue" v-on:change="$emit(\'change\', rangeValue, total, id, alias, unit)">
                             <span class="ccb-range-slider__value">{{rangeValue}}</span>
                         </div>
                   </div>

@@ -74,9 +74,9 @@ function stm_calc_short_code($atts)
     wp_enqueue_script('ccb-vue-radio-component', plugins_url('/frontend/js/components/cost-radio.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-quantity-component', plugins_url('/frontend/js/components/cost-quantity.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-checkbox-component', plugins_url('/frontend/js/components/cost-checkbox.js', STM_CALCULATE));
-    wp_enqueue_script('ccb-vue-drop-down-component', plugins_url('/frontend/js/components/cost-drop-down.js', STM_CALCULATE));
-    wp_enqueue_script('ccb-form', plugins_url('/frontend/js/form.js', STM_CALCULATE), array('ccb-vue', 'ccb-vue-resource'), time(), true);
-    wp_enqueue_script('ccb-bundle', plugins_url('/frontend/dist/bundle.js', STM_CALCULATE), array('ccb-vue', 'ccb-vue-resource'), time(), true);
+    wp_enqueue_script('ccb-vue-drop-down-component', plugins_url('/frontend/js/components/cost-drop-down.js', STM_CALCULATE),  array('jquery'));
+    wp_enqueue_script('ccb-form', plugins_url('/frontend/js/form.js', STM_CALCULATE), array('jquery','ccb-vue', 'ccb-vue-resource'), time(), true);
+    wp_enqueue_script('ccb-bundle', plugins_url('/frontend/dist/bundle.js', STM_CALCULATE), array('jquery', 'ccb-vue', 'ccb-vue-resource'), time(), true);
 
     wp_localize_script('ccb-bundle', 'stmCalc', array('siteurl' => get_option('siteurl')));
     do_action('ccb-pro-enqueue-front-scripts');
@@ -93,7 +93,6 @@ function stm_calc_short_code($atts)
 function ccb_get_template_calc($post, $calc_id)
 {
     if (!empty($post)) {
-
         $totals = [];
         $f_models = [];
         $project_name = $post['stm-name'][0];
@@ -112,12 +111,10 @@ function ccb_get_template_calc($post, $calc_id)
             }
         }
 
-        $output = '';
-
         if ($box_style === 'vertical') {
-            return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form);
+            return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id);
         }elseif ($box_style){
-            return ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form);
+            return ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id);
         }
 
     }
@@ -125,7 +122,7 @@ function ccb_get_template_calc($post, $calc_id)
     return __('No calculator was found', 'cost-calculator-builder');
 }
 
-function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form)
+function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id)
 {
     $output = '<div class="ccb-main-calc">
                       <div class="ccb-main-wrapper">
@@ -145,7 +142,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                 $descriptions[] = ['label' => $value['label'], 'key' => $key];
             }
 
-            $output .= "<{$value['_tag']} v-on:{$value['_event']}='stmToCalculate' 
+            $output .= "<{$value['_tag']} v-on:{$value['_event']}='stmToCalculate' v-bind:calc='". $calc_id ."' 
                              v-bind:labels=\"styles ? styles.labelStyles : {}\" v-bind:args='" . $data . "' v-bind:total='" . $total . "' v-bind:id=\"'{$key}'\"></{$value['_tag']}>";
         } elseif ($value['type'] === 'Date Picker') {
 
@@ -286,9 +283,9 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
     return $output;
 }
 
-function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form)
+function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id)
 {
-    $output = '<div class="ccb-main-calc">
+    $output = '<div class="ccb-main-calc ccb-main-horizontal">
                       <div class="ccb-main-wrapper">
                         <div class="form-wrapper">
 		                    <div class="form-wrapper-content ccb-left-form-wrapper">';
@@ -310,7 +307,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                 $descriptions[] = ['label' => $value['label'], 'key' => $key];
             }
 
-            $output .= "<{$value['_tag']} v-on:{$value['_event']}='stmToCalculate' 
+            $output .= "<{$value['_tag']} v-on:{$value['_event']}='stmToCalculate' v-bind:calc='". $calc_id ."' 
                               v-bind:labels=\"styles ? styles.labelStyles : {}\" v-bind:args='" . $data . "' v-bind:total='" . $total . "' v-bind:id=\"'{$key}'\"></{$value['_tag']}>";
         } elseif ($value['type'] === 'Date Picker') {
 

@@ -19,8 +19,7 @@
             </div>
             <div class="ccb-modal-body" v-bind:class="{ 'ccb-tools-opacity' : readyFields.length }">
                 <p>
-                    <button class="accent"
-                            @click.prevent="toggleModal()"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
+                    <button class="accent" @click.prevent="toggleModal()"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
                 </p>
 
                 <cost-modal v-if="modal.isOpen" :has-mask="modal.hasMask" :can-click-mask="modal.canClickMask"

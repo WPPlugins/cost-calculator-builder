@@ -62,6 +62,10 @@ Demo sample XML file included in plugin archive.
 
 == Changelog ==
 
+= 1.0.6 =
+* Vertical & Horizontal IDs conflict fixed.
+* Minor bug fixes.
+
 = 1.0.5 =
 * Default Value field included to all Elements.
 
