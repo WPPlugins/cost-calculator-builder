@@ -36,7 +36,7 @@
 
                 for (let optionCount in options) {
                     let value = parseInt(options[optionCount].optionValue) ? options[optionCount].optionValue : 0;
-                    readyOptions += `<option value="` + value + `" :class="classes">` + options[optionCount].optionText + `</option>`
+                    readyOptions += '<option value="' + value + '">' + options[optionCount].optionText + '</option>';
                 }
 
                 readyOptions += '<optgroup>';
@@ -53,7 +53,7 @@
         },
 
         template: ` <div class="ccb-inner-wrapper">
-                    <label :style="labels" :f1or="label_id">{{label}}:</label>
+                    <label :style="labels">{{label}}:</label>
                     <select :id="label_id" v-model="selectValue" v-on:change="$emit(\'change\', selectValue, total, id, alias)" v-html="options"></select>
                 </div>
               `,

@@ -1,4 +1,4 @@
-import store from './data/index';
+import store from './data';
 
 (function ($) {
 
