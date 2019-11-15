@@ -62,6 +62,9 @@ Demo sample XML file included in plugin archive.
 
 == Changelog ==
 
+= 1.0.8 =
+* Preview problem fixed
+
 = 1.0.7 =
 * Labels problem fixed
 

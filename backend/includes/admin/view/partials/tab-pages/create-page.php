@@ -27,7 +27,7 @@
                     <article v-cloak>
                         <section class="ccb-modal-section" v-if="previewSuccess">
                             <div class="form-wrapper">
-                                <template v-if="settings[0].general && settings[0].general.boxStyle === 'horizontal'">
+                                <template v-if="settings[0] && settings[0].general && settings[0].general.boxStyle === 'horizontal'">
                                     <div class="form-wrapper-content ccb-left-form-wrapper">
                                         <div class="ccb-horizontal-calc-wrapper">
                                             <h3>{{projectName}}</h3>
@@ -67,7 +67,7 @@
                                                 </template>
                                                 <li class="ccb-horizontal-summary-list" v-for="(value, key) in formula" :key="key">
                                                     <span class="ccb-summary-desc">{{value.label}}: </span>
-                                                    <span class="ccb-summary-value">{{settings[0].general && settings[0].general.currency ? settings[0].general.currency : '$'}} {{value.total ? value.total : 0}}</span>
+                                                    <span class="ccb-summary-value">{{settings[0] && settings[0].general && settings[0].general.currency ? settings[0].general.currency : '$'}} {{value.total ? value.total : 0}}</span>
                                                 </li>
                                             </ul>
                                         </div>
@@ -107,7 +107,7 @@
                                                 </template>
                                                 <li v-for="(value, key) in formula" :key="key">
                                                     <span class="ccb-summary-desc">{{value.label}}: </span>
-                                                    <span class="ccb-summary-value">{{settings[0].general && settings[0].general.currency ? settings[0].general.currency : '$'}} {{value.total ? value.total : 0}}</span>
+                                                    <span class="ccb-summary-value">{{settings[0] && settings[0].general && settings[0].general.currency ? settings[0].general.currency : '$'}} {{value.total ? value.total : 0}}</span>
                                                 </li>
                                             </ul>
                                         </div>
