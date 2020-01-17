@@ -10,10 +10,8 @@ class STM_EnqueueController
     {
         $page = !empty($_GET['page']) ? sanitize_text_field($_GET['page']) : null;
 
-        if ($page && ($page === 'cost_calculator_builder' || $page === 'cost_calculator_custom') ) {
-
+        if ($page && $page === 'cost_calculator_builder') {
             $v = CALC_VERSION;
-
             wp_enqueue_script("jquery");
             wp_enqueue_style('ccb-admin', plugins_url('/frontend/css/admin.css', STM_CALCULATE), [], $v);
             wp_enqueue_style('ccb-calc-form', plugins_url('/frontend/css/calc-form.css', STM_CALCULATE), []);
@@ -21,11 +19,10 @@ class STM_EnqueueController
             wp_enqueue_style('ccb-modal-css', plugins_url('/frontend/css/modal.min.css', STM_CALCULATE));
             wp_enqueue_script('ccb-modal-js', plugins_url('/frontend/js/libs/modal.min.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_style('ccb-bootstrap', plugins_url('/frontend/css/bootstrap.min.css', STM_CALCULATE));
-            wp_enqueue_style('ccb-ionicons', plugins_url('/frontend/css/ionicons.min.css', STM_CALCULATE));
             wp_enqueue_style('ccb-fontawesome', plugins_url('/frontend/css/fontawesome.min.css', STM_CALCULATE));
             wp_enqueue_script('ccb-vuex', plugins_url('/frontend/js/libs/vuex.js', STM_CALCULATE), array(), time(), true);
 
-//            wp_enqueue_script('ccb-date', plugins_url('/frontend/js/libs/vue2-datepicker.js', STM_CALCULATE), array(), time(), true);
+            wp_enqueue_script('ccb-date', plugins_url('/frontend/js/libs/vue2-datepicker.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-resource', plugins_url('/frontend/js/libs/vue-resource.min.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-stm-show-preview', plugins_url('/frontend/js/components/stm-show-preview.js', STM_CALCULATE), array(), time(), true);
 
@@ -54,18 +51,9 @@ class STM_EnqueueController
             wp_enqueue_script('ccb-ccb-vue-quantity-component', plugins_url('/frontend/js/components/cost-quantity.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-free-main-settings', plugins_url('/frontend/js/components/free-main-settings.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-form', plugins_url('/frontend/js/form.js', STM_CALCULATE), array('ccb-free-vue', 'ccb-vue-resource'), time(), true);
-            wp_enqueue_script('ccb-color', plugins_url('/frontend/js/vue-color.min.js', STM_CALCULATE), array(), time(), true);
-
-            if( $page === 'cost_calculator_custom'){
-                wp_enqueue_script('ccb-fields', plugins_url('/frontend/js/components/ccb-fields.js', STM_CALCULATE), array(), time(), true);
-                wp_enqueue_script('ccb-customize', plugins_url('/frontend/js/customize.js', STM_CALCULATE), array(), time(), true);
-            }
-
             wp_enqueue_script('ccb-bundle', plugins_url('/frontend/dist/bundle.js', STM_CALCULATE), array('ccb-free-vue', 'ccb-vue-resource'), time(), true);
             wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl') ));
-
             do_action('ccb-pro-add-admin-scripts');
-
             if (empty(get_option("permalink_structure"))) {
                 wp_enqueue_script('ccb-permalink', plugins_url('/frontend/js/permalink.js', STM_CALCULATE), array('ccb-free-vue', 'ccb-vue-resource'), time(), true);
             }

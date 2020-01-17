@@ -25,9 +25,11 @@ Vue.component('quantity-field', {
                 label: '',
                 _id:  null,
                 default: '',
+                description: '',
                 placeholder: '',
                 _event: 'keyup',
                 type: 'Quantity',
+                allowCurrency: false,
                 additionalStyles: '',
                 _tag: 'cost-quantity',
                 icon: 'fas fa-calculator',
@@ -48,10 +50,14 @@ Vue.component('quantity-field', {
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
                         <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="quantityField.description" />
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
+                        <div class="ccb-input-group ccb-input-group-icon">
                             <input type="text" placeholder="Placeholder" v-model="quantityField.placeholder" />
                             <div class="ccb-input-icon"><i class="fas fa-ellipsis-h"></i></div>
                         </div>
-                        <div class="ccb-input-group ccb-input-group-icon" v-if="quantityField.hasOwnProperty('default')">
+                        <div class="ccb-input-group ccb-input-group-icon">
                             <input type="text" placeholder="Default Value" v-model="quantityField.default" />
                             <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                         </div>
@@ -59,6 +65,13 @@ Vue.component('quantity-field', {
                             <input type="number" placeholder="Add A Unit" v-model="quantityField.unit" />
                             <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                         </div>
+                    </div>
+                    <div class="ccb-currency-allow">
+                        <div class="ccb-available-form-fields-container">
+                            <ul class="ccb-form-checkboxes">
+                                <li><input type="checkbox" id="allowCurrency" v-model="quantityField.allowCurrency"><label for="allowCurrency">{{ quantityField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                            </ul>
+                        </div>      
                     </div>
                     <div class="ccb-additional-classes">
                         <div class="ccb-modal-row">

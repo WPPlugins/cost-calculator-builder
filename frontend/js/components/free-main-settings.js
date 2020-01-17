@@ -14,9 +14,10 @@ Vue.component('free-main-settings', {
         resetValue(){
             return {
                 general: {
-                    boxStyle: 'vertical',
                     currency: '$',
+                    boxStyle: 'vertical',
                     descriptions: 'show',
+                    currencyPosition: 'left_with_space',
                 },
                 formFields: {
                     fields: [],
@@ -123,6 +124,18 @@ Vue.component('free-main-settings', {
                                   <input type="text" placeholder="Curreny" v-model="settingsField.general.currency"/>
                                   <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                               </div>
+                          </div>
+                          <div>
+                              <h4 class="ccb-title">Currency Position</h4>
+                              <div class="ccb-input-group ccb-input-group-icon">
+                                 <select v-model="settingsField.general.currencyPosition">
+                                    <option value="left">Left</option>
+                                    <option value="right">Right</option>
+                                    <option value="left_with_space">Left with space</option>
+                                    <option value="right_with_space">Right with space</option>
+                                 </select>
+                                <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                             </div>
                           </div>
                     </section>
                     <section id="ccb-general" v-else>

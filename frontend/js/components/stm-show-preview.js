@@ -77,17 +77,7 @@ Vue.component('stm-show-preview', {
                         >
                     </cost-radio>
                 </template>
-                
-                <template v-else-if="field._tag === 'cost-input'">
-                    <cost-input 
-                        :id="id"
-                        :args="field"
-                        :fields="styles ? styles.fieldStyles : {}" 
-                        :labels="styles ? styles.labelStyles : {}"
-                        >
-                    </cost-input>
-                </template>
-                
+                              
                 <template v-else-if="field._tag === 'cost-html'">
                     <cost-html :args="field"></cost-html>
                 </template>

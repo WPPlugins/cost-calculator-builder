@@ -8,7 +8,7 @@
  * License: GNU General Public License v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: cost-calculator-builder
- * Version: 1.0.9
+ * Version: 1.1.0
  */
 
 namespace STM_CALC;
@@ -18,13 +18,17 @@ use STM_CALC\backend\includes\Controllers\STM_Rest_Api;
 use STM_CALC\backend\includes\Controllers\STM_EnqueueController;
 use STM_CALC\backend\includes\Controllers\STM_SettingsController;
 
-define('CALC_VERSION', '1.0.9');
+define('CALC_VERSION', '1.1.0');
 define('STM_CALCULATE', __FILE__);
 define('STM_CALCULATE_PATH', dirname(__FILE__));
 define('STM_CALCULATE_URL', plugins_url(__FILE__));
 
 spl_autoload_register(__NAMESPACE__ . '\\stm_autoload');
 add_action('plugins_loaded', array(new STM_CALC, 'stm_init'));
+
+require STM_CALCULATE_PATH . '/backend/includes/autoload.php';
+register_activation_hook( __FILE__,  'ccb_plugin_activation');
+register_uninstall_hook( __FILE__, 'ccb_plugin_uninstall');
 
 class STM_CALC
 {
@@ -33,7 +37,6 @@ class STM_CALC
 
     public function __construct()
     {
-        require STM_CALCULATE_PATH . '/backend/includes/autoload.php';
         $this->rest_api = new STM_Rest_Api();
         load_plugin_textdomain('cost-calculator-builder', false, basename(dirname(__FILE__)) . '/languages');
         $this->stm_init();

@@ -1,17 +1,14 @@
 (function ($) {
     Vue.component('cost-drop-down', {
-        props: ['args', 'total', 'id', 'styles', 'calc'],
+        props: ['args', 'total', 'id', 'labels', 'calc'],
         data: function () {
             return {
                 alias: '',
                 label: '',
                 classes: '',
                 options: null,
-                optionData: [],
-                selectValue: '',
                 description: '',
-                additionalCss: '',
-                allowRound: false,
+                selectValue: '',
                 label_id: 'ccb_label',
             }
         },
@@ -25,10 +22,7 @@
                 vm.label_id += '_' + vm.id + '_calc_id_' + vm.calc;
                 vm.options = vm.args.options ? vm.getOptions(vm.args.options) : '';
                 vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
-                vm.selectValue = vm.args.default && vm.args.default ? vm.args.default : '';
-                vm.additionalCss = vm.args.hasOwnProperty('additionalCss') ? vm.args.additionalCss : '';
-                if(vm.args.hasOwnProperty('allowRound') && vm.args.allowRound)
-                    vm.allowRound = vm.args.allowRound;
+                vm.selectValue = vm.args.default && parseFloat(vm.args.default) ? parseFloat(vm.args.default) : '';
             }
         },
 
@@ -36,38 +30,16 @@
             if (jQuery.fn.select2) {
                 this.listeningForSelect2();
             }
-
-            this.setExtraCss();
         },
 
         methods: {
-
-            setExtraCss: function() {
-                let type = typeof this.additionalCss;
-                if(!(type === "undefined" || type === "string")) {
-                    this.additionalCss = this.additionalCss.split(';');
-                    if(this.additionalCss.length) {
-                        for(let i = 0; i < this.additionalCss.length; i++) {
-                            if(typeof this.styles === "object"){
-                                if(typeof this.additionalCss[i] === "string"){
-                                    let temp = this.additionalCss[i].split(':');
-                                    this.styles['drop-down'][temp[0]] = temp[1];
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-
             getOptions: function (options) {
 
                 let readyOptions = '<optgroup label="' + this.label + '">';
-                let i = 0;
+
                 for (let optionCount in options) {
-                    this.optionData.push({value: options[optionCount].optionValue, label: options[optionCount].optionText});
-                    let value = options[optionCount].optionValue ? options[optionCount].optionValue : 0;
-                    readyOptions += '<option value="' + value + '_' + i +'">' + options[optionCount].optionText + '</option>';
-                    i++;
+                    let value = parseInt(options[optionCount].optionValue) ? options[optionCount].optionValue : 0;
+                    readyOptions += '<option value="' + value + '">' + options[optionCount].optionText + '</option>';
                 }
 
                 readyOptions += '<optgroup>';
@@ -81,19 +53,12 @@
                     vm.$emit('change', selectedVal, vm.total, vm.id, vm.alias);
                 });
             },
-
-            change: function () {
-
-                let val = this.selectValue.split('_')[0];
-                let option = this.optionData.find(element => element.value == val);
-                this.$emit('change', {value: val, label: option.label}, this.total, this.id, this.alias, 1, this.allowRound)
-            }
         },
 
         template: ` <div class="ccb-inner-wrapper">
-                        <label :style="styles.labels" v-if="styles">{{label}}:</label>
-                        <select :style="styles['drop-down']" :id="label_id" v-model="selectValue" v-on:change="change" v-html="options"></select>
-                        <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
+                        <label :style="labels">{{label}}:</label>
+                        <select :id="label_id" v-model="selectValue" v-on:change="$emit(\'change\', selectValue, total, id, alias)" v-html="options"></select>
+                        <p class="ccb-inner-description"><small>{{description}}</small></p>
                     </div>
               `,
     });

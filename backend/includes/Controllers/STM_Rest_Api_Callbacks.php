@@ -40,6 +40,45 @@ class STM_Rest_Api_Callbacks
         }
     }
 
+    public function stm_duplicate_calc_callback($data)
+    {
+        $response = [
+            'listings' => [],
+            'success' => false,
+            'message' => 'Invalid id',
+        ];
+
+        $params = $data->get_json_params();
+        $id = $params['id'];
+
+        if(!empty($id)){
+            $post = get_post_meta($id);
+            $title = get_the_title($id);
+            $fields = unserialize($post['stm-fields'][0]);
+            $formula = unserialize($post['stm-formula'][0]);
+            $settings = get_option('stm_ccb_form_settings_' . $id);
+            stm_update_or_create_post($fields, $title, $formula, $settings);
+
+            $main = [];
+            foreach (stm_calc_get_all_posts('cost-calc') as $key => $value) {
+                $temp = [];
+                $post = get_post_meta($key);
+                $temp['id'] = $key;
+                $temp['project_name'] = !empty($value) ? $value : 'name is empty';
+                $temp['field'] = unserialize($post['stm-fields'][0]);
+                $main[] = $temp;
+            }
+
+
+            $response['success'] = true;
+            $response['listings'] = $main;
+            $response['message'] = 'Post duplicated successfully';
+        }
+
+        wp_send_json($response);
+        die();
+    }
+
     public function stm_remove_existing_callback($data)
     {
         $params = $data->get_json_params();

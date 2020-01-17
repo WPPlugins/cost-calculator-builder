@@ -4,8 +4,7 @@ import store from './data';
 
     $(document).ready(function () {
 
-        if(typeof DatePicker !== "undefined")
-            Vue.component('date-picker', DatePicker.default);
+        Vue.component('date-picker', DatePicker.default);
 
         var iteration = 0;
 
@@ -14,9 +13,6 @@ import store from './data';
             new Vue({
                 el: $(this)[0],
                 store,
-                components: {
-                    'sketch-picker': VueColor.Chrome
-                },
                 data: function () {
                     return {
                         temp: '',
@@ -35,14 +31,12 @@ import store from './data';
                         calcTotal: [],
                         wcProducts: [],
                         modalField: '',
-                        showForm: true,
                         oderFields: [],
                         removeId: null,
                         newIndex: null,
                         modalData: null,
                         isActive: false,
                         projectId: null,
-                        styleStore: {},
                         projectName: '',
                         readyFields: [],
                         preloader: true,
@@ -52,13 +46,8 @@ import store from './data';
                         settingsId: null,
                         hasAccess: false,
                         showTools: false,
-                        showStripe: false,
-                        showPayPal: false,
                         toolZIndex: false,
-                        custom_fields: {},
                         stmDisplay: false,
-                        toggleColor: false,
-                        redirectData: null,
                         isCalcReady: false,
                         dateDescription: [],
                         projectNameMain: '',
@@ -66,42 +55,9 @@ import store from './data';
                         removeArrayId: false,
                         previewSuccess: false,
                         stmMainContainer: true,
-                        showWooCommerce: false,
-                        currency_settings: null,
-                        container: "v-container",
                         location_url: stmCalc.siteurl,
+
                         paymentMethod: '',
-
-                        demoImport: {
-                            // Custom demo import
-                            image: {
-                                file: null
-                            },
-                            files: null,
-                            file: null,
-                            custom: false,
-                            noFile: 'No file chosen',
-
-                            // Default demo import
-                            load:true,
-                            progress_load:false,
-                            progress:0,
-                            step_progress: null,
-                            step:[],
-                            info: {
-                                "calculators": 0,
-                            },
-                            info_progress: [],
-                            finish: false,
-                            progress_data: ""
-                        },
-
-                        background: {
-                            v_container: {
-                                type: 'solid'
-                            }
-                        },
-
                         stripe: {
                             stripe: '',
                             stripeCard: '',
@@ -120,27 +76,25 @@ import store from './data';
                             hasX: false
                         },
                         list: [],
+
                     }
                 },
 
                 created() {
                     let vm = this;
-                    if (typeof stmCalc !== "undefined" && typeof stmCalc.autoCalc !== "undefined") {
-                        window.stripe_id = '';
-                        if(typeof stripeData !== "undefined") window.stripe_id = stripeData.id;
-
-                        if(typeof stmCalc.defaults !== "undefined")
-                            vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
-                        vm.stmAutoCalc(stmCalc.autoCalc);
-                    } else {
-                        vm.initListings();
-                        vm.editItem();
-                        vm.stmAutoCalc();
-                    }
-
-                    vm.customizeListing();
-                    if (typeof DatePicker !== "undefined")
-                        vm.setCalendarCss();
+                    vm.setOption();
+                    vm.editItem();
+                    vm.getListings().then(function (response) {
+                        if (response.body.success) {
+                            vm.listings = response.body.message.main;
+                            vm.contactForms = response.body.message.forms;
+                            vm.wcProducts = response.body.message.products;
+                        }
+                    });
+                    vm.stmAutoCalc();
+                    setTimeout(function () {
+                        vm.isCalcReady = true;
+                    }, 2000)
                 },
 
                 computed: {
@@ -176,106 +130,6 @@ import store from './data';
                 },
 
                 methods: {
-
-                    initListings: function(){
-                        let vm = this;
-                        vm.getListings().then(function (response) {
-                            if (response.body.success) {
-                                vm.listings = response.body.message.main;
-                                vm.contactForms = response.body.message.forms;
-                                vm.wcProducts = response.body.message.products;
-                            }
-                        });
-                    },
-
-                    storeStyles: function(name, obj, field, index){
-                        let vm = this;
-                        vm.custom_fields[name].fields[index] = field;
-
-                        if(typeof obj === "object")
-                            for(let o in obj)
-                                vm.$set(vm.styleStore[name], o, obj[o]);
-                    },
-
-                    changeStyles: function () {
-                        let vm = this;
-
-                        let id = vm.checkURI('id');
-                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/save-styles/', {
-                            id: id,
-                            styles: vm.styleStore,
-                            fields: vm.custom_fields,
-                        }).then(function (response) {
-                            vm.stmCloseModal('.ccb-changes-saved');
-                            document.location.reload(true)
-                        });
-                    },
-
-                    customizeListing: function() {
-                        let vm = this;
-                        let id = vm.checkURI('id');
-                        if (vm.checkURI('action') === 'customize' && id) {
-                            vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/edit-listing/', {id: id}).then(function (response) {
-                                let data = response.body.message.field;
-                                if (response.body.success) {
-                                    vm.readyFields = data.field;
-                                    vm.projectName = data.project_name;
-                                    vm.custom_fields = data.custom_fields;
-                                    vm.formula = response.body.message.formula[0];
-                                    vm.styleStore = Object.assign({}, vm.styleStore, data.defaults);
-
-                                    vm.settings = data.settings[0];
-                                    if(vm.settings && vm.settings.currency)
-                                        vm.currency_settings = vm.settings.currency;
-                                    setTimeout(function () {
-                                        vm.hasAccess = true;
-                                    }, 1000)
-                                }
-                            });
-                        } else if (vm.checkURI('action') === 'listing') {
-                            vm.create = true;
-                            document.querySelector('#ccb-create-calc').removeAttribute('checked');
-                            document.querySelector('#ccb-calc-list').setAttribute('checked', 'checked');
-                        }
-                    },
-
-                    currencyFormat: function(val){
-                        let vm = this;
-                        if(vm.currency_settings)
-                            val = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
-
-                        return val;
-                    },
-
-                    currencyFormatPreview: function(val, element){
-                        let vm = this;
-
-                        if(element && element.hasOwnProperty('allowRound') && element.allowRound)
-                            return Math.round(val);
-
-                        if(vm.currency_settings){
-                            val = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
-                            vm.currency_settings.currency = vm.currency_settings.currency ? vm.currency_settings.currency : '';
-                            if(vm.currency_settings.currencyPosition === 'left'){
-                                val = vm.currency_settings.currency + val;
-                            }
-
-                            if(vm.currency_settings.currencyPosition === 'right'){
-                                val = val + vm.currency_settings.currency;
-                            }
-
-                            if(vm.currency_settings.currencyPosition === 'left_with_space'){
-                                val = val + ' ' + vm.currency_settings.currency;
-                            }
-
-                            if(vm.currency_settings.currencyPosition === 'right_with_space'){
-                                val = vm.currency_settings.currency + ' ' + val;
-                            }
-                        }
-
-                        return val;
-                    },
-
                     checkAvailable() {
                         let vm = this;
                         vm.readyFields.forEach((value, index) => {
@@ -286,25 +140,23 @@ import store from './data';
                     },
 
                     log: function (event) {
-
                         let vm = this;
                         let current = event.added;
-
                         if (current) {
                             vm.newIndex = current.newIndex;
                             vm.getField(current.element.type);
                         }
                     },
 
-                    generateStripe: function (access = true) {
+                    generateStripe: function () {
                         let vm = this;
                         Vue.nextTick(function () {
 
-                            if (!stripe_id.length && access) {
+                            if (!stripe_id.length) {
                                 vm.payment.status = 'danger';
                                 vm.payment.message = 'Publish key is empty';
                                 return false;
-                            } else if(access) {
+                            } else {
                                 vm.payment.status = '';
                                 vm.payment.message = '';
                             }
@@ -365,13 +217,11 @@ import store from './data';
                     sendForm: function (data) {
                         let vm = this;
                         let totalDesc = [];
-                        vm.redirectData = data.redirect;
 
                         data.descriptions.forEach(function (element) {
                             totalDesc.push({
                                 label: element.label,
-                                value: vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0,
-                                alias: vm.calcTotal[element.key] ? vm.calcTotal[element.key].label : ''
+                                value: vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0
                             });
                         });
 
@@ -383,38 +233,15 @@ import store from './data';
                                 userEmail: data.userEmail,
                                 clientEmail: data.clientEmail,
                             },
-                            redirect:  vm.redirectData,
                             calcTotals: vm.formula,
                             sendFields: data.fields,
                             ccb_recaptcha: data.ccb_recaptcha,
                         }).then(function (response) {
-                            let body = response.body;
-                            if(body.success && body.redirect){
-                                if(body.redirect.type === "woocommerce") {
-                                    vm.wooCommerceCallback( vm.redirectData.params,  vm.redirectData.item_name,  vm.redirectData.descriptions,  vm.redirectData.payment, 2000);
-                                }else if(body.redirect.type === 'paypal') {
-                                    vm.paymentMethod = 'paypal';
-                                    vm.paymentMethodCallback( vm.redirectData.params,  vm.redirectData.item_name,  vm.redirectData.payment, 1000);
-                                } else if(body.redirect.type === 'stripe') {
-                                    vm.showStripe = true;
-                                }
-                            }
+                            console.log(response.data);
                         })
                     },
 
-                    sendFromStripe(stripe) {
-                        let vm = this;
-
-                        if(!stripe) return;
-
-                        vm.stripe = stripe;
-                        vm.stripe.stripe.createToken(vm.stripe.stripeCard).then(function (result) {
-                            vm.redirectData.stripe = result;
-                            vm.stripeResult( vm.redirectData.params,  vm.redirectData.item_name,  vm.redirectData.stripe,  vm.redirectData.payment);
-                        });
-                    },
-
-                    wooCommerceCallback: function (params, item_name, descriptions, payment, timeout = 0) {
+                    wooCommerceCallback: function (params, item_name, descriptions) {
                         let vm = this;
                         let desc = [];
 
@@ -433,28 +260,20 @@ import store from './data';
                             type: 'POST',
                             url: '/wp-admin/admin-ajax.php',
                             beforeSend: function() {
-                                if(timeout === 0) vm.isCalcReady = false;
+                                vm.isCalcReady = false;
                             },
                             data: {
                                 action: 'stm_woo_callback',
                                 descriptions: desc,
                                 item_name: item_name,
-                                payment: payment,
                                 calcTotals: vm.formula,
                                 woo_info: params[0].wooCommerce,
                             },
                             success: function (data) {
                                 if (data.status) {
                                     data.page = data.page ? data.page : '';
-
                                     vm.isActive = false;
-
-                                    vm.showForm = false;
-                                    vm.showWooCommerce = true;
-                                    setTimeout(function () {
-
-                                        window.location.href = data.page;
-                                    }, timeout);
+                                    window.location.href = data.page;
                                 }
                             },
                             error: function() {
@@ -464,34 +283,44 @@ import store from './data';
                         });
                     },
 
-                    paymentMethodCallback: function (data, item_name, payment, timeout = 0) {
-
+                    paymentMethodCallback: function (data, item_name) {
                         let vm = this;
                         if (vm.paymentMethod.length > 0) {
                             vm.payment.status = '';
                             if (vm.paymentMethod === 'paypal') {
-                                data = data[0] || {};
+
                                 vm.payment.status = 'success';
                                 vm.payment.message = 'Redirecting to PayPal';
 
                                 vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/ccb-paypal/', {
-                                    payment: payment,
                                     item_name: item_name,
                                     calcTotals: vm.formula,
                                     paypal_info: data.paypal,
-                                    thousands_separator: data.currency.thousands_separator,
-                                }).then(function (response) {
-                                    if (response.body.success) {
-                                        vm.showForm = false;
-                                        vm.showPayPal = true;
-                                        setTimeout(function () {
-                                            window.location.replace(response.body.url);
-                                        }, timeout)
+                                }).then(function (data) {
+                                    if (data.body.success) {
+                                        window.location.replace(data.body.url);
                                     }
                                 });
                             } else if (vm.paymentMethod === 'stripe') {
                                 vm.stripe.stripe.createToken(vm.stripe.stripeCard).then(function (result) {
-                                    vm.stripeResult(data, item_name, result);
+                                    if (result.error) {
+                                        vm.payment.message = result.error.message;
+                                        vm.payment.status = result.error;
+                                    } else {
+                                        data = data[0];
+                                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/ccb-stripe/', {
+                                            item_name: item_name,
+                                            calcTotals: vm.formula,
+                                            stripe_info: data.stripe,
+                                            token_id: result.token.id,
+                                        }).then(function (data) {
+                                            vm.payment.status = data.body.status;
+                                            vm.payment.message = data.body.message;
+                                            setTimeout(function () {
+                                                if (data.body.reload) document.location.reload(true);
+                                            }, 1500);
+                                        });
+                                    }
                                 })
                             }
                         } else {
@@ -500,51 +329,10 @@ import store from './data';
                         }
                     },
 
-                    stripeResult(data, item_name, result, payment) {
-                        let vm = this;
-                        if (result.error) {
-                            vm.payment.message = result.error.message;
-                            vm.payment.status = result.error;
-                        } else {
-                            data = data[0];
-                            vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/ccb-stripe/', {
-                                payment: payment,
-                                item_name: item_name,
-                                calcTotals: vm.formula,
-                                stripe_info: data.stripe,
-                                token_id: result.token.id,
-                            }).then(function (data) {
-                                vm.payment.status = data.body.status;
-                                vm.payment.message = data.body.message;
-                                setTimeout(function () {
-                                    if (data.body.reload) document.location.reload(true);
-                                }, 1500);
-                            });
-                        }
-                    },
-
-                    saveCalc: function (event, isSave) {
+                    saveCalc: function () {
                         let vm = this;
                         let temp = vm.checkTotalFields();
                         let id = vm.projectId ? vm.projectId : null;
-
-                        if(vm.settings.length === 0 || !vm.settings[0].hasOwnProperty('general')){
-
-                            vm.settings[0] = {
-                                general: {
-                                    header_title: 'Total Summary',
-                                    descriptions: 'show',
-                                    boxStyle: 'vertical',
-                                },
-                                currency: {
-                                    currency: '$',
-                                    num_after_integer: 2,
-                                    decimal_separator: '.',
-                                    thousands_separator: ',',
-                                    currencyPosition: 'left_with_space',
-                                }
-                            };
-                        }
 
                         vm.extraInfo = [];
                         vm.extraInfo.push(id);
@@ -554,18 +342,11 @@ import store from './data';
                             settings: vm.settings,
                             extraInfo: vm.extraInfo,
                             readyFields: vm.readyFields,
-                        }).then(function (response) {
-                            if(response.body.success){
-                                let calc_id = response.body.calc_id;
-                                let className = '.ccb-create-calc';
-                                if(isSave)
-                                    className = '.ccb-save-msg';
-
-                                vm.stmCloseModal(className, 1500);
-                                setTimeout(function () {
-                                    window.location.replace(vm. location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + calc_id);
-                                }, 1000)
-                            }
+                        }).then(function () {
+                            vm.stmCloseModal('.ccb-create-calc', 1500);
+                            setTimeout(function () {
+                                window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=listing');
+                            }, 1000)
                         });
                     },
 
@@ -640,8 +421,10 @@ import store from './data';
                             vm.showTools = true;
                             vm.navZIndex = false;
                             vm.stmMainContainer = false;
+                            vm.stmCloseModal('.ccb-create-msg');
+                        } else {
+                            vm.stmCloseModal('.ccb-error-msg');
                         }
-
                         vm.projectName = '';
                     },
 
@@ -650,116 +433,25 @@ import store from './data';
                         vm.closeModal();
                         vm.settingsId = id;
                         vm.settings[id] = field;
-
-                        vm.currency_settings = vm.settings[0].currency;
-                    },
-
-                    removePrevent: function(e) {
-                        e.preventDefault();
-                    },
-
-                    applyContactForm: function(cfForm, redirect) {
-                        let vm = this, input;
-                        if(typeof wpcf7 !== "undefined") {
-                            $( 'div.wpcf7 > form' ).each( function() {
-                                let $form = $( this );
-                                wpcf7.initForm( $form );
-                                if ( wpcf7.cached ) {
-                                    wpcf7.refill( $form );
-                                }
-                            });
-                            if($('.ajax-loader').length > 1) $('.ajax-loader').last().remove();
-
-                            if(typeof redirect !== "undefined") {
-                                document.addEventListener( 'wpcf7mailsent', function( event ) {
-
-                                    if(event.detail.inputs) {
-                                        input = event.detail.inputs.filter(element => element.name && element.name === 'ccb-action');
-
-                                        if(vm.redirectData.type === "woocommerce") {
-                                            vm.wooCommerceCallback(vm.redirectData.params, vm.redirectData.item_name, vm.redirectData.descriptions, vm.redirectData.payment);
-                                        } else if(vm.redirectData.type === 'paypal') {
-                                            vm.paymentMethod = 'paypal';
-                                            vm.paymentMethodCallback(vm.redirectData.params, vm.redirectData.item_name, vm.redirectData.payment);
-                                        } else if(vm.redirectData.type === 'stripe') {
-
-
-                                            if(document.querySelector('#stm-lms-stripe')){
-                                                vm.clearDom('block', 'none');
-                                            }else {
-
-                                                let stripe = document.createElement('div');
-                                                stripe.id = 'stm-lms-stripe';
-
-                                                let stripeBtnWrap = document.createElement('div');
-                                                let stripeBtn = document.createElement('button');
-
-                                                stripeBtn.type = 'button';
-                                                stripeBtn.className = 'btn btn-success';
-                                                stripeBtn.innerText = 'Purchase';
-
-                                                stripeBtnWrap.className = 'ccb-stripeBtn-wrap';
-                                                stripeBtnWrap.appendChild(stripeBtn);
-
-                                                setTimeout(function () {
-                                                    let cf7Message = document.querySelector('.wpcf7-mail-sent-ok');
-
-
-                                                    if(cf7Message && cf7Message.innerText !== "") {
-
-                                                        let thanksMsg = document.createElement('div');
-
-                                                        thanksMsg.innerHTML = cf7Message.innerHTML;
-                                                        thanksMsg.className = cf7Message.className;
-                                                        thanksMsg.id = 'ccb-thanks-message';
-
-                                                        thanksMsg.style.display = "block";
-                                                        cfForm.parentNode.parentNode.insertBefore(thanksMsg, cfForm.parentNode);
-                                                    }
-
-                                                    cfForm.parentNode.parentNode.insertBefore(stripe, cfForm.parentNode);
-                                                    cfForm.parentNode.parentNode.insertBefore(stripeBtnWrap, cfForm.parentNode);
-                                                    cfForm.style.display = 'none';
-                                                    vm.generateStripe(false);
-
-                                                    stripeBtn.addEventListener('click', function () {
-                                                        vm.stripe.stripe.createToken(vm.stripe.stripeCard).then(function (result) {
-                                                            vm.redirectData.stripe = result;
-                                                            vm.stripeResult(vm.redirectData.params, vm.redirectData.item_name, vm.redirectData.stripe, vm.redirectData.payment);
-                                                        });
-                                                    })
-
-                                                }, 500)
-
-                                            }
-                                        }
-                                    }
-                                }, false );
-                            }
-                        }
                     },
 
                     nextButtonCallback: function (forms, descriptions, currency) {
+
                         let i = 0;
                         let vm = this;
                         let subtotal = '';
                         let totalFound = '';
                         let text = forms[0].formFields.body;
 
-
                         vm.nextButton = false;
+
                         String.prototype.replaceAll = function (search, replace) {
                             return this.split(search).join(replace);
                         };
 
                         descriptions.forEach(function (element) {
                             let value = vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0;
-                            let alias = vm.calcTotal[element.key] ? vm.calcTotal[element.key].label : '';
-                            subtotal += element.label +': ';
-
-                            if(alias) subtotal += ' ('+ alias +') ';
-
-                            subtotal += value +'\n';
+                            subtotal += element.label +': ' + value +'\n';
                         });
 
                         if (vm.formula.length > 0) {
@@ -788,34 +480,7 @@ import store from './data';
                         }
 
                         if (document.querySelector('.ccb-contact-form7')) {
-                            let $form = document.querySelector('.ccb-contact-form7 form');
-                            $('.ccb-contact-form7 form ccb-action').remove();
-
-                            if($form.querySelector('.wpcf7-submit')) $form.querySelector('.wpcf7-submit').parentElement.style.display = 'block';
-                            let textarea = document.querySelectorAll('.ccb-contact-form7')[vm.iteration].querySelector('textarea');
-                            if(textarea) textarea.value = text;
-                            let redirect;
-
-
-                            if(forms[0].formFields.payment && forms[0].formFields.paymentMethod){
-                                redirect = true;
-                                vm.redirectData = {
-                                    params: forms,
-                                    item_name:  forms[0].general.title,
-                                    payment: forms[0].formFields.payment,
-                                    type: forms[0].formFields.paymentMethod,
-                                    descriptions: descriptions,
-                                };
-
-                                if($form.querySelector('.ccb-action')) $form.querySelector('.ccb-action').remove();
-                                let ccbInp = document.createElement('input');
-                                ccbInp.type = 'hidden';
-                                ccbInp.name = 'ccb-action';
-                                ccbInp.value = '1';
-                                $form.appendChild(ccbInp);
-                            }
-
-                            vm.applyContactForm($form, redirect);
+                            document.querySelectorAll('.ccb-contact-form7')[vm.iteration].querySelector('textarea').value = text;
                         }
                     },
 
@@ -833,8 +498,8 @@ import store from './data';
 
                     editItem: function () {
                         let vm = this;
-                        let id = vm.checkURI('id');
-                        if (vm.checkURI('action') === 'edit' && id) {
+                        if (vm.checkURI('action') === 'edit' && vm.checkURI('id')) {
+                            let id = vm.checkURI('id');
                             vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/edit-listing/', {id: id}).then(function (response) {
                                 let data = response.body.message.field;
                                 if (response.body.success) {
@@ -849,15 +514,10 @@ import store from './data';
                                     vm.projectName = data.project_name;
                                     vm.projectNameMain = data.project_name;
                                     vm.formula = response.body.message.formula;
-                                    vm.custom_fields = data.custom_fields;
-                                    vm.styleStore = Object.assign({}, vm.styleStore, data.defaults);
-
 
                                     if (data.settings.length) {
                                         vm.settingsId = 0;
                                         vm.settings = data.settings;
-                                        if(vm.settings[0] && vm.settings[0].currency)
-                                            vm.currency_settings = vm.settings[0].currency;
                                     }
                                 }
                             });
@@ -892,6 +552,19 @@ import store from './data';
                         vm.closeModal();
                     },
 
+                    setOption: function () {
+                        let vm = this;
+                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/get-styles/').then(function (response) {
+                            if (response.body.success) {
+                                vm.load = true;
+                                vm.styles = response.body.message;
+                            } else {
+                                vm.load = true;
+                                vm.styles = store.getters.getStyles;
+                            }
+                        });
+                    },
+
                     stmCalendarField: function (index, total, id, alias, value = null) {
 
                         let vm = this;
@@ -920,248 +593,48 @@ import store from './data';
                         window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=listing');
                     },
 
-                    stmAutoCalc: function (response) {
+                    stmAutoCalc: function () {
                         let vm = this;
-
-                        if(typeof response === "undefined"){
-                            if (typeof stmCalculate !== 'undefined' && stmCalculate.hasOwnProperty('id')) {
-                                let currentId = stmCalculate.id;
-                                vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/auto-calc/', {
-                                    id: currentId,
-                                }).then(function (response) {
-                                    console.log(response);
-                                    if (response.body.success) {
-                                        let fields = response.body.message;
-                                        let formula = fields['stm-formula'];
-
-                                        if(fields['currency_settings'])
-                                            vm.currency_settings = fields['currency_settings'];
-
-                                        if (fields['stm-fields']) {
-                                            fields['stm-fields'].forEach(function (elem, index) {
-                                                let value;
-                                                let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
-                                                if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
-
-                                                    if(elem.default.indexOf('_') !== -1){
-                                                        elem.default = elem.default.split('_')[0];
-                                                        let option = elem.options.find(_item => _item.optionValue === elem.default);
-                                                        value = {value: elem.default, label: option.optionText};
-                                                    }
-                                                    value = value || elem.default;
-                                                    vm.stmToCalculate(value, formula, index, elem.alias, unit);
-                                                }
-                                            });
-                                        }
+                        if (typeof stmCalculate !== 'undefined' && stmCalculate.hasOwnProperty('id')) {
+                            let currentId = stmCalculate.id;
+                            vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/auto-calc/', {
+                                id: currentId,
+                            }).then(function (response) {
+                                if (response.body.success) {
+                                    let fields = response.body.message;
+                                    let formula = fields['stm-formula'];
+                                    if (fields['stm-fields']) {
+                                        fields['stm-fields'].forEach(function (elem, index) {
+                                            let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
+                                            if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
+                                                vm.stmToCalculate(elem.default, formula, index, elem.alias, unit);
+                                            }
+                                        });
                                     }
-                                    setTimeout(function () {
-                                        vm.isCalcReady = true;
-                                    }, 2000);
-                                });
-                            }
-                        }else{
-                            let formula = response['stm-formula'];
-                            if(response['currency_settings'])
-                                vm.currency_settings = response['currency_settings'];
-                            if (response['stm-fields']) {
-
-                                response['stm-fields'].forEach(function (elem, index) {
-                                    let value;
-                                    let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
-                                    if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
-                                        if(elem.default.indexOf('_') !== -1){
-                                            elem.default = elem.default.split('_')[0];
-                                            let option = elem.options.find(_item => _item.optionValue === elem.default);
-                                            value = {value: elem.default, label: option.optionText};
-                                        }
-                                        value = value || elem.default;
-
-                                        vm.stmToCalculate(value, formula, index, elem.alias, unit);
-                                    }else if(elem && elem._tag === 'cost-checkbox') {
-                                        vm.stmToCalculate([], formula, index, elem.alias, 1, elem.allowCurrency);
-                                    }
-                                });
-
-                                let noFields = response['stm-fields'].find(element =>  element.hasOwnProperty('default') || (element._tag === 'cost-checkbox'|| element.type !== 'Total' || element.type === 'Date Picker'));
-                                if(noFields === undefined) {
-                                    response['stm-fields'].forEach(element => {
-                                        vm.formula = [];
-                                        if(element.costCalcFormula.indexOf('_field_id_') === -1){
-                                            let summary = eval(element.costCalcFormula);
-                                            summary = summary !== summary || !isFinite(summary) ? 0 : summary;
-                                            let val = summary;
-                                            if(vm.currency_settings)
-                                                val = vm.get_currency_format(summary, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
-
-                                            vm.formula.push({
-                                                total: val,
-                                                label: element.label
-
-                                            });
-                                        }
-                                    })
-                                }
-
-                            }
-
-                            setTimeout(function () {
-                                vm.isCalcReady = true;
-                            }, 2000);
-                        }
-                    },
-
-
-                    applyImporter: function() {
-                        let vm = this;
-                        let demo = vm.demoImport;
-                        demo.file = document.querySelector('#ccb-file');
-                        demo.file.click();
-                    },
-
-                    loadImage: function () {
-                        let vm = this;
-                        let demo = vm.demoImport;
-
-                        if(demo.file.value)
-                            demo.noFile = demo.file.value.match(/[\/\\]([\w\d\s\.\-\(\)]+)$/)[1];
-                        else
-                            demo.noFile = 'No file chosen';
-
-                        let fileToUpload = vm.$refs['image-file'].files[0];
-
-                        if (fileToUpload) {
-                            demo.files = fileToUpload;
-                        }
-                    },
-
-                    importNewLayout: function(){
-                        let vm = this;
-                        let demo = vm.demoImport;
-                        if(demo.files){
-                            let formData = new FormData();
-                            let _id = vm.generateId();
-                            formData.append('type', 'single');
-                            formData.append('file', demo.files);
-
-                            vm.$set(demo.image, 'message', '');
-                            vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/custom-demo-import/', formData).then(function (response) {
-                                if(response.body.success) {
-                                    demo.files = null;
-                                    demo.noFile = 'No file chosen';
-                                    vm.$set(demo.image, 'file', '');
-
-                                    demo.info = response.body.message;
-                                    for(let index in demo.info)
-                                        demo.info_progress[index] = 0;
-                                    demo.custom = true;
-                                    vm.importDemos();
                                 }
                             });
                         }
                     },
 
-                    getImportData: function(){
-                        let vm = this;
-                        vm.demoImport.load = true;
-                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/demo-import/').then(function(response){
-                            vm.demoImport.load = false;
-                            vm.demoImport.info = response.body;
-                            for(let index in vm.demoImport.info)
-                                vm.demoImport.info_progress[index] = 0;
-                        });
-                    },
-
-                    importDemos: function(){
-                        let vm = this;
-
-                        vm.demoImport.progress_load = true;
-                        vm.demoImport.step = Object.keys(vm.demoImport.info);
-                        vm.demoImport.step_progress = vm.demoImport.step[0];
-
-                        vm.progressImport();
-                    },
-
-                    progressImport: function(){
-                        let vm = this;
-
-                        let demo = vm.demoImport;
-                        let params = { step:demo.step_progress, key:demo.info_progress[demo.step_progress] };
-                        if(demo.custom) params['is_custom_import'] = true;
-
-                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/demo-import-run/', params).then(function(response){
-
-                            demo.progress_data += response.body.data+" \n ";
-                            let textarea = document.querySelector('#progress_data_textarea');
-                            textarea.scrollTop = textarea.scrollHeight;
-                            if(demo.info[demo.step_progress] > demo.info_progress[demo.step_progress]) {
-                                demo.info_progress[demo.step_progress] = response.body.key;
-                                demo.progress = Math.ceil( (response.body.key / demo.info[demo.step_progress]) * 100 );
-                            }
-
-                            if(demo.info[demo.step_progress] === demo.info_progress[demo.step_progress]) {
-                                demo.step_progress = vm.nextKey(demo.info, demo.step_progress);
-                                demo.progress = 0;
-                                vm.initListings();
-                            }
-
-                            if(demo.step_progress != null && response.body.success){
-                                vm.progressImport();
-                            }
-
-                            if(demo.step_progress == null){
-                                demo.finish = true;
-                                demo.progress_load = false;
-                            }
-                        });
-                    },
-
-                    nextKey: function(db, key) {
-                        let keys = Object.keys(db), i = keys.indexOf(key); i++;
-                        if(typeof keys[i] != "undefined")
-                            return keys[i];
-                        return null;
-                    },
-
-                    clearDom: function(hide, show) {
-                        if(document.querySelector('#ccb-thanks-message')) document.querySelector('#ccb-thanks-message').style.display = hide;
-                        if(document.querySelector('#stm-lms-stripe')) document.querySelector('#stm-lms-stripe').style.display = hide;
-                        if(document.querySelector('.ccb-stripeBtn-wrap')) document.querySelector('.ccb-stripeBtn-wrap').style.display = hide;
-                        if(document.querySelector('.ccb-contact-form7 form')) document.querySelector('.ccb-contact-form7 form').style.display = show;
-                    },
-
-                    stmToCalculate(value, mainFormula, id, alias, unit = 1, allowRound = false) {
+                    stmToCalculate(value, mainFormula, id, alias, unit = 1) {
                         let vm = this;
                         vm.nextButton = true;
-                        vm.showStripe = false;
                         vm.errorMessage = false;
-
-
-                        if(typeof wpcf7 !== "undefined") {
-                            vm.clearDom('none', 'block');
-                        }
-
 
                         let _formula = JSON.parse(JSON.stringify(mainFormula));
                         if (typeof value === 'string' || typeof value === 'number') {
+                            value = parseFloat(value);
                             vm.calcTotal[id] = {value: value ? value * unit : 0, alias: alias};
-                        } else if (Array.isArray(value)) {
+                        } else if (typeof value === 'object') {
                             let total = 0;
                             for (let j in value) {
-                                total += value[j];
+                                total += parseFloat(value[j]);
                             }
                             vm.calcTotal[id] = {value: total, alias: alias};
-                        }else if(typeof value === 'object'){
-                            vm.calcTotal[id] = {value: value.value, alias: alias, label: value.label};
                         }
-
-
 
                         _formula.forEach(function (item) {
                             vm.calcTotal.forEach(element => {
-
-                                if(allowRound)
-                                    element.value = Math.round(element.value);
-
                                 item.formula = item.formula.replace(new RegExp(element.alias, 'g'), element.value);
                             });
                         });
@@ -1169,20 +642,11 @@ import store from './data';
                         let replacement = ['range_field_id_', 'radio_field_id_', 'quantity_field_id_', 'dropDown_field_id_', 'checkbox_field_id_', 'datePicker_field_id_'];
 
                         _formula.forEach(function (element) {
-
                             let i = 0;
                             while (element.formula.indexOf('_field_id_') !== -1) {
                                 let position = element.formula.indexOf(replacement[i]);
                                 if (position !== -1) {
-                                    let temp = element.formula.substr(position, replacement[i].length + 2);
-                                    let lastIndex = temp[temp.length - 1];
-
-                                    if(parseInt(lastIndex) !== parseInt(lastIndex)) {
-                                        temp = element.formula.substr(position, replacement[i].length + 1);
-                                    }
-
-                                    element.formula = element.formula.replace(temp, 0);
-
+                                    element.formula = element.formula.replace(element.formula.substr(position, replacement[i].length + 2), 0);
                                 } else {
                                     i++;
                                 }
@@ -1190,40 +654,15 @@ import store from './data';
                         });
 
                         vm.formula = [];
-
                         _formula.forEach(function (element) {
-
                             let summary = eval(element.formula);
                             summary = summary !== summary || !isFinite(summary) ? 0 : summary;
-
-                            let val = summary;
-
-                            if(vm.currency_settings)
-                                val = vm.get_currency_format(summary, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
-
                             vm.formula.push({
-                                total: val,
-                                label: element.label
+                                label: element.label,
+                                total: summary.toFixed(2)
 
                             });
                         });
-
-                    },
-
-                    get_currency_format:function(amount, decimalCount = 2, decimal = ".", thousands = ",") {
-                        try {
-                            decimalCount = Math.abs(decimalCount);
-                            decimalCount = isNaN(decimalCount) ? 2 : decimalCount;
-
-                            const negativeSign = amount < 0 ? "-" : "";
-
-                            let i = parseInt(amount = Math.abs(Number(amount) || 0).toFixed(decimalCount)).toString();
-                            let j = (i.length > 3) ? i.length % 3 : 0;
-
-                            return negativeSign + (j ? i.substr(0, j) + thousands : '') + i.substr(j).replace(/(\d{3})(?=\d)/g, "$1" + thousands) + (decimalCount ? decimal + Math.abs(amount - i).toFixed(decimalCount).slice(2) : "");
-                        } catch (e) {
-                            console.log(e)
-                        }
                     },
 
                     duplicateListing: function(id){
@@ -1254,6 +693,19 @@ import store from './data';
                                 vm.listings.splice(vm.removeArrayId, 1);
                                 vm.stmCloseModal('.ccb-delete-calc');
                             }
+                        });
+                    },
+
+                    changeStyles: function () {
+                        let vm = this;
+                        vm.styles.labelStyles.fontSize = parseInt(vm.styles.labelStyles.fontSize) + 'px';
+                        vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.boxShadow.replace(/inset/gi, ' ');
+                        vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.inset + ' ' + vm.styles.containerStyles.boxShadow;
+
+                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/save-styles/', {
+                            styles: vm.styles,
+                        }).then(function () {
+                            vm.stmCloseModal('.ccb-changes-saved');
                         });
                     },
 
@@ -1311,21 +763,6 @@ import store from './data';
                         return vm.readyFields.length;
                     },
 
-                    setCalendarCss: function () {
-
-                        if(!this.styleStore['date-picker']) return;
-
-                        let styleId = 'custom_styles';
-                        let $ = jQuery;
-                        if($('#' + styleId).length) $('#' + styleId).remove();
-
-                        let datePickerStyles = this.styleStore['date-picker'];
-                        let color = datePickerStyles['background-color'] ? datePickerStyles['background-color'] : '#ffffff';
-
-
-                        let innerStyle = '<style id="' + styleId + '"> .mx-datepicker-popup { background-color: ' + datePickerStyles['background-color'] + ' !important;}</style>';
-                        $('head').append(innerStyle);
-                    }
                 },
 
                 updated() {
@@ -1344,5 +781,6 @@ import store from './data';
         });
 
     })
+
 
 })(jQuery);

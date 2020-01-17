@@ -13,17 +13,16 @@
             </label>
         </div>
         <div class="ccb-temp-sidebar">
-            <div class="ccb-sidebar-info" v-show="access">
-                <div><?php echo __("Name:", "cost-calculator-builder"); ?> <span class="ccb-project-name">{{projectNameMain}}</span>
-                </div>
+            <div class="ccb-sidebar-info" v-show="access" v-bind:class="{'ccb-tools-opacity' : hasAccess, 'ccb-modal-active': toolZIndex}">
+                <div><?php echo __("Name:", "cost-calculator-builder"); ?> <span class="ccb-project-name">{{projectNameMain}}</span></div>
             </div>
             <div class="ccb-modal-body" v-bind:class="{ 'ccb-tools-opacity' : readyFields.length }">
                 <p>
-                    <button class="accent" @click.prevent="toggleModal()"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
+                    <button type="button" class="accent" @click.prevent="toggleModal(event)"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
                 </p>
 
                 <cost-modal v-if="modal.isOpen" :has-mask="modal.hasMask" :can-click-mask="modal.canClickMask"
-                            :has-x="modal.hasX" @toggle="toggleModal">
+                            :has-x="modal.hasX" @toggle.prevent="toggleModal()">
                     <article v-cloak>
                         <section class="ccb-modal-section" v-if="previewSuccess">
                             <div class="form-wrapper">

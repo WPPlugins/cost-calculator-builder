@@ -2,10 +2,10 @@
 
 Contributors: Stylemix
 Donate link: https://stylemixthemes.com
-Tags: cost calculator, calculator, calculator form builder
+Tags: cost calculator, calculator, calculator form builder, cost estimation
 Requires at least: 4.6
-Tested up to: 5.2
-Stable tag: 1.0
+Tested up to: 5.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,8 @@ Our plugin is built super easy for the visitors of your WordPress website, Cost 
 ○      Quantity Box
 ○      Textbox
 ○      Horizontal Line
+
+[Watch the Plugin Demo here](https://stylemixthemes.com/cost-calculator/)
 
 [Documentation](https://support.stylemixthemes.com/manuals/plugins/CCB_Manual.pdf)
 
@@ -61,6 +63,14 @@ Also, you can import the demo sample using Tools -> Import -> WordPress Import.
 Demo sample XML file included in plugin archive.
 
 == Changelog ==
+
+= 1.1.0 =
+* Description field
+* Duplicate calculator
+* Send subtotals an email
+* Calendar view bug fixed
+* Preloader on redirect/loading calculator
+* Minor bug fixes
 
 = 1.0.9 =
 * Checkboxes problem fixed

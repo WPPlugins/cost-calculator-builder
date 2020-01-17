@@ -147,6 +147,10 @@
     -webkit-transform: rotate(0deg);
 }
 
+.ccb-tab-edit {
+    height: 100%;
+}
+
 .ccb-tab-wrapper .ccb-list {
     color: #666;
 }
@@ -1133,10 +1137,11 @@ input#create-input::placeholder {
 }
 
 #ccbModal select {
-    height: 3.4em;
+    height: 4em;
     line-height: 2;
     padding: 5px 10px;
     width: 100%;
+    min-width: 100%;
 }
 
 #ccbModal select:first-of-type {
@@ -2402,18 +2407,12 @@ section.ccb-modal-section {
     left: -15px;
     top: -10px;
     box-shadow: 0 0 9px rgba(0, 0, 0, 0.2);
-    display: none;
     cursor: pointer;
 }
 
 .main-settings:hover {
     box-shadow: 0 0 9px rgba(41, 68, 219, 0.2);
 }
-
-.ccb-cost-calc-block:hover .main-settings {
-    display: block;
-}
-
 
 /*settings modal*/
 .ccb-main-wrapper {
@@ -3114,12 +3113,21 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
     background: red;
 }
 
-.ccb-green {
-    width: 4.5rem;
+.ccb-green
+{
+    width: 4.2rem;
 }
 
 .ccb-red {
-    width: 5.5rem;
+    width: 5.2rem;
+}
+
+.ccb-blue {
+    width: 6.2rem;
+}
+
+.ccb-listing-buttons.ccb-blue .circle {
+    background: #17a2b8;
 }
 
 .ccb-listing-buttons.ccb-green .circle {
@@ -3255,4 +3263,31 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 
 #ccb-add-option i.fa-plus {
     line-height: 0 !important;
+}
+
+#ccbModal .ccb-input-group input[type=number] {
+    padding: 1rem 1.5rem !important;
+}
+
+.ccb-currency-allow {
+    margin: 30px 0 0;
+}
+
+.ccb-currency-allow input {
+    width: 0;
+}
+
+.ccb-currency-allow ul{
+    padding: 0 !important;
+}
+.ccb-currency-allow ul.ccb-form-checkboxes li label {
+    padding: 12px 15px !important;
+}
+
+.ccb-currency-allow ul.ccb-form-checkboxes li label::before {
+    width: 8% !important;
+}
+
+.ccb-table-body tr td:last-child {
+    padding: 15px 0;
 }

@@ -16,9 +16,9 @@ Vue.component('html-field', {
                 _event: '',
                 type: 'Html',
                 htmlContent: '',
+                description: '',
                 placeholder: '',
                 _tag: 'cost-html',
-                additionalCss: '',
                 additionalStyles: '',
                 icon: 'fab fa-html5',
             }
@@ -52,6 +52,10 @@ Vue.component('html-field', {
                             <i v-bind:class="htmlField.icon"></i>
                             {{htmlField.type}}
                         </h4>
+                        <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="htmlField.description"/>
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
                     </div>
                     <div class="ccb-modal-row">
                     <textarea name="" id="" v-model="htmlField.htmlContent"></textarea>
@@ -64,15 +68,6 @@ Vue.component('html-field', {
                             </h4>
                         </div>
                         <input type="text" v-model="htmlField.additionalStyles">
-                    </div>
-                    <div class="ccb-additional-classes">
-                        <div class="ccb-modal-row">
-                            <h4 class="ccb-title">
-                              <i class="fab fa-css3"></i>
-                                Additional css
-                            </h4>
-                        </div>
-                        <textarea type="text" v-model="htmlField.additionalCss"></textarea>
                     </div>
                     <button v-on:click.prevent="saveItems" class="ccb-submit-button">{{btnMsg}}</button>
                  </div>

@@ -16,6 +16,7 @@ Vue.component('html-field', {
                 _event: '',
                 type: 'Html',
                 htmlContent: '',
+                description: '',
                 placeholder: '',
                 _tag: 'cost-html',
                 additionalStyles: '',
@@ -25,7 +26,6 @@ Vue.component('html-field', {
 
         saveItems: function () {
             let vm = this;
-            // vm.htmlField.htmlContent = document.querySelector('.ck-editor__editable').innerHTML;
             vm.$emit('click', vm.htmlField, vm.id, this.index);
         },
     },
@@ -52,6 +52,10 @@ Vue.component('html-field', {
                             <i v-bind:class="htmlField.icon"></i>
                             {{htmlField.type}}
                         </h4>
+                        <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="htmlField.description"/>
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
                     </div>
                     <div class="ccb-modal-row">
                     <textarea name="" id="" v-model="htmlField.htmlContent"></textarea>

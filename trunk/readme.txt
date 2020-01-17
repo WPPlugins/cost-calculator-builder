@@ -2,10 +2,10 @@
 
 Contributors: Stylemix
 Donate link: https://stylemixthemes.com
-Tags: cost calculator, calculator, calculator form builder, cost estimation, shipping calculator, taxi fare calculator, price calculator, tax calculation
+Tags: cost calculator, calculator, calculator form builder, cost estimation
 Requires at least: 4.6
-Tested up to: 5.4
-Stable tag: 1.2.1
+Tested up to: 5.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,8 +26,6 @@ Our plugin is built super easy for the visitors of your WordPress website, Cost 
 ○      Quantity Box
 ○      Textbox
 ○      Horizontal Line
-
-[Cost Calculator Builder PRO](https://stylemixthemes.com/cost-calculator-plugin/) - Premium version includes Woocommerce Integration, Contact Form 7, Stripe & PayPal Integration, Send Form, reCAPTCHA, Calendar field, Import & Export calculators, and More forms on one web page.
 
 [Watch the Plugin Demo here](https://stylemixthemes.com/cost-calculator/)
 
@@ -65,47 +63,6 @@ Also, you can import the demo sample using Tools -> Import -> WordPress Import.
 Demo sample XML file included in plugin archive.
 
 == Changelog ==
-
-= 1.2.1 =
-* Submit button text field added
-* Range Button Circle Color bug fixed
-* Minor bug fixes
-
-= 1.2 =
-* Minor bug fixes
-
-= 1.1.9 =
-* Minor bug fixes
-
-= 1.1.8 =
-* One click demo import/export
-* Currency settings bug fixed
-* Radio button not clickable bug fixed
-* Minor bug fixes
-
-= 1.1.5 =
-* Remove field issue fixed
-* Duplicate Calc issue fixed
-* Minor bug fixes
-
-= 1.1.4 =
-* Remove !important from inline styles
-* Minor bug fixes
-
-= 1.1.3 =
-* Real-time Customizer feature added - lets you edit your calculator style in real time.
-* Decimals problem fixed
-* Minor bug fixes
-
-= 1.1.2 =
-* Html field bug fixed
-* Bug with currency fixed
-* Bug Total field with space fixed
-* Edit/Save reload the same page
-* Minor bug fixes
-
-= 1.1.1 =
-* Minor bug fixes
 
 = 1.1.0 =
 * Description field

@@ -6,20 +6,20 @@ Vue.component('cost-checkbox', {
             alias: '',
             classes: '',
             checkboxes: '',
+            description: '',
             checkboxValue: [],
             labelFor: 'option',
         }
     },
 
     created() {
-        if (this.args) {
-            this.alias = this.args.alias;
-            this.classes = this.args.additionalStyles;
-            this.label = this.args.label ? this.args.label : '';
-            this.checkboxes = this.args.options ? this.args.options : '';
-            if (this.args.default && parseFloat(this.args.default)) {
-                this.checkboxValue.push(parseFloat(this.args.default));
-            }
+        let vm = this;
+        if (vm.args) {
+            vm.alias = vm.args.alias;
+            vm.classes = vm.args.additionalStyles;
+            vm.label = vm.args.label ? this.args.label : '';
+            vm.checkboxes = vm.args.options ? vm.args.options : '';
+            vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
         }
     },
 
@@ -45,6 +45,7 @@ Vue.component('cost-checkbox', {
                      <input  type="checkbox" :id="labelFor + index + '_calc_id_' + calc" type="checkbox"  :value="item.optionValue" @change="changed">
                      <label class="light" :for="labelFor + index + '_calc_id_' + calc" :class="classes">{{item.optionText}}</label><br>
                   </template>
+                  <p class="ccb-inner-description"><small>{{description}}</small></p>
               </div>
               `,
 });

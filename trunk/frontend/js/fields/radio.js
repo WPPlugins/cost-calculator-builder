@@ -27,11 +27,9 @@ Vue.component('radio-button', {
                 onValue: null,
                 description: '',
                 _event: 'change',
-                allowRound: false,
-                additionalCss: '',
                 _tag: 'cost-radio',
-                additionalStyles: '',
                 allowCurrency: false,
+                additionalStyles: '',
                 type: 'Radio Button',
                 icon: 'fa-dot-circle',
                 alias: 'radio_field_id_',
@@ -68,7 +66,7 @@ Vue.component('radio-button', {
                     <div class="ccb-input-group ccb-input-group-icon">
                         <select v-model="radioField.default">
                             <option value="">Select a default value</option>
-                            <option v-for="(value, index) in radioField.options" :key="index" :value="value.optionValue + '_' + index">{{value.optionText}}</option>
+                            <option v-for="(value, index) in radioField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
                         </select>
                         <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                     </div>
@@ -76,7 +74,6 @@ Vue.component('radio-button', {
                         <div class="ccb-available-form-fields-container">
                             <ul class="ccb-form-checkboxes">
                                 <li><input type="checkbox" id="allowCurrency" v-model="radioField.allowCurrency"><label for="allowCurrency">{{ radioField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
-                                <li><input type="checkbox" id="allowRound" v-model="radioField.allowRound" value="1"><label for="allowRound">{{ radioField.allowRound ? 'Round value to Whole enabled' : 'Round value to Whole disabled' }}</label></li>
                             </ul>
                         </div>      
                     </div>
@@ -119,16 +116,7 @@ Vue.component('radio-button', {
                                 Additional classes
                             </h4>
                         </div>
-                        <input type="text" v-model="radioField.additionalStyles">
-                    </div>
-                    <div class="ccb-additional-classes">
-                        <div class="ccb-modal-row">
-                            <h4 class="ccb-title">
-                              <i class="fab fa-css3"></i>
-                                Additional css
-                            </h4>
-                        </div>
-                        <textarea type="text" v-model="radioField.additionalCss"></textarea>
+                        <input type="text" v-model="radioField.additionalStyles"></input>
                     </div>
                     <button v-on:click="$emit(\'click\', radioField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>`,

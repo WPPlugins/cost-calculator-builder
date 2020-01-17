@@ -28,9 +28,11 @@ Vue.component('range-field', {
                 _id:  null,
                 minValue: 0,
                 maxValue: 100,
+                description: '',
                 _event: 'change',
                 _tag: 'cost-range',
                 additionalStyles: '',
+                allowCurrency: false,
                 type: 'Range Button',
                 icon: 'far fa-exchange',
                 alias: 'range_field_id_',
@@ -50,6 +52,10 @@ Vue.component('range-field', {
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
                         <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="rangeField.description" />
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
+                        <div class="ccb-input-group ccb-input-group-icon">
                             <input type="number" placeholder="Min Value" class="ccb-num"
                                    v-model="rangeField.minValue"/>
                             <div class="ccb-input-icon"><i class="fas fa-backward"></i></div>
@@ -63,7 +69,7 @@ Vue.component('range-field', {
                             <input type="number" placeholder="Step" class="ccb-num" v-model="rangeField.step"/>
                             <div class="ccb-input-icon"><i class="far fa-signal"></i></div>
                         </div>
-                        <div class="ccb-input-group ccb-input-group-icon" v-if="rangeField.hasOwnProperty('default')">
+                        <div class="ccb-input-group ccb-input-group-icon">
                             <input type="text" placeholder="Default Value" v-model="rangeField.default" />
                             <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                         </div>
@@ -71,6 +77,13 @@ Vue.component('range-field', {
                             <input type="number" placeholder="Add A Unit" class="ccb-num" v-model="rangeField.unit"/>
                             <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                         </div>
+                    </div>
+                    <div class="ccb-currency-allow">
+                        <div class="ccb-available-form-fields-container">
+                            <ul class="ccb-form-checkboxes">
+                                <li><input type="checkbox" id="allowCurrency" v-model="rangeField.allowCurrency"><label for="allowCurrency">{{ rangeField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                            </ul>
+                        </div>      
                     </div>
                     <div class="ccb-additional-classes">
                         <div class="ccb-modal-row">

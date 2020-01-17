@@ -7,3 +7,8 @@
 <label for="ccb-calc-list" class="ccb-tab-label" v-on:click="changePosition">
     <i class="fas fa-list-alt" v-on:click="changePosition"></i><?php echo __("Existing", "cost-calculator-builder"); ?>
 </label>
+
+<input type="radio" name="ccb-calc-radio" id="ccb-custom-calc" class="ccb-tab-custom ccb-tab-custom-for-pos">
+<label for="ccb-custom-calc" class="ccb-tab-label ccb-custom-calc" v-on:click="changePosition">
+    <i class="fas fa-wrench" v-on:click="changePosition"></i><?php echo __("Custom", "cost-calculator-builder"); ?>
+</label>

@@ -10,35 +10,12 @@ Vue.component('stm-show-preview', {
 
     created(){
         this.range = this.field.range && Boolean(parseInt(this.field.range)) ? true : this.range;
-        this.applyCSS();
-    },
-
-    watch : {
-        styles : {
-            deep : true,
-            handler : function(value) {
-                this.applyCSS();
-            }
-        }
     },
 
     methods: {
         stmCallback: function (value, total, id, alias, unit) {
             this.$emit('stm-callback', value, total, id, alias, unit);
         },
-        applyCSS : function() {
-            let _this = this;
-            Vue.nextTick(function () {
-                if(!_this.styles['date-picker']) return;
-                let styleId = 'custom_styles';
-                let $ = jQuery;
-                if($('#' + styleId).length) $('#' + styleId).remove();
-
-                let datePickerStyles = _this.styles['date-picker'];
-                let innerStyle = '<style id="' + styleId + '"> .mx-datepicker-popup { background-color: ' + datePickerStyles['background-color'] + '}</style>';
-                $('head').append(innerStyle);
-            })
-        }
     },
     template: `
                 <template v-if="field._tag === 'cost-quantity'">
@@ -46,8 +23,10 @@ Vue.component('stm-show-preview', {
                         :id="id"
                         :args="field"
                         :total="total"
-                        :styles="styles"
-                        v-on:keyup="stmCallback">
+                        v-on:keyup="stmCallback"
+                        :fields="styles ? styles.fieldStyles : {}" 
+                        :labels="styles ? styles.labelStyles : {}"
+                        >
                     </cost-quantity>
                 </template>
                 
@@ -57,7 +36,8 @@ Vue.component('stm-show-preview', {
                         :args="field"
                         :total="total"
                         v-on:change="stmCallback"
-                        :styles="styles"
+                        :fields="styles ? styles.fieldStyles : {}" 
+                        :labels="styles ? styles.labelStyles : {}"
                         >
                     </cost-range>
                 </template>
@@ -68,7 +48,8 @@ Vue.component('stm-show-preview', {
                         :args="field"
                         :total="total"
                         v-on:change="stmCallback"
-                        :styles="styles"
+                        :fields="styles ? styles.fieldStyles : {}" 
+                        :labels="styles ? styles.labelStyles : {}"
                         >
                     </cost-drop-down>
                 </template>
@@ -79,7 +60,8 @@ Vue.component('stm-show-preview', {
                         :args="field"
                         :total="total"
                         v-on:change="stmCallback"
-                        :styles="styles"
+                        :fields="styles ? styles.fieldStyles : {}" 
+                        :labels="styles ? styles.labelStyles : {}"
                         >
                     </cost-checkbox>
                 </template>
@@ -90,13 +72,14 @@ Vue.component('stm-show-preview', {
                         :args="field"
                         :total="total"
                         v-on:change="stmCallback"
-                       :styles="styles"
+                        :fields="styles ? styles.fieldStyles : {}" 
+                        :labels="styles ? styles.labelStyles : {}"
                         >
                     </cost-radio>
                 </template>
                               
                 <template v-else-if="field._tag === 'cost-html'">
-                    <cost-html :styles="styles" :args="field"></cost-html>
+                    <cost-html :args="field"></cost-html>
                 </template>
                                 
                 <template v-else-if="field._tag === 'date-picker'">
@@ -110,7 +93,6 @@ Vue.component('stm-show-preview', {
                                 format='DD/MM/YYYY'
                                 :first-day-of-week='1'
                                 v-model="value"
-                                :style="styles['date-picker']"
                                 v-on:change="$emit('calendar-event', field._id, total, id, field.alias, value)"
                             >
                             </date-picker>
@@ -123,7 +105,7 @@ Vue.component('stm-show-preview', {
                 </template>
                 
                 <template v-else-if="field._tag === 'cost-text'">
-                    <cost-text :styles="styles" :id="id" :args="field"></cost-text>
+                    <cost-text :labels="styles ? styles.labelStyles : {}" :id="id" :args="field"></cost-text>
                 </template>
               `,
 });

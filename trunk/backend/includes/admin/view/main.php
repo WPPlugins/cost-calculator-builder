@@ -31,7 +31,7 @@
                                             $template = '<div class="export_and_import_wrapper">
                                                             <div class="ccb-export-import-wrapper">
                                                                 <div class="listing-install-wrapper">
-                                                                    <a class="ccb-circle-export" href="#ccb-demo-import" rel="modal:open" @click="getImportData">
+                                                                    <a class="ccb-circle-export" :href="location_url + \'/wp-admin/admin.php?import=wordpress\'" target="_blank">
                                                                         <i class="fas fa-download"></i>
                                                                     </a>
                                                                     <span class="ccb-install-button">
@@ -42,7 +42,7 @@
                                                                     <a class="ccb-circle-download disabled">
                                                                         <i class="fas fa-upload"></i>
                                                                     </a>
-                                                                    <a href="https://stylemixthemes.com/cost-calculator-plugin/" id="export_description">
+                                                                    <a href="https://stylemixthemes.com/plugins/cost-calculator-builder-pro/" id="export_description">
                                                                         <span>'. __('This feature is part of', 'cost-calculator-builder') .'</span>
                                                                         <span>'. __('Premium Add-on', 'cost-calculator-builder') .'</span>
                                                                     </a>
@@ -57,6 +57,13 @@
                                         <?php
                                          require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/listing-page.php';
                                         ?>
+                                    </li>
+                                    <li class="ccb-content ccb-tab-custom ccb-tab-custom-for-pos ccb-list">
+                                        <h1><?php echo __("Customize Form", "cost-calculator-builder"); ?></h1>
+                                        <?php
+                                          require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/custom-page.php';
+                                        ?>
+
                                     </li>
                                 </ul>
                             </div>

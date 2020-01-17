@@ -1,5 +1,5 @@
 Vue.component('cost-radio',{
-    props: ['args', 'total', 'id', 'styles', 'calc'],
+    props: ['args', 'total', 'id', 'styles', 'labels', 'calc'],
 
     data:function () {
         return {
@@ -8,75 +8,31 @@ Vue.component('cost-radio',{
             classes: '',
             radioValue: [],
             description: '',
-            allowRound: false,
-            additionalCss: '',
-            labelFor: '',
+            labelFor: 'option',
             radioButtons: null,
-        }
+    }
     },
 
-    methods: {
-        randomID: function() {
-            return '_' + Math.random().toString(36).substr(2, 9);
-        },
-
-        change: function(event, label){
-            let vm = this, value = vm.radioValue;
-
-            if(value.indexOf('_') !== -1){
-                value = value.split('_')[0];
-            }
-
-            vm.$emit('change', {value: value, label: label}, vm.total, vm.id, vm.alias, 1, vm.allowRound)
-        },
-
-        setExtraCss: function() {
-            let type = typeof this.additionalCss;
-            if(!(type === "undefined" || type === "string")) {
-                this.additionalCss = this.additionalCss.split(';');
-                if(this.additionalCss.length) {
-                    for(let i = 0; i < this.additionalCss.length; i++) {
-                        if(typeof this.styles === "object"){
-                            if(typeof this.additionalCss[i] === "string"){
-                                let temp = this.additionalCss[i].split(':');
-                                this.styles['radio-button'][temp[0]] = temp[1];
-                            }
-                        }
-                    }
-                }
-            }
-        },
-    },
-
-    mounted(){
+    created(){
         let vm = this;
-
-        vm.labelFor = 'option' + vm.randomID();
-
         if(vm.args){
             vm.alias = vm.args.alias;
             vm.classes = vm.args.additionalStyles;
             vm.label = vm.args.label ? vm.args.label : '';
             vm.radioButtons = vm.args.options ? vm.args.options : [];
             vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
-            vm.radioValue = vm.args.hasOwnProperty('default') ?  vm.args.default : [];
-            vm.additionalCss = vm.args.hasOwnProperty('additionalCss') ? vm.args.additionalCss : '';
-
-            if(vm.args.hasOwnProperty('allowRound') && vm.args.allowRound)
-                vm.allowRound = vm.args.allowRound;
+            vm.radioValue = vm.args.hasOwnProperty('default') ?  parseFloat(vm.args.default) : [];
         }
-
-        vm.setExtraCss();
     },
 
     template: `
                <div class="ccb-inner-wrapper">
-                    <label :style="styles.labels" v-if="styles">{{label}}:</label>
+                    <label  :style="labels">{{label}}:</label>
                     <template v-for="(item, index) in radioButtons" :key="index">
-                        <input type="radio"  :id="labelFor + '_' + index" @change="change(event, item.optionText)" v-model="radioValue" :name="labelFor" :value="item.optionValue + '_' + index">
-                        <label :style="styles['radio-button']" :for="labelFor + '_' + index" class="light" :class="classes">{{item.optionText}}</label><br>
+                        <input type="radio" :id="labelFor + index + id + '_calc_id_' + calc" v-model="radioValue" :value="item.optionValue" v-on:change="$emit(\'change\', radioValue, total, id, alias)">
+                        <label :for="labelFor + index + id + '_calc_id_' + calc" class="light" :class="classes">{{item.optionText}}</label><br>
                     </template>
-                    <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
+                    <p class="ccb-inner-description"><small>{{description}}</small></p>
                </div>
               `,
 });

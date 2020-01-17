@@ -20,6 +20,7 @@ class STM_Rest_Api
         add_action('rest_api_init', array($this, 'stm_save_settings'));
         add_action('rest_api_init', array($this, 'stm_edit_existing'));
         add_action('rest_api_init', array($this, 'stm_auto_cost_calc'));
+        add_action('rest_api_init', array($this, 'stm_duplicate_calc'));
         add_action('rest_api_init', array($this, 'stm_remove_existing'));
     }
 
@@ -48,6 +49,12 @@ class STM_Rest_Api
     {
         register_rest_route('cost-calc/v1', '/edit-listing/', array('methods' => WP_REST_Server::CREATABLE,
             'callback' => array($this->callbacks, 'stm_edit_existing_callback'),
+        ));
+    }
+
+    public function stm_duplicate_calc(){
+        register_rest_route('cost-calc/v1', '/duplicate-listing/', array('methods' => WP_REST_Server::CREATABLE,
+            'callback' => array($this->callbacks, 'stm_duplicate_calc_callback'),
         ));
     }
 

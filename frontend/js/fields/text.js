@@ -22,6 +22,7 @@ Vue.component('text-area-field', {
                 label: '',
                 _event: '',
                 _id: null,
+                description: '',
                 placeholder: '',
                 _tag: 'cost-text',
                 type: 'Text Area',
@@ -39,6 +40,10 @@ Vue.component('text-area-field', {
                         </h4>
                         <div class="ccb-input-group ccb-input-group-icon">
                             <input type="text" placeholder="Label" v-model="textField.label" />
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
+                        <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="textField.description" />
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
                         <div class="ccb-input-group ccb-input-group-icon">

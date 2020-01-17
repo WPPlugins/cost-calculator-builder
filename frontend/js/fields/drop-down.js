@@ -24,8 +24,10 @@ Vue.component('drop-down-field', {
                 label: '',
                 _id: null,
                 default: '',
+                description: '',
                 _event: 'change',
                 type: 'Drop Down',
+                allowCurrency: false,
                 additionalStyles: '',
                 _tag: 'cost-drop-down',
                 icon: 'fas fa-chevron-down',
@@ -54,13 +56,24 @@ Vue.component('drop-down-field', {
                             <input type="text" placeholder="Label" v-model="dropField.label"/>
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
+                        <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="dropField.description"/>
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
                     </div>
-                    <div class="ccb-input-group ccb-input-group-icon" v-if="dropField.hasOwnProperty('default')"> 
+                    <div class="ccb-input-group ccb-input-group-icon"> 
                         <select v-model="dropField.default">
                             <option value="">Select a default value</option>
-                            <option v-for="(value, index) in dropField.options" :key="index" :value="value.optionValue">{{value.optionValue}}</option>
+                            <option v-for="(value, index) in dropField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
                         </select>
                         <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                    </div>
+                    <div class="ccb-currency-allow">
+                        <div class="ccb-available-form-fields-container">
+                            <ul class="ccb-form-checkboxes">
+                                <li><input type="checkbox" id="allowCurrency" v-model="dropField.allowCurrency"><label for="allowCurrency">{{ dropField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                            </ul>
+                        </div>      
                     </div>
                     <div class="ccb-modal-row">
                         <div id="ccb-add-option" class="ccb-col-half">

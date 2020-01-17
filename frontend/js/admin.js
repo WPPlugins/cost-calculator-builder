@@ -48,6 +48,7 @@ import store from './data';
                         showTools: false,
                         toolZIndex: false,
                         stmDisplay: false,
+                        isCalcReady: false,
                         dateDescription: [],
                         projectNameMain: '',
                         iteration: iteration,
@@ -91,6 +92,9 @@ import store from './data';
                         }
                     });
                     vm.stmAutoCalc();
+                    setTimeout(function () {
+                        vm.isCalcReady = true;
+                    }, 2000)
                 },
 
                 computed: {
@@ -167,11 +171,17 @@ import store from './data';
                         });
                     },
 
-                    toggleModal: function () {
+                    toggleModal: function (event) {
                         let vm = this;
+
+                        if(typeof event !== "undefined" && !event.screenX){
+                            return;
+                        }
+
                         vm.calcTotal = [];
                         vm.toolZIndex = !vm.toolZIndex;
                         vm.modal.isOpen = !vm.modal.isOpen;
+
                         if (this.modal.isOpen) {
                             vm.temp = vm.checkTotalFields();
                             vm.previewSuccess = true;
@@ -204,33 +214,37 @@ import store from './data';
                         return result;
                     },
 
-                    sendForm: function (userEmail, subject, fields, ccb_recaptcha, descriptions) {
-                        console.log(descriptions);
+                    sendForm: function (data) {
                         let vm = this;
-
                         let totalDesc = [];
-                        console.log(vm.calcTotal);
 
-                        for(let i in descriptions){
-                            let current = descriptions[i];
-                            totalDesc.push({label: current.label, value: vm.calcTotal[current.key].value})
-                        }
+                        data.descriptions.forEach(function (element) {
+                            totalDesc.push({
+                                label: element.label,
+                                value: vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0
+                            });
+                        });
 
                         vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/send-form/', {
                             mainInfo: {
-                                subject: subject,
-                                userEmail: userEmail,
                                 fields: totalDesc,
+                                subject: data.subject,
+                                currency: data.currency,
+                                userEmail: data.userEmail,
+                                clientEmail: data.clientEmail,
                             },
-                            sendFields: fields,
                             calcTotals: vm.formula,
-                            ccb_recaptcha: ccb_recaptcha,
+                            sendFields: data.fields,
+                            ccb_recaptcha: data.ccb_recaptcha,
+                        }).then(function (response) {
+                            console.log(response.data);
                         })
                     },
 
                     wooCommerceCallback: function (params, item_name, descriptions) {
                         let vm = this;
                         let desc = [];
+
                         descriptions.forEach(function (element) {
                             desc.push({
                                 alias: element.label,
@@ -238,9 +252,16 @@ import store from './data';
                             });
                         });
 
+                        if(vm.formula.length === 0){
+                            return;
+                        }
+
                         $.ajax({
                             type: 'POST',
                             url: '/wp-admin/admin-ajax.php',
+                            beforeSend: function() {
+                                vm.isCalcReady = false;
+                            },
                             data: {
                                 action: 'stm_woo_callback',
                                 descriptions: desc,
@@ -254,7 +275,11 @@ import store from './data';
                                     vm.isActive = false;
                                     window.location.href = data.page;
                                 }
-                            }
+                            },
+                            error: function() {
+                                alert('Something went wrong, please try again!');
+                                vm.isCalcReady = true;
+                            },
                         });
                     },
 
@@ -401,7 +426,6 @@ import store from './data';
                             vm.stmCloseModal('.ccb-error-msg');
                         }
                         vm.projectName = '';
-
                     },
 
                     setSettings: function (field, id) {
@@ -411,26 +435,37 @@ import store from './data';
                         vm.settings[id] = field;
                     },
 
-                    nextButtonCallback: function (forms) {
-
-                        String.prototype.replaceAll = function (search, replace) {
-                            return this.split(search).join(replace);
-                        };
+                    nextButtonCallback: function (forms, descriptions, currency) {
 
                         let i = 0;
                         let vm = this;
+                        let subtotal = '';
                         let totalFound = '';
                         let text = forms[0].formFields.body;
 
                         vm.nextButton = false;
 
+                        String.prototype.replaceAll = function (search, replace) {
+                            return this.split(search).join(replace);
+                        };
+
+                        descriptions.forEach(function (element) {
+                            let value = vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0;
+                            subtotal += element.label +': ' + value +'\n';
+                        });
+
                         if (vm.formula.length > 0) {
                             vm.formula.forEach(function (element, index) {
                                 if (text.indexOf('[ccb-total-' + index + ']') !== -1) {
                                     let regex = '[ccb-total-' + index + ']';
-                                    text = text.replaceAll(regex, element.total);
+                                    text = text.replaceAll(regex, currency + element.total);
                                 }
                             });
+                        }
+
+                        if (text.indexOf('[ccb-subtotal]') !== -1) {
+                            let regex = '[ccb-subtotal]';
+                            text = text.replaceAll(regex, subtotal);
                         }
 
                         let replacement = '[ccb-total-';
@@ -495,6 +530,7 @@ import store from './data';
 
                     saveField: function (data, id = null, index = null) {
                         let vm = this;
+
                         if (id === null) {
                             if (index || index === 0) {
                                 let len = vm.readyFields.length + 1;
@@ -583,6 +619,8 @@ import store from './data';
                     stmToCalculate(value, mainFormula, id, alias, unit = 1) {
                         let vm = this;
                         vm.nextButton = true;
+                        vm.errorMessage = false;
+
                         let _formula = JSON.parse(JSON.stringify(mainFormula));
                         if (typeof value === 'string' || typeof value === 'number') {
                             value = parseFloat(value);
@@ -625,6 +663,19 @@ import store from './data';
 
                             });
                         });
+                    },
+
+                    duplicateListing: function(id){
+                        let vm = this;
+                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/duplicate-listing/', {
+                            id: id,
+                        }).then(function (response) {
+                            if (response.body.success) {
+                                vm.listings = response.body.listings;
+                                vm.stmCloseModal('.ccb-duplicate-calc');
+                            }
+                        });
+
                     },
 
                     removeFromListing: function (id, index) {
@@ -699,7 +750,7 @@ import store from './data';
                         let needle = 0;
                         let hasAccess = true;
 
-                        keys.sort().forEach(function (element) {
+                        keys.sort((a, b) => a - b).forEach(function (element) {
                             if (element !== count && hasAccess) {
                                 needle = count;
                                 hasAccess = false;
@@ -707,6 +758,7 @@ import store from './data';
                                 count++;
                             }
                         });
+
                         if (!hasAccess) return needle;
                         return vm.readyFields.length;
                     },

@@ -1,12 +1,10 @@
 Vue.component('cost-html', {
-    props: ['args', 'styles'],
+    props: ['args'],
     data: function(){
         return {
             classes: '',
             description: '',
             htmlContent: '',
-            additionalCss: '',
-
         }
     },
 
@@ -14,14 +12,13 @@ Vue.component('cost-html', {
         if(this.args){
             this.classes = this.args.additionalStyles;
             this.htmlContent = this.args.htmlContent ? this.args.htmlContent : '';
-            this.additionalCss = this.args.hasOwnProperty('additionalCss') ? this.args.additionalCss : '';
+            this.description = this.args.hasOwnProperty('description') ? this.args.description : '';
         }
-
     },
 
-
     template: `<template>
-                    <div class="ccb-inner-wrapper" v-bind:style="additionalCss" v-html="htmlContent" :class="classes"></div>
+                   <fieldset v-html="htmlContent" :class="classes"></fieldset>
+                   <p class="ccb-inner-description"><small>{{description}}</small></p>
                </template>
              `,
 });

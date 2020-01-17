@@ -10,7 +10,6 @@ Vue.component('total-field', {
         resetValue: function () {
             return {
                 _id: null,
-                currency: '$',
                 type: 'Total',
                 _tag: 'cost-total',
                 costCalcFormula: '',
@@ -60,9 +59,9 @@ Vue.component('total-field', {
                         <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                     </div>
                     <div class="ccb-modal-total-field-formula">
-                        <h6 class="ccb-title">
-                            Calculator formula
-                        </h6>  
+                    <h6 class="ccb-title">
+                        Calculator formula
+                    </h6>  
                         <textarea name="message" :id="'ccb-formula-' + id" placeholder="Enter any formula to calculate..." class="ccb-calc-input total-formula" v-model="totalField.costCalcFormula"></textarea>
                     </div>
                     <div class="ccb-tools-opacity ccb-form-wrap">  

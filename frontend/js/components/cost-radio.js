@@ -7,6 +7,7 @@ Vue.component('cost-radio',{
             alias: '',
             classes: '',
             radioValue: [],
+            description: '',
             labelFor: 'option',
             radioButtons: null,
     }
@@ -19,7 +20,8 @@ Vue.component('cost-radio',{
             vm.classes = vm.args.additionalStyles;
             vm.label = vm.args.label ? vm.args.label : '';
             vm.radioButtons = vm.args.options ? vm.args.options : [];
-            vm.radioValue = this.args.default && parseFloat(this.args.default) ?  parseFloat(this.args.default) : [];
+            vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
+            vm.radioValue = vm.args.hasOwnProperty('default') ?  parseFloat(vm.args.default) : [];
         }
     },
 
@@ -30,6 +32,7 @@ Vue.component('cost-radio',{
                         <input type="radio" :id="labelFor + index + id + '_calc_id_' + calc" v-model="radioValue" :value="item.optionValue" v-on:change="$emit(\'change\', radioValue, total, id, alias)">
                         <label :for="labelFor + index + id + '_calc_id_' + calc" class="light" :class="classes">{{item.optionText}}</label><br>
                     </template>
+                    <p class="ccb-inner-description"><small>{{description}}</small></p>
                </div>
               `,
 });

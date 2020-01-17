@@ -1,38 +1,26 @@
 Vue.component('cost-checkbox', {
-    props: ['args', 'total', 'id', 'styles', 'calc'],
+    props: ['args', 'total', 'id', 'labels', 'calc'],
     data: function () {
         return {
             label: '',
             alias: '',
-            styles: '',
             classes: '',
             checkboxes: '',
             description: '',
             checkboxValue: [],
-            additionalCss: '',
-            allowRound: false,
-            labelFor: '',
+            labelFor: 'option',
         }
     },
 
-    mounted() {
+    created() {
         let vm = this;
-
-        vm.labelFor = 'option' + vm.randomID();
-
         if (vm.args) {
             vm.alias = vm.args.alias;
             vm.classes = vm.args.additionalStyles;
             vm.label = vm.args.label ? this.args.label : '';
             vm.checkboxes = vm.args.options ? vm.args.options : '';
             vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
-            vm.additionalCss = vm.args.hasOwnProperty('additionalCss') ? vm.args.additionalCss : '';
-
-            if(vm.args.hasOwnProperty('allowRound') && vm.args.allowRound)
-                vm.allowRound = vm.args.allowRound;
         }
-
-        vm.setExtraCss();
     },
 
     methods: {
@@ -47,40 +35,17 @@ Vue.component('cost-checkbox', {
                 });
             }
 
-            vm.$emit('change', vm.checkboxValue, vm.total, vm.id, vm.alias, 1, vm.allowRound)
-        },
-
-        randomID: function() {
-            return '_' + Math.random().toString(36).substr(2, 9);
-        },
-
-        setExtraCss: function()
-        {
-            let type = typeof this.additionalCss;
-            if(!(type === "undefined" || type === "string")){
-                this.additionalCss = this.additionalCss.split(';');
-                if(this.additionalCss.length) {
-                    for(let i = 0; i < this.additionalCss.length; i++) {
-                        if(typeof this.styles === "object"){
-                            if(typeof this.additionalCss[i] === "string"){
-                                let temp = this.additionalCss[i].split(':');
-                                this.styles['checkbox'][temp[0]] = temp[1];
-                            }
-                        }
-                    }
-                }
-            }
-        },
-
+            vm.$emit('change', vm.checkboxValue, vm.total, vm.id, vm.alias)
+        }
     },
 
     template: `<div class="ccb-inner-wrapper">
-                  <label :style="styles.labels" v-if="styles">{{label}}:</label>
+                  <label :style="labels">{{label}}:</label>
                   <template v-for="(item, index) in checkboxes" :key="index">
-                     <input type="checkbox" v-bind:style="additionalCss" :id="labelFor + '_' + index" type="checkbox"  :value="item.optionValue" @change="changed">
-                     <label :style="styles['checkbox']" class="light" :for="labelFor + '_' + index" :class="classes">{{item.optionText}}</label><br>
+                     <input  type="checkbox" :id="labelFor + index + '_calc_id_' + calc" type="checkbox"  :value="item.optionValue" @change="changed">
+                     <label class="light" :for="labelFor + index + '_calc_id_' + calc" :class="classes">{{item.optionText}}</label><br>
                   </template>
-                  <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
+                  <p class="ccb-inner-description"><small>{{description}}</small></p>
               </div>
               `,
 });

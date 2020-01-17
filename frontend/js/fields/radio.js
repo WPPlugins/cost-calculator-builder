@@ -25,8 +25,10 @@ Vue.component('radio-button', {
                 _id: null,
                 default: '',
                 onValue: null,
+                description: '',
                 _event: 'change',
                 _tag: 'cost-radio',
+                allowCurrency: false,
                 additionalStyles: '',
                 type: 'Radio Button',
                 icon: 'fa-dot-circle',
@@ -55,16 +57,26 @@ Vue.component('radio-button', {
                             <input type="text" placeholder="Label" v-model="radioField.label"/>
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
+                        <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="radioField.description"/>
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
                     </div>
                     
-                    <div class="ccb-input-group ccb-input-group-icon" v-if="radioField.hasOwnProperty('default')">
+                    <div class="ccb-input-group ccb-input-group-icon">
                         <select v-model="radioField.default">
                             <option value="">Select a default value</option>
                             <option v-for="(value, index) in radioField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
                         </select>
                         <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                     </div>
-                    
+                    <div class="ccb-currency-allow">
+                        <div class="ccb-available-form-fields-container">
+                            <ul class="ccb-form-checkboxes">
+                                <li><input type="checkbox" id="allowCurrency" v-model="radioField.allowCurrency"><label for="allowCurrency">{{ radioField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                            </ul>
+                        </div>      
+                    </div>
                     <div class="ccb-modal-row">
                         <div id="ccb-add-option" class="ccb-col-half">
                             <h4>Add Radio</h4>

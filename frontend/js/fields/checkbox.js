@@ -23,10 +23,11 @@ Vue.component('checkbox-field', {
             return {
                 _id: null,
                 label: '',
-                default: '',
+                description: '',
                 _event: 'change',
                 type: 'Checkbox',
                 additionalStyles: '',
+                allowCurrency: false,
                 _tag: 'cost-checkbox',
                 icon: 'fas fa-check-circle',
                 alias: 'checkbox_field_id_',
@@ -53,14 +54,19 @@ Vue.component('checkbox-field', {
                             <input type="text" placeholder="Label" v-model="checkboxField.label" />
                             <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
                         </div>
+                        <div class="ccb-input-group ccb-input-group-icon">
+                            <input type="text" placeholder="Description" v-model="checkboxField.description" />
+                            <div class="ccb-input-icon"><i class="far fa-quote-right"></i></div>
+                        </div>
                     </div>
-                    <div class="ccb-input-group ccb-input-group-icon" v-if="checkboxField.hasOwnProperty('default')">
-                        <select v-model="checkboxField.default">
-                            <option value="">Select a default value</option>
-                            <option v-for="(value, index) in checkboxField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
-                        </select>
-                        <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                    <div class="ccb-currency-allow">
+                        <div class="ccb-available-form-fields-container">
+                            <ul class="ccb-form-checkboxes">
+                                <li><input type="checkbox" id="allowCurrency" v-model="checkboxField.allowCurrency" value="1"><label for="allowCurrency">{{ checkboxField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                            </ul>
+                        </div>      
                     </div>
+                    
                     <div class="ccb-modal-row">
                         <div id="ccb-add-option" class="ccb-col-half">
                             <h4>Add Checkbox</h4>

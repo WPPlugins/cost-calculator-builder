@@ -3,14 +3,24 @@ global $recaptcha;
 global $recaptcha_info;
 function stm_update_or_create_post($stm_temp, $extra, $formula, $settings)
 {
+
+    $title = '';
+    $isDuplicate = false;
+
+    if(is_string($extra)){
+        $isDuplicate = true;
+        $title = is_string($extra) ? $extra : $extra[1];
+    }
+
+
     $my_post = array(
         'post_type' => 'cost-calc',
-        'post_title' => $extra[1],
+        'post_title' => $title,
         'post_status' => 'publish',
     );
 
     $id = wp_insert_post($my_post);
-    update_post_meta($id, 'stm-name', $extra[1]);
+    update_post_meta($id, 'stm-name', $title);
     update_post_meta($id, 'stm-fields', $stm_temp);
     update_post_meta($id, 'stm-formula', $formula);
     update_option('stm_ccb_form_settings_' . $id, $settings);
@@ -70,7 +80,6 @@ function stm_calc_short_code($atts)
     wp_enqueue_script('ccb-vue-text-component', plugins_url('/frontend/js/components/cost-text.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-html-component', plugins_url('/frontend/js/components/cost-html.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-range-component', plugins_url('/frontend/js/components/cost-range.js', STM_CALCULATE));
-    wp_enqueue_script('ccb-ccb-vue-input-component', plugins_url('/frontend/js/components/cost-input.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-radio-component', plugins_url('/frontend/js/components/cost-radio.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-quantity-component', plugins_url('/frontend/js/components/cost-quantity.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-checkbox-component', plugins_url('/frontend/js/components/cost-checkbox.js', STM_CALCULATE));
@@ -102,8 +111,9 @@ function ccb_get_template_calc($post, $calc_id)
         $form = get_option('stm_ccb_form_settings_' . $calc_id);
         $parsed_form = json_encode($form);
 
-        $currency = isset($form[0]['general']) ? $form[0]['general']['currency'] : '$';
+        $currency = isset($form[0]['general']) ? $form[0]['general']['currency'] : '';
         $box_style = isset($form[0]['general']) ? $form[0]['general']['boxStyle'] : 'vertical';
+        $currency_position = isset($form[0]['general']) ? $form[0]['general']['currencyPosition'] : 'left_with_space';
 
         foreach ($formula as $item) {
             if (!empty($item)) {
@@ -113,9 +123,9 @@ function ccb_get_template_calc($post, $calc_id)
         }
 
         if ($box_style === 'vertical') {
-            return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id);
+            return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $currency, $currency_position);
         } elseif ($box_style) {
-            return ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id);
+            return ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $currency, $currency_position);
         }
 
     }
@@ -123,10 +133,10 @@ function ccb_get_template_calc($post, $calc_id)
     return __('No calculator was found', 'cost-calculator-builder');
 }
 
-function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id)
+function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $currency, $currency_position)
 {
     $output = '<div class="ccb-main-calc">
-                      <div class="ccb-main-wrapper">
+                      <div class="ccb-main-wrapper" v-if="isCalcReady">
                         <div class="form-wrapper">
 		                    <div :style="styles ? styles.containerStyles : {}" class="form-wrapper-content ccb-left-form-wrapper"><form class="form-inner-content">';
 
@@ -140,7 +150,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
         if ($value['type'] !== 'Total' && $value['type'] !== 'Date Picker') {
 
             if ($value['type'] !== 'Html' && $value['type'] !== 'Text Area' && $value['type'] !== 'Line' && $value['type'] !== 'Input') {
-                $descriptions[] = ['label' => $value['label'], 'key' => $key];
+                $descriptions[] = ['label' => $value['label'], 'key' => $key, 'allow_currency' => isset($value['allowCurrency']) ? $value['allowCurrency'] : 0];
             }
 
             $output .= "<{$value['_tag']} v-on:{$value['_event']}='stmToCalculate' v-bind:calc='" . $calc_id . "' 
@@ -148,13 +158,14 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
         } elseif ($value['type'] === 'Date Picker') {
 
             $descriptions[] = ['label' => $value['label'], 'key' => $key, 'alias' => $value['alias'], 'date' => true];
+            $field_desc = json_decode($data)->description ? json_decode($data)->description : "";
 
             $output .= '<div class="ccb-inner-wrapper"><label :style="styles ? styles.labelStyles : {}">' . json_decode($data)->label . '</label><div class="ccb-date-picker">';
             $range = filter_var($value['range'], FILTER_VALIDATE_BOOLEAN) ? 'range' : '';
             $output .= "<{$value['_tag']} v-on:change='stmCalendarField($i, $total, $key, \" " . json_decode($data)->alias . " \", date[{$i}])' 
                     format='DD/MM/YYYY' v-model='date[{$i}]' :clearable='false' {$range} :first-day-of-week='1' confirm lang='en'></{$value['_tag']}>";
 
-            $output .= '</div></div>';
+            $output .= '</div><p class="ccb-inner-description"><small>' . $field_desc . '</small></p></div>';
             $i++;
         }
     }
@@ -167,17 +178,24 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
 
     if ($descriptions_display === 'show') {
         $ccb_date = 0;
+
         foreach ($descriptions as $desc) {
+
             if (!isset($desc['date'])) {
-                $output .= "<li>
-                             <span>{$desc['label']}</span>
-                             <span>{{calcTotal.length ? calcTotal[{$desc['key']}] ? calcTotal[{$desc['key']}].value : 0 : 0}}</span>
-                           </li>";
+
+                $subject = "<li>
+                              <span>{$desc['label']}</span>
+                              <span>[left][left_with_space]{{calcTotal.length ? calcTotal[{$desc['key']}] ? calcTotal[{$desc['key']}].value : 0 : 0}}[right][right_with_space]</span>
+                            </li>";
+
+                $output .= get_currency_format($desc, $currency, $currency_position, $subject);
+
             } else {
+
                 $output .= "<li>
                              <span>{$desc['label']}</span>
                              <span>
-                                {{ dateDescription[$ccb_date] ? dateDescription[{$ccb_date}].value : 0 }}
+                                 {{ dateDescription[$ccb_date] ? dateDescription[{$ccb_date}].value : 0 }}
                             </span>
                            </li>";
                 $ccb_date++;
@@ -186,7 +204,8 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
     }
 
     foreach ($totals as $key => $total) {
-        $output .= "<li><span class=\"ccb-summary-desc\">{$total['label']}: </span><span class=\"ccb-summary-value\">{$total['symbol']} {{formula.length ? formula[{$key}].total : 0}}</span></li>";
+        $total_subject = "<li><span class=\"ccb-summary-desc\">{$total['label']}: </span><span class=\"ccb-summary-value\">[left][left_with_space]{{formula.length ? formula[{$key}].total : 0}}[right][right_with_space]</span></li>";
+        $output .= get_currency_format(false, $currency, $currency_position, $total_subject);
     }
 
     $output .= '</ul></div></form>';
@@ -220,7 +239,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                         $parsed_value = json_encode($recaptcha_access);
 
                         $id = uniqid();
-                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton'><cost-send-form id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' v-bind:field='" . $form . "' descriptions='" . json_encode($descriptions) . "'></cost-send-form></div>";
+                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton'><cost-send-form id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . $form . "' description='" . json_encode($descriptions) . "'></cost-send-form></div>";
                         if ($recaptcha_access && !$recaptcha) {
 
                             ?>
@@ -246,7 +265,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                     $output .= do_shortcode('[contact-form-7 id="' . $contactForm . '"]');
                     $output .= '</div>';
                 }
-                $output .= "<div v-show=\"nextButton\" class=\"form-wrapper-content ccb-next-button-wrapper\"><a @click.prevent='nextButtonCallback($parsed_form)' class=\"ccb-next-button\">" . __('Submit', 'cost-calculator-builder') . "</a></div>";
+                $output .= "<div v-show=\"nextButton\" class=\"form-wrapper-content ccb-next-button-wrapper\"><a @click.prevent='nextButtonCallback($parsed_form," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class=\"ccb-next-button\">" . __('Submit', 'cost-calculator-builder') . "</a></div>";
             }
             $output .= '</div>';
 
@@ -278,19 +297,20 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
             $descriptions = json_encode($descriptions);
             $output .= "<div v-show=\"nextButton\" class=\"form-wrapper-content ccb-next-button-wrapper\"><a @click.prevent='wooCommerceCallback($parsed_form,  \"$project_name\", $descriptions)' class=\"ccb-next-button\">" . __('Submit', 'cost-calculator-builder') . "</a></div>";
         }
-        $output .= '</div></div></div></div>';
+
+        $output .= '</div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"><div></div> <div></div> <div></div> <div></div> <div></div></div></div></div>';
 
     } else {
-        $output .= '</div></div></div></div></div>';
+        $output .= '</div></div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"><div></div> <div></div> <div></div> <div></div> <div></div></div></div></div>';
     }
 
     return $output;
 }
 
-function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id)
+function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $currency, $currency_position)
 {
     $output = '<div class="ccb-main-calc ccb-main-horizontal">
-                      <div class="ccb-main-wrapper">
+                      <div class="ccb-main-wrapper" v-if="isCalcReady">
                         <div class="form-wrapper">
 		                    <div class="form-wrapper-content ccb-left-form-wrapper">';
 
@@ -309,21 +329,20 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
         if ($value['type'] !== 'Total' && $value['type'] !== 'Date Picker') {
 
             if ($value['type'] !== 'Html' && $value['type'] !== 'Text Area' && $value['type'] !== 'Line' && $value['type'] !== 'Input') {
-                $descriptions[] = ['label' => $value['label'], 'key' => $key];
+                $descriptions[] = ['label' => $value['label'], 'key' => $key, 'allow_currency' => isset($value['allowCurrency']) ? $value['allowCurrency'] : 0];
             }
 
             $output .= "<{$value['_tag']} v-on:{$value['_event']}='stmToCalculate' v-bind:calc='" . $calc_id . "' 
                               v-bind:labels=\"styles ? styles.labelStyles : {}\" v-bind:args='" . $data . "' v-bind:total='" . $total . "' v-bind:id=\"'{$key}'\"></{$value['_tag']}>";
         } elseif ($value['type'] === 'Date Picker') {
-
             $descriptions[] = ['label' => $value['label'], 'key' => $key, 'alias' => $value['alias'], 'date' => true];
-
+            $field_desc = json_decode($data)->description ? json_decode($data)->description : "";
             $output .= '<div class="ccb-inner-wrapper"><label :style="styles ? styles.labelStyles : {}">' . json_decode($data)->label . '</label><div class="ccb-date-picker">';
             $range = filter_var($value['range'], FILTER_VALIDATE_BOOLEAN) ? 'range' : '';
             $output .= "<{$value['_tag']} v-on:change='stmCalendarField($i, $total, $key, \" " . json_decode($data)->alias . " \", date[{$i}])' 
                     format='DD/MM/YYYY' v-model='date[{$i}]' :clearable='false' {$range} :first-day-of-week='1' confirm lang='en'></{$value['_tag']}>";
 
-            $output .= '</div></div>';
+            $output .= '</div><p class="ccb-inner-description"><small>' . $field_desc . '</small></p></div>';
             $i++;
         }
         $count++;
@@ -334,12 +353,18 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
 
     $descriptions_display = isset($form[0]['general']) && isset($form[0]['general']['descriptions']) ? $form[0]['general']['descriptions'] : 'show';
     if ($descriptions_display === 'show') {
+
         foreach ($descriptions as $desc) {
+
             if (!isset($desc['date'])) {
-                $output .= "<li class='ccb-horizontal-summary-list'>
-                             <span>{$desc['label']}</span>
-                             <span>{{calcTotal.length ? calcTotal[{$desc['key']}] ? calcTotal[{$desc['key']}].value : 0 : 0}}</span>
-                           </li>";
+
+                $subject = "<li class='ccb-horizontal-summary-list'>
+                              <span>{$desc['label']}</span>
+                              <span>[left][left_with_space]{{calcTotal.length ? calcTotal[{$desc['key']}] ? calcTotal[{$desc['key']}].value : 0 : 0}}[right][right_with_space]</span>
+                            </li>";
+
+                $output .= get_currency_format($desc, $currency, $currency_position, $subject);
+
             } else {
                 $output .= "<li>
                              <span>{$desc['label']}</span>
@@ -383,7 +408,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                         $form = json_encode($form[0]);
                         $parsed_value = json_encode($recaptcha_access);
                         $id = uniqid();
-                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton'><cost-send-form id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' v-bind:field='" . $form . "' descriptions='" . $descriptions . "'></cost-send-form></div>";
+                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton'><cost-send-form id=\"{$id}\" :iteration='iteration' v-bind:currency='" . json_encode($currency) . "' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' v-bind:field='" . $form . "' description='" . $descriptions . "'></cost-send-form></div>";
                         if ($recaptcha_access && !$recaptcha) {
 
                             ?>
@@ -409,7 +434,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                     $output .= do_shortcode('[contact-form-7 id="' . $contactForm . '"]');
                     $output .= '</div>';
                 }
-                $output .= "<div v-show=\"nextButton\" class=\"form-wrapper-content ccb-next-button-wrapper\" :class=\"{'next-button-active': nextButton}\"><a @click.prevent='nextButtonCallback($parsed_form)' class=\"ccb-next-button\">" . __('Submit', 'cost-calculator-builder') . "</a></div>";
+                $output .= "<div v-show=\"nextButton\" class=\"form-wrapper-content ccb-next-button-wrapper\" :class=\"{'next-button-active': nextButton}\"><a @click.prevent='nextButtonCallback($parsed_form, $descriptions, $cyrrency)' class=\"ccb-next-button\">" . __('Submit', 'cost-calculator-builder') . "</a></div>";
             }
             if ($paypal || $stripe) {
                 ?>
@@ -441,7 +466,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
         }
     }
 
-    $output .= '</div></div></div></div></div></div>';
+    $output .= '</div></div></div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"><div></div> <div></div> <div></div> <div></div> <div></div></div></div></div>';
 
     return $output;
 }
@@ -480,4 +505,45 @@ function ccb__sanitize_array($items)
         }
     }
     return $items;
+}
+
+function get_currency_format($desc, $currency, $currency_position, $subject)
+{
+    if($desc){
+        $symbol = isset($desc['allow_currency']) && boolval($desc['allow_currency']) ? $currency : '';
+
+        $currency = $symbol ? $currency : false;
+
+        if(!$currency){
+
+            $replacement = ['[left]' ,'[right]', '[right_with_space]', '[left_with_space]'];
+
+            return str_replace($replacement, '', $subject);
+        }
+    }
+
+
+    if ($currency_position === 'left') {
+
+        $output = str_replace('[left]', $currency, $subject);
+        $output = str_replace(['[right]', '[right_with_space]', '[left_with_space]'], '', $output);
+
+    } elseif ($currency_position === 'right') {
+
+        $output = str_replace('[right]', $currency, $subject);
+        $output = str_replace(['[left]', '[right_with_space]', '[left_with_space]'], '', $output);
+
+    } elseif ($currency_position === 'right_with_space') {
+
+        $output = str_replace('[right_with_space]', ' ' . $currency, $subject);
+        $output = str_replace(['[left]', '[right]', '[left_with_space]'], '', $output);
+
+    } else {
+
+        $output = str_replace('[left_with_space]', $currency . ' ', $subject);
+        $output = str_replace(['[left]', '[right]', '[right_with_space]'], '', $output);
+
+    }
+
+    return $output;
 }

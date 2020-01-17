@@ -1,9 +1,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Stylemix - Cost Calculator Builder\n"
+"Project-Id-Version: Cost Calculator Builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-07-31 07:11+0000\n"
+"POT-Creation-Date: 2019-12-09 07:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.3.0; wp-5.2.2"
+"X-Loco-Version: 2.3.1; wp-5.3"
 
 #: backend/helpers/post_type/cost-calc.php:47
 #: backend/helpers/post_type/cost-calc.php:52
@@ -26,36 +26,27 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:21
-msgid "Add"
-msgstr ""
-
 #: backend/helpers/post_type/cost-calc.php:48
 #, php-format
 msgid "Add New %s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/modal.php:37
+#: backend/includes/admin/view/partials/modal.php:64
 msgid "Are you sure to delete this item?"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:90
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:174
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:224
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:115
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:170
 msgid "Background-Color"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:78
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:162
-msgid "Border"
-msgstr ""
-
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:84
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:168
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:109
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:164
 msgid "Border-Radius"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:205
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:90
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:145
 msgid "Box-shadow"
 msgstr ""
 
@@ -64,59 +55,47 @@ msgstr ""
 msgid "Calculator created"
 msgstr ""
 
-#. Description of the plugin
-msgid "Calculator for your website"
-msgstr ""
-
 #: backend/includes/admin/view/partials/info.php:6
 msgid "Calculator saved"
-msgstr ""
-
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:57
-msgid "Cancel"
 msgstr ""
 
 #: backend/includes/admin/view/partials/info.php:22
 msgid "Changes saved"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:9
-msgid "Container"
-msgstr ""
-
 #: backend/includes/Controllers/STM_SettingsController.php:12
-#: backend/includes/Controllers/STM_SettingsController.php:13
 #: backend/includes/admin/view/main.php:12
 msgid "Cost Calculator"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-menu.php:4
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:44
+#. Name of the plugin
+msgid "Cost Calculator Builder"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-menu.php:3
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:170
 msgid "Create"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:1
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:3
 msgid "Create Cost Calculator"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-menu.php:11
+#: backend/includes/admin/view/partials/tab-menu.php:13
 msgid "Custom"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:34
+#: backend/includes/admin/view/main.php:62
 msgid "Customize Form"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:25
-msgid "DELETE"
-msgstr ""
-
-#: backend/includes/admin/view/partials/modal.php:40
+#: backend/includes/admin/view/partials/modal.php:65
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:33
 msgid "Delete"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:23
-msgid "EDIT"
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:27
+msgid "Edit"
 msgstr ""
 
 #: backend/helpers/post_type/cost-calc.php:50
@@ -124,43 +103,40 @@ msgstr ""
 msgid "Edit %s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-menu.php:7
+#: backend/includes/admin/view/partials/tab-menu.php:8
 msgid "Existing"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:28
+#: backend/includes/admin/view/main.php:29
 msgid "Existing Calculators"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:8
-msgid "Field"
-msgstr ""
-
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:19
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:103
-msgid "Font-Color"
-msgstr ""
-
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:29
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:113
-msgid "Font-Family"
-msgstr ""
-
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:24
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:108
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:25
 msgid "Font-Size"
 msgstr ""
 
-#. URI of the plugin
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:14
+msgid "H-Container"
+msgstr ""
+
 #. Author URI of the plugin
 msgid "https://stylemixthemes.com/"
+msgstr ""
+
+#. URI of the plugin
+msgid "https://wordpress.org/plugins/cost-calculator-builder/"
 msgstr ""
 
 #: backend/includes/admin/view/partials/tab-pages/listing-page.php:6
 msgid "ID"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:211
+#: backend/includes/admin/view/main.php:38
+msgid "Import Calculators"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:96
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:151
 msgid "Inset Box-Shadow"
 msgstr ""
 
@@ -168,7 +144,7 @@ msgstr ""
 msgid "Item deleted"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:7
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:8
 msgid "Label"
 msgstr ""
 
@@ -176,14 +152,22 @@ msgstr ""
 msgid "Loading"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:72
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:156
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:193
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:59
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:78
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:133
 msgid "Margin"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:7
+msgid "Name"
 msgstr ""
 
 #: backend/includes/admin/view/partials/info.php:10
 msgid "Name field is empty"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:17
+msgid "Name:"
 msgstr ""
 
 #: backend/helpers/post_type/cost-calc.php:49
@@ -201,10 +185,18 @@ msgstr ""
 msgid "No %s found."
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:66
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:150
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:199
+#: backend/helpers/helper.php:123
+msgid "No calculator was found"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:53
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:84
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:139
 msgid "Padding"
+msgstr ""
+
+#: backend/helpers/helper.php:265 backend/helpers/helper.php:426
+msgid "Pal"
 msgstr ""
 
 #: backend/helpers/post_type/cost-calc.php:54
@@ -212,22 +204,41 @@ msgstr ""
 msgid "Parent %s:"
 msgstr ""
 
+#: backend/helpers/helper.php:265 backend/helpers/helper.php:426
+msgid "Pay"
+msgstr ""
+
+#: backend/helpers/helper.php:262 backend/helpers/helper.php:423
+msgid "Payment Methods"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:137
+msgid "Please drag & drop calculator elements here"
+msgstr ""
+
 #: backend/helpers/post_type/cost-calc.php:45
 msgctxt "post type singular name"
 msgid "Calc"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:5
+#: backend/includes/admin/view/main.php:47
+msgid "Premium Add-on"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:22
+msgid "Preview"
+msgstr ""
+
 #: backend/includes/admin/view/partials/tab-pages/listing-page.php:7
 msgid "Project Name"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:15
-msgid "Project Name:"
+#: backend/helpers/helper.php:275 backend/helpers/helper.php:436
+msgid "Purchase"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:51
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:240
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:179
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:187
 msgid "Save"
 msgstr ""
 
@@ -240,17 +251,43 @@ msgstr ""
 msgid "Short Code"
 msgstr ""
 
-#. Name of the plugin
-msgid "Stylemix - Cost Calculator Builder"
+#: backend/helpers/helper.php:269 backend/helpers/helper.php:430
+msgid "Stripe"
 msgstr ""
 
 #. Author of the plugin
 msgid "StylemixThemes"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:60
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:144
+#: backend/helpers/helper.php:249 backend/helpers/helper.php:279
+#: backend/helpers/helper.php:412 backend/helpers/helper.php:440
+msgid "Submit"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:47
 msgid "Text-shadow"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/listing-page.php:43
+msgid "There are no listings yet"
+msgstr ""
+
+#: backend/includes/admin/view/main.php:46
+msgid "This feature is part of"
+msgstr ""
+
+#: backend/includes/Controllers/STM_Rest_Api_Callbacks.php:153
+msgid "Total Descriptions"
+msgstr ""
+
+#: backend/helpers/helper.php:164 backend/helpers/helper.php:332
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:48
+#: backend/includes/admin/view/partials/tab-pages/create-page.php:89
+msgid "Total Summary"
+msgstr ""
+
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:11
+msgid "V-Container"
 msgstr ""
 
 #: backend/helpers/post_type/cost-calc.php:51
@@ -258,16 +295,17 @@ msgstr ""
 msgid "View %s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:43
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:127
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:30
 msgid "Weight/Style"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:188
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:73
+#: backend/includes/admin/view/partials/tab-pages/custom-page.php:128
 msgid "Width"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:35
+#. Description of the plugin
 msgid ""
-"You can select one of provided signs in order to change calculation logic:"
+"WP Cost Calculator helps you to build any type of estimation forms on a few "
+"easy steps. The plugin offers its own calculation builder."
 msgstr ""

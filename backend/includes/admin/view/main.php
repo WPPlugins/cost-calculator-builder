@@ -5,7 +5,7 @@
         </div>
     </div>
     <div class="ccb-wrapper" :class="{showContent : !preloader}">
-        <form method="post" @submit.prevent="saveCalc">
+        <div>
             <div class="ccb-calc-main clear-both">
                 <div class="ccb-calc-main ccb-bg-white clear-both m-t-30 p-r-15">
                     <div class="ccb-calc-panel-header clear-both">
@@ -76,6 +76,6 @@
                     ?>
                 </div>
             </div>
-        </form>
+        </d>
     </div>
 </div>

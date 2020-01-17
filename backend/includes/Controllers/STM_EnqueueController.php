@@ -44,7 +44,6 @@ class STM_EnqueueController
             wp_enqueue_script('ccb-vue-field-component', plugins_url('/frontend/js/components/cost-field.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-modal-component', plugins_url('/frontend/js/components/cost-modal.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-range-component', plugins_url('/frontend/js/components/cost-range.js', STM_CALCULATE), array(), time(), true);
-            wp_enqueue_script('ccb-vue-input-component', plugins_url('/frontend/js/components/cost-input.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-radio-component', plugins_url('/frontend/js/components/cost-radio.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-free-date', plugins_url('/frontend/js/components/ccb-free-datepicker.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-checkbox-component', plugins_url('/frontend/js/components/cost-checkbox.js', STM_CALCULATE), array(), time(), true);

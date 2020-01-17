@@ -18,6 +18,10 @@
     <?php echo __('Item deleted', 'cost-calculator-builder') ?>
 </div>
 
+<div class="ccb-msg ccb-duplicate-calc">
+    <?php echo __('Item duplicated', 'cost-calculator-builder') ?>
+</div>
+
 <div class="ccb-msg ccb-changes-saved">
     <?php echo __('Changes saved', 'cost-calculator-builder') ?>
 </div>

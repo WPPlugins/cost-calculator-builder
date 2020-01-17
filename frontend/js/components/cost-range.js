@@ -10,6 +10,7 @@ Vue.component('cost-range', {
             rangeValue: 0,
             minValue: null,
             maxValue: null,
+            description: '',
         }
     },
 
@@ -23,6 +24,7 @@ Vue.component('cost-range', {
             vm.step = parseInt(vm.args.step) ? parseInt(vm.args.step) : 100;
             vm.minValue = parseInt(vm.args.minValue) ? parseInt(vm.args.minValue) : 0;
             vm.maxValue = parseInt(vm.args.maxValue) ? parseInt(vm.args.maxValue) : 100;
+            vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
 
             let defVal = parseFloat(vm.args.default) ? parseFloat(vm.args.default) : vm.rangeValue;
             defVal = defVal > vm.maxValue || defVal < vm.minValue ? vm.rangeValue : defVal;
@@ -37,6 +39,7 @@ Vue.component('cost-range', {
                             <input class="ccb-range-slider__range" type="range" value="0" :class="classes" :min="minValue" :step="step" :max="maxValue" v-model="rangeValue" v-on:change="$emit(\'change\', rangeValue, total, id, alias, unit)">
                             <span class="ccb-range-slider__value">{{rangeValue}}</span>
                         </div>
+                        <p class="ccb-inner-description"><small>{{description}}</small></p>
                   </div>
               `,
 });

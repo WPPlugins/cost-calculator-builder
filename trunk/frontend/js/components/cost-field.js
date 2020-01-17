@@ -11,7 +11,7 @@ Vue.component('cost-field', {
 
     created: function () {
         this.dataFields = JSON.stringify(this.field);
-        this.alias = this.field.alias ? '[' + this.field.alias + ']' : '';
+        this.alias = this.field.alias ? '(' + this.field.alias + ')' : '';
         this.type = this.field.type ? this.field.type.toLowerCase().replace(' ', '-') : '';
     },
 
@@ -19,7 +19,7 @@ Vue.component('cost-field', {
                 <div class="ccb-input-tool-filed-form list-group-item">
                     <div class="tools-field">
                         <i :class="field.icon"></i>
-                        <span>{{field.type}}</span> {{alias}} {{field.label ? '- ' + field.label : ''}}
+                        <span>{{field.type}} #{{field._id}}</span> {{alias}} {{field.label ? '- ' + field.label : ''}}
                          <span class="extra-link">
                             <i class="fal fa-pencil" v-on:click="$emit(\'click\', id)" title="Edit Field"></i>
                             <i class="fa fa-trash"v-on:click="$emit(\'remove\', id, order)" title="Remove Field"></i>

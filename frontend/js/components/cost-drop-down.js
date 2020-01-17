@@ -7,19 +7,22 @@
                 label: '',
                 classes: '',
                 options: null,
+                description: '',
                 selectValue: '',
                 label_id: 'ccb_label',
             }
         },
 
         created() {
-            if (this.args) {
-                this.alias = this.args.alias;
-                this.classes = this.args.additionalStyles;
-                this.label = this.args.label ? this.args.label : '';
-                this.options = this.args.options ? this.getOptions(this.args.options) : '';
-                this.selectValue = this.args.default && parseFloat(this.args.default) ? parseFloat(this.args.default) : '';
-                this.label_id += '_' + this.id + '_calc_id_' + this.calc;
+            let vm = this;
+            if (vm.args) {
+                vm.alias = vm.args.alias;
+                vm.classes = vm.args.additionalStyles;
+                vm.label = vm.args.label ? vm.args.label : '';
+                vm.label_id += '_' + vm.id + '_calc_id_' + vm.calc;
+                vm.options = vm.args.options ? vm.getOptions(vm.args.options) : '';
+                vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
+                vm.selectValue = vm.args.default && parseFloat(vm.args.default) ? parseFloat(vm.args.default) : '';
             }
         },
 
@@ -53,9 +56,10 @@
         },
 
         template: ` <div class="ccb-inner-wrapper">
-                    <label :style="labels">{{label}}:</label>
-                    <select :id="label_id" v-model="selectValue" v-on:change="$emit(\'change\', selectValue, total, id, alias)" v-html="options"></select>
-                </div>
+                        <label :style="labels">{{label}}:</label>
+                        <select :id="label_id" v-model="selectValue" v-on:change="$emit(\'change\', selectValue, total, id, alias)" v-html="options"></select>
+                        <p class="ccb-inner-description"><small>{{description}}</small></p>
+                    </div>
               `,
     });
 })(jQuery);

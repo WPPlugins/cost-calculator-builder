@@ -17,7 +17,7 @@
                 <div><?php echo __("Name:", "cost-calculator-builder"); ?> <span class="ccb-project-name">{{projectNameMain}}</span></div>
             </div>
             <div class="ccb-modal-body" v-bind:class="{ 'ccb-tools-opacity' : readyFields.length }">
-                <p class="preview-button">
+                <p>
                     <button type="button" class="accent" @click.prevent="toggleModal(event)"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
                 </p>
 
@@ -27,37 +27,35 @@
                         <section class="ccb-modal-section" v-if="previewSuccess">
                             <div class="form-wrapper">
                                 <template v-if="settings[0] && settings[0].general && settings[0].general.boxStyle === 'horizontal'">
-                                    <div class="form-wrapper-content ccb-left-form-wrapper" >
-                                        <div class="ccb-horizontal-calc-wrapper" :style='styleStore["h-container"]'>
-                                            <h3 :style="{color: styleStore['labels'].color, fontFamily: styleStore['labels']['font-family']}">{{projectName}}</h3>
+                                    <div class="form-wrapper-content ccb-left-form-wrapper">
+                                        <div class="ccb-horizontal-calc-wrapper">
+                                            <h3>{{projectName}}</h3>
                                             <div id="ccb-horizontal-main">
                                                 <stm-show-preview v-for="(value, key) in readyFields"
                                                                   v-on:calendar-event='stmCalendarField'
-                                                                  :key="key" :styles="styleStore" :id="key" :total="temp"
+                                                                  :key="key" :id="key" :styles="styles" :total="temp"
                                                                   :field="value" v-on:stm-callback="stmToCalculate">
                                                 </stm-show-preview>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="ccb-horizontal-calc-wrapper form-wrapper-horizontal-summary" :style='styleStore["h-container"]'>
+                                    <div class="ccb-horizontal-calc-wrapper form-wrapper-horizontal-summary">
                                         <div id="ccb-horizontal-total-summary">
                                             <ul>
-                                                <li class="ccb-horizontal-summary-title" :style="styleStore['total-summary']">
-                                                    <span v-if="settings[0] && settings[0].general && settings[0].general.header_title">
-                                                        <h4>{{settings[0].general.header_title}}</h4>
+                                                <li class="ccb-horizontal-summary-title">
+                                                    <span>
+                                                        <h4><?php echo __('Total Summary', 'cost-calculator-builder');?></h4>
                                                     </span>
                                                 </li>
                                                 <template v-for="(value, key) in readyFields">
-                                                    <li :style="styleStore['total-summary']" class="ccb-horizontal-summary-list" v-if="value.type !== 'Total' && value.type !== 'Date Picker' && value.type !== 'Html' && value.type !== 'Line' && value.type !== 'Text Area' && value.type !== 'Input'">
+                                                    <li class="ccb-horizontal-summary-list" v-if="value.type !== 'Total' && value.type !== 'Date Picker' && value.type !== 'Html' && value.type !== 'Line' && value.type !== 'Text Area' && value.type !== 'Input'">
                                                         <span>{{value.label}}</span>
-                                                        <span v-if="value.allowCurrency">{{calcTotal.length ? calcTotal[key] ? currencyFormatPreview( calcTotal[key].value, value ) : 0 : 0}}</span>
-                                                        <span v-else-if="value.allowRound">{{calcTotal.length ? calcTotal[key] ? Math.round(calcTotal[key].value) : 0 : 0}}</span>
-                                                        <span v-else>{{calcTotal.length ? calcTotal[key] ? calcTotal[key].value : 0 : 0}}</span>
+                                                        <span>{{calcTotal.length ? calcTotal[key] ? calcTotal[key].value : 0 : 0}}</span>
                                                     </li>
-                                                    <li :style="styleStore['total-summary']" v-else-if="value.type === 'Date Picker'">
+                                                    <li v-else-if="value.type === 'Date Picker'">
                                                         <span>{{value.label}}</span>
                                                         <span v-if="dateDescription.length">
-                                                        <template v-for="element in dateDescription">
+                                                        <template v-for="element in dateDescriptiƒon">
                                                             {{ element && element.alias === value.alias ? element.value : ''}}
                                                         </template>
                                                     </span>
@@ -66,43 +64,35 @@
                                                     </span>
                                                     </li>
                                                 </template>
-                                                <li :style="styleStore['total-summary']" class="ccb-horizontal-summary-list" v-for="(value, key) in formula" :key="key">
+                                                <li class="ccb-horizontal-summary-list" v-for="(value, key) in formula" :key="key">
                                                     <span class="ccb-summary-desc">{{value.label}}: </span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-if="currency_settings && currency_settings.currencyPosition === 'left'">{{currency_settings.currency ? currency_settings.currency : ''}}{{value.total ? value.total : 0}}</span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'left_with_space'">{{currency_settings.currency ? currency_settings.currency : ''}} {{value.total ? value.total : 0}}</span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'right'">{{value.total ? value.total : 0 }}{{currency_settings.currency ? currency_settings.currency : ''}}</span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'right_with_space'">{{value.total ? value.total : 0}} {{currency_settings.currency ? currency_settings.currency : ''}}</span>
+                                                    <span class="ccb-summary-value">{{settings[0] && settings[0].general && settings[0].general.currency ? settings[0].general.currency : '$'}} {{value.total ? value.total : 0}}</span>
                                                 </li>
                                             </ul>
                                         </div>
                                     </div>
                                 </template>
                                 <template v-else>
-                                    <div class="form-wrapper-content form-inner-content" id="left_preview" :style='styleStore["v-container"]'>
-                                        <h3 :style="{color: styleStore['labels'].color, fontFamily: styleStore['labels']['font-family']}">{{projectName}}</h3>
+                                    <div class="form-wrapper-content form-inner-content" id="left_preview">
                                         <stm-show-preview v-for="(value, key) in readyFields"
                                                           v-on:calendar-event='stmCalendarField'
-                                                          :key="key" :id="key" :styles="styleStore" :total="temp"
+                                                          :key="key" :id="key" :styles="styles" :total="temp"
                                                           :field="value" v-on:stm-callback="stmToCalculate">
                                         </stm-show-preview>
                                     </div>
                                     <div class="ccb-calc-description form-wrapper-content form-inner-content"
-                                         id="right_preview" :style='styleStore["v-container"]'>
+                                         id="right_preview">
                                         <div class="ccb-total-description">
                                             <ul>
-                                                <li class="ccb-summary-title" :style="styleStore['total-summary']">
-                                                    <span v-if="settings[0] && settings[0].general && settings[0].general.header_title">
-                                                        <h4>{{settings[0].general.header_title}}</h4>
-                                                    </span>
+                                                <li class="ccb-summary-title">
+                                                    <span><h4><?php echo __('Total Summary', 'cost-calculator-builder');?></h4></span>
                                                 </li>
                                                 <template v-for="(value, key) in readyFields">
-                                                    <li :style="styleStore['total-summary']" v-if="value.type !== 'Total' && value.type !== 'Date Picker' && value.type !== 'Html' && value.type !== 'Line' && value.type !== 'Text Area' && value.type !== 'Input'">
+                                                    <li v-if="value.type !== 'Total' && value.type !== 'Date Picker' && value.type !== 'Html' && value.type !== 'Line' && value.type !== 'Text Area' && value.type !== 'Input'">
                                                         <span>{{value.label}}</span>
-                                                        <span v-if="value.allowCurrency">{{calcTotal.length ? calcTotal[key] ? currencyFormatPreview( calcTotal[key].value, value ) : 0 : 0}}</span>
-                                                        <span v-else-if="value.allowRound">{{calcTotal.length ? calcTotal[key] ? Math.round(calcTotal[key].value) : 0 : 0}}</span>
-                                                        <span v-else>{{calcTotal.length ? calcTotal[key] ? calcTotal[key].value : 0 : 0}}</span>
+                                                        <span>{{calcTotal.length ? calcTotal[key] ? calcTotal[key].value : 0 : 0}}</span>
                                                     </li>
-                                                    <li :style="styleStore['total-summary']" v-else-if="value.type === 'Date Picker'">
+                                                    <li v-else-if="value.type === 'Date Picker'">
                                                         <span>{{value.label}}</span>
                                                         <span v-if="dateDescription.length">
                                                         <template v-for="element in dateDescription">
@@ -114,12 +104,9 @@
                                                     </span>
                                                     </li>
                                                 </template>
-                                                <li :style="styleStore['total-summary']" v-for="(value, key) in formula" :key="key">
-                                                    <span :style="styleStore['total-summary']" class="ccb-summary-desc">{{value.label}}: </span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-if="currency_settings && currency_settings.currencyPosition === 'left'">{{currency_settings.currency ? currency_settings.currency : ''}}{{value.total ? value.total : 0}}</span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'left_with_space'">{{currency_settings.currency ? currency_settings.currency : ''}} {{value.total ? value.total : 0}}</span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'right'">{{value.total ? value.total : 0 }}{{currency_settings.currency ? currency_settings.currency : ''}}</span>
-                                                    <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'right_with_space'">{{value.total ? value.total : 0}} {{currency_settings.currency ? currency_settings.currency : ''}}</span>
+                                                <li v-for="(value, key) in formula" :key="key">
+                                                    <span class="ccb-summary-desc">{{value.label}}: </span>
+                                                    <span class="ccb-summary-value">{{settings[0] && settings[0].general && settings[0].general.currency ? settings[0].general.currency : '$'}} {{value.total ? value.total : 0}}</span>
                                                 </li>
                                             </ul>
                                         </div>
@@ -187,7 +174,7 @@
             <div class="ccb-extra-buttons"
                  v-bind:class="{'ccb-tools-opacity' : readyFields.length, 'ccb-modal-active': toolZIndex}">
                 <button type="submit" class="ccb-box">
-                    <a href="#" v-on:click.prevent="saveCalc(event,true)"
+                    <a href="#" v-on:click.prevent="saveCalc"
                        class="ccb-extra-btn ccb-btn-white ccb-btn-animation-1"><?php echo __("Save", "cost-calculator-builder"); ?></a>
                 </button>
             </div>
