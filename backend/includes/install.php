@@ -37,7 +37,7 @@ if( !function_exists( 'ccb_ajax_add_review' ) ) {
 add_action( 'wp_ajax_ccb_ajax_add_review', 'ccb_ajax_add_review' );
 add_action( 'wp_ajax_nopriv_ccb_ajax_add_review', 'ccb_ajax_add_review' );
 
-function review_admin_notice()
+function ccb_review_admin_notice()
 {
     $interval_value = 7;
     $now =  date( 'Y-m-d h:i:s' );
@@ -56,20 +56,20 @@ function review_admin_notice()
 
         echo '
                 <style>
-                      .review-message {
+                      .ccb-review-message {
                         border-color: #8F9EB0 !important;
                       }
                       
-                      .thanks-message {
+                      .ccb-thanks-message {
                         border-color: #76a928 !important;
                         padding: 10px;
                       }
                                             
-                      .review-message p:last-child {
+                      .ccb-review-message p:last-child {
                         margin-top: 0;
                       }
                       
-                      .review-message p.submit a.button-primary{
+                      .ccb-review-message p.submit a.button-primary{
                            background: #17a2b8;
                             border-color: #17a2b8 #17a2b8 #8F9EB0;
                             box-shadow: 0 1px 0 #8F9EB0;
@@ -83,7 +83,7 @@ function review_admin_notice()
                       }
                   </style>
                   
-                  <div id="ccb_message" class="notice notice-info review-message">
+                  <div id="ccb_message" class="notice notice-info ccb-review-message">
                     <p>Hey! We are so happy you choose <strong>Cost Calculator Builder!</strong> If you enjoy using it, can we ask you to give it a <strong>5-star rating</strong>?
                         Thank you for helping us out!</p>
                     <p class="submit">
@@ -92,11 +92,11 @@ function review_admin_notice()
                         <a href="javascript:void(0);" class="did_review button-secondary">I already did</a>
                     </p>
                 </div> 
-                <div id="ccb_thanks_message" class="notice notice-info thanks-message">
+                <div id="ccb_thanks_message" class="notice notice-info ccb-thanks-message">
                     <p>Great! Thank you for your contribution. We really appreciate you being our customer, and helping us to build a better customer experience.</p>
                 </div>
             ';
     }
 }
 
-add_action('admin_notices', 'review_admin_notice');
+add_action('admin_notices', 'ccb_review_admin_notice');
