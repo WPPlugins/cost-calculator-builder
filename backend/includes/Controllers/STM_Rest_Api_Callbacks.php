@@ -137,8 +137,9 @@ class STM_Rest_Api_Callbacks
         $calc_posts = stm_calc_get_all_posts('cost-calc');
 
         if (empty($calc_posts) || empty($extra[0])) {
-            stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings);
+           $id = stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings);
         } else {
+           $id = (int)$extra[0];
             update_option('stm_ccb_form_settings_' . $extra[0], $settings);
             foreach ($calc_posts as $key => $value) {
                 if ($key === (int)$extra[0]) {
@@ -151,7 +152,7 @@ class STM_Rest_Api_Callbacks
             }
         }
 
-        wp_send_json(['success' => true, 'message' => 'Form created successfully']);
+        wp_send_json(['success' => true, 'message' => 'Form created successfully', 'calc_id' => $id]);
     }
 
     public function stm_get_preview_callback($data)

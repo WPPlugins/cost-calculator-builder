@@ -3,27 +3,21 @@ global $recaptcha;
 global $recaptcha_info;
 function stm_update_or_create_post($stm_temp, $extra, $formula, $settings)
 {
-
-    $title = '';
-    $isDuplicate = false;
-
-    if(is_string($extra)){
-        $isDuplicate = true;
-        $title = is_string($extra) ? $extra : $extra[1];
-    }
-
-
+    $title = is_string($extra) ? $extra : $extra[1];
     $my_post = array(
         'post_type' => 'cost-calc',
         'post_title' => $title,
         'post_status' => 'publish',
     );
 
+
     $id = wp_insert_post($my_post);
     update_post_meta($id, 'stm-name', $title);
     update_post_meta($id, 'stm-fields', $stm_temp);
     update_post_meta($id, 'stm-formula', $formula);
     update_option('stm_ccb_form_settings_' . $id, $settings);
+
+    return $id;
 }
 
 
@@ -111,7 +105,7 @@ function ccb_get_template_calc($post, $calc_id)
         $form = get_option('stm_ccb_form_settings_' . $calc_id);
         $parsed_form = json_encode($form);
 
-        $currency = isset($form[0]['general']) ? $form[0]['general']['currency'] : '';
+        $currency = isset($form[0]['general']) ? $form[0]['general']['currency'] : '$';
         $box_style = isset($form[0]['general']) ? $form[0]['general']['boxStyle'] : 'vertical';
         $currency_position = isset($form[0]['general']) ? $form[0]['general']['currencyPosition'] : 'left_with_space';
 

@@ -342,11 +342,14 @@ import store from './data';
                             settings: vm.settings,
                             extraInfo: vm.extraInfo,
                             readyFields: vm.readyFields,
-                        }).then(function () {
-                            vm.stmCloseModal('.ccb-create-calc', 1500);
-                            setTimeout(function () {
-                                window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=listing');
-                            }, 1000)
+                        }).then(function (response) {
+                            if(response.body.success){
+                                let calc_id = response.body.calc_id;
+                                vm.stmCloseModal('.ccb-create-calc', 1500);
+                                setTimeout(function () {
+                                    window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + calc_id);
+                                }, 1000)
+                            }
                         });
                     },
 
@@ -498,8 +501,8 @@ import store from './data';
 
                     editItem: function () {
                         let vm = this;
-                        if (vm.checkURI('action') === 'edit' && vm.checkURI('id')) {
-                            let id = vm.checkURI('id');
+                        let id = vm.checkURI('id');
+                        if (vm.checkURI('action') === 'edit' && id) {
                             vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/edit-listing/', {id: id}).then(function (response) {
                                 let data = response.body.message.field;
                                 if (response.body.success) {
@@ -635,18 +638,27 @@ import store from './data';
 
                         _formula.forEach(function (item) {
                             vm.calcTotal.forEach(element => {
-                                item.formula = item.formula.replace(new RegExp(element.alias, 'g'), element.value);
+                                item.formula = item.formula.replace(new RegExp(element.alias, 'g'), parseInt(element.value, 10));
                             });
                         });
 
                         let replacement = ['range_field_id_', 'radio_field_id_', 'quantity_field_id_', 'dropDown_field_id_', 'checkbox_field_id_', 'datePicker_field_id_'];
 
                         _formula.forEach(function (element) {
+
                             let i = 0;
                             while (element.formula.indexOf('_field_id_') !== -1) {
                                 let position = element.formula.indexOf(replacement[i]);
                                 if (position !== -1) {
-                                    element.formula = element.formula.replace(element.formula.substr(position, replacement[i].length + 2), 0);
+                                    let temp = element.formula.substr(position, replacement[i].length + 2);
+                                    let lastIndex = temp[temp.length - 1];
+
+                                    if(parseInt(lastIndex) !== parseInt(lastIndex)) {
+                                        temp = element.formula.substr(position, replacement[i].length + 1);
+                                    }
+
+                                    element.formula = element.formula.replace(temp, 0);
+
                                 } else {
                                     i++;
                                 }
