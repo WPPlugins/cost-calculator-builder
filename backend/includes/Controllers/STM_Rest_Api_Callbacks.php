@@ -4,40 +4,44 @@ namespace STM_CALC\backend\includes\Controllers;
 
 class STM_Rest_Api_Callbacks
 {
-    public function stm_send_styles_callback()
-    {
-        $option = get_option('stm-cost-calc-styles');
-        if ($option) {
-            wp_send_json(['success' => true, 'message' => $option]);
-        } else {
-            wp_send_json(['success' => false, 'message' => 'option not found']);
-        }
-    }
-
     public function stm_save_styles_callback($data)
     {
         $params = $data->get_json_params();
+
+        $id     = $params['id'];
         $styles = $params['styles'];
-        update_option('stm-cost-calc-styles', $styles);
-        wp_send_json(['success' => true, 'message']);
+        $fields = $params['fields'];
+
+        update_post_meta($id,'ccb-custom-styles', ccb_sanitize_array($styles));
+        update_post_meta($id,'ccb-custom-fields', ccb_sanitize_array($fields));
+
+        wp_send_json(['success' => true, 'message' => 'styles saved successfully']);
     }
 
     public function stm_edit_existing_callback($data)
     {
         $params = $data->get_json_params();
+
         $id = $params['id'];
         $post = get_post_meta($id);
         $formula = unserialize($post['stm-formula'][0]);
+
+        $styles   =  !empty(get_post_meta($id, 'ccb-custom-styles')[0]) ? apply_filters('ccb-custom-styles', ['data' => get_post_meta($id, 'ccb-custom-styles')[0], 'id' => $id])  : apply_filters('ccb-custom-styles', ['data' => STM_CustomFields::custom_default_styles(), 'id' => $id]) ;
+        $defaults =  !empty(get_post_meta($id, 'ccb-custom-fields')[0]) ? apply_filters('ccb-custom-fields', ['data' => get_post_meta($id, 'ccb-custom-fields')[0], 'id' => $id])  : apply_filters('ccb-custom-fields', ['data' => STM_CustomFields::custom_fields(), 'id' => $id]) ;
 
         if (!empty($post)) {
             $temp['id'] = $id;
             $temp['project_name'] = get_the_title($id);
             $temp['field'] = unserialize($post['stm-fields'][0]);
+            $temp['defaults'] = $styles['data'];
+            $temp['custom_fields'] = $defaults['data'];
             $temp['settings'] = get_option('stm_ccb_form_settings_' . $id);
+
             wp_send_json(['success' => true, 'message' => ['field' => $temp, 'formula' => $formula]]);
         } else {
             wp_send_json(['success' => false, 'message' => 'post not found']);
         }
+
     }
 
     public function stm_duplicate_calc_callback($data)
@@ -51,13 +55,15 @@ class STM_Rest_Api_Callbacks
         $params = $data->get_json_params();
         $id = $params['id'];
 
-        if(!empty($id)){
+        if (!empty($id)) {
             $post = get_post_meta($id);
             $title = get_the_title($id);
             $fields = unserialize($post['stm-fields'][0]);
             $formula = unserialize($post['stm-formula'][0]);
             $settings = get_option('stm_ccb_form_settings_' . $id);
-            stm_update_or_create_post($fields, $title, $formula, $settings);
+            $custom   = get_post_meta($id, 'ccb-custom-fields');
+            $styles   = get_post_meta($id, 'ccb-custom-styles');
+            stm_update_or_create_post($fields, $title, $formula, $settings, $custom, $styles);
 
             $main = [];
             foreach (stm_calc_get_all_posts('cost-calc') as $key => $value) {
@@ -115,15 +121,27 @@ class STM_Rest_Api_Callbacks
     public function stm_auto_calc($data)
     {
         $post = get_post_meta($data['id']);
-        if (!empty($post)) {
+
+        $form = get_option('stm_ccb_form_settings_' . $data['id']);
+
+        $args = [
+            'currency' => isset($form[0]['currency']['currency']) ? $form[0]['currency']['currency'] : '$',
+            'num_after_integer' => isset($form[0]['currency']['num_after_integer']) ? $form[0]['currency']['num_after_integer'] : 2,
+            'decimal_separator' => isset($form[0]['currency']['decimal_separator']) ? $form[0]['currency']['decimal_separator'] : '.',
+            'thousands_separator' => isset($form[0]['currency']['thousands_separator']) ? $form[0]['currency']['thousands_separator'] : ',',
+            'currency_position' => isset($form[0]['general']['currencyPosition']) ? $form[0]['general']['currencyPosition'] : 'left_with_space',
+        ];
+
+        if (!empty($post) && isset($post['stm-fields'])) {
             $post['stm-fields'] = unserialize($post['stm-fields'][0]);
-            foreach ($post['stm-formula'] as $key => $value){
+            foreach ($post['stm-formula'] as $key => $value) {
                 $post['stm-formula'] = unserialize($value);
             }
 
+            $post['currency_settings'] = $args;
             wp_send_json(['success' => true, 'message' => $post]);
         }
-        wp_send_json(['success' => false, 'message' => 'post not found']);
+        wp_send_json(['success' => false, 'message' => 'post auto calc not found']);
     }
 
     public function stm_save_calc($data)
@@ -137,9 +155,9 @@ class STM_Rest_Api_Callbacks
         $calc_posts = stm_calc_get_all_posts('cost-calc');
 
         if (empty($calc_posts) || empty($extra[0])) {
-           $id = stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings);
+            $id = stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings);
         } else {
-           $id = (int)$extra[0];
+            $id = (int)$extra[0];
             update_option('stm_ccb_form_settings_' . $extra[0], $settings);
             foreach ($calc_posts as $key => $value) {
                 if ($key === (int)$extra[0]) {
@@ -151,61 +169,6 @@ class STM_Rest_Api_Callbacks
                 }
             }
         }
-
         wp_send_json(['success' => true, 'message' => 'Form created successfully', 'calc_id' => $id]);
     }
-
-    public function stm_get_preview_callback($data)
-    {
-        $totals = [];
-        $f_models = [];
-        $descriptions = [];
-        $params = $data->get_json_params();
-        $formula = (isset($params['formula'])) ? $params['formula'] : [];
-        $post = (isset($params['readyFields'])) ? $params['readyFields'] : [];
-
-        foreach ($formula as $item) {
-            if (!empty($item)) {
-                $f_models[] = $item;
-                $totals[] = ['label' => $item['label'], 'symbol' => $item['symbol']];
-            }
-        }
-
-        $temp1 = '<div class="form-wrapper">
-		                    <form :style="styles ? styles.containerStyles : {}">';
-
-        foreach ($post as $key => $value) {
-            $data = json_encode($value);
-            $total = json_encode($f_models);
-            if ($value['type'] !== 'Total') {
-                if ($value['type'] !== 'Html' && $value['type'] !== 'Text Area' && $value['type'] !== 'Line' && $value['type'] !== 'Input') {
-                    $descriptions[] = ['label' => $value['label'], 'key' => $key];
-                }
-
-                $temp1 .= "<{$value['_tag']} v-on:{$value['_event']}='stmToCalculate' 
-                          v-bind:fields=\"styles ? styles.fieldStyles : {}\" v-bind:labels=\"styles ? styles.labelStyles : {}\" v-bind:args='"
-                    . $data . "' v-bind:total='" . $total . "' v-bind:id=\"'{$key}'\"></{$value['_tag']}>";
-            }
-        }
-
-        $temp1 .= '</form><form class="ccb-calc-description">
-                     <div class="ccb-total-description">
-                        <ul><li class="ccb-summary-title"><span><h4>' . __('Total Descriptions', 'cost-calculator-builder') . '</h4></span><span></span></li>';
-
-        foreach ($descriptions as $desc) {
-            $temp1 .= "<li>
-                         <span>{$desc['label']}</span>
-                         <span>{{calcTotal.length ? calcTotal[{$desc['key']}] ? calcTotal[{$desc['key']}].value : 0 : 0}}</span>
-                       </li>";
-        }
-
-        foreach ($totals as $key => $total) {
-            $temp1 .= "<li><span class=\"ccb-summary-desc\">{$total['label']}: </span><span class=\"ccb-summary-value\">{$total['symbol']} {{formula.length ? formula[{$key}].total : 0}}</span></li>";
-        }
-
-        $temp1 .= '</ul></div></form></div>';
-
-        wp_send_json(['success' => true, 'message' => $temp1]);
-    }
-
 }

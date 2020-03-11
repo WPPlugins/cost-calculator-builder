@@ -32,13 +32,18 @@
                         </div>
                         <p class="button-text"><?php echo __("Delete", "cost-calculator-builder"); ?></p>
                     </a>
+                    <a class="ccb-listing-buttons ccb-blue" :href="location_url + '/wp-admin/admin.php?page=cost_calculator_custom&action=customize&id=' + item.id">
+                        <div class="circle">
+                            <span class="ccb-icon ccb-arrow"></span>
+                        </div>
+                        <p class="button-text"><?php echo __("Customize", "cost-calculator-builder"); ?></p>
+                    </a>
                     <a class="ccb-listing-buttons ccb-blue" @click.prevent="duplicateListing(item.id, index)">
                         <div class="circle">
                             <span class="ccb-icon ccb-arrow"></span>
                         </div>
                         <p class="button-text"><?php echo __("Duplicate", "cost-calculator-builder"); ?></p>
                     </a>
-
                 </td>
             </tr>
 

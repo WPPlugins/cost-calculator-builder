@@ -1,5 +1,5 @@
 Vue.component('cost-quantity', {
-    props: ['args', 'total', 'id', 'labels', 'calc'],
+    props: ['args', 'total', 'id', 'styles', 'calc', 'css'],
 
     data: function () {
         return {
@@ -10,12 +10,15 @@ Vue.component('cost-quantity', {
             description: '',
             placeholder: '',
             quantityValue: 0,
+            additionalCss: '',
+            allowRound: false,
             id_for_label: 'quantity_',
         }
     },
 
-    created() {
+    mounted() {
         let vm = this;
+
         if (vm.args) {
             vm.alias = vm.args.alias;
             vm.classes = vm.args.additionalStyles;
@@ -23,16 +26,18 @@ Vue.component('cost-quantity', {
             vm.placeholder = vm.args.placeholder ? vm.args.placeholder : '';
             vm.unit = parseFloat(vm.args.unit) ? parseFloat(vm.args.unit) : 1;
             vm.id_for_label = vm.id_for_label + vm.id + '_calc_id_' + vm.calc;
-            vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
             vm.quantityValue = parseFloat(vm.args.default) ? parseFloat(vm.args.default) : null;
+            vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
+            vm.additionalCss = vm.args.hasOwnProperty('additionalCss') ? vm.args.additionalCss : '';
+            vm.allowRound = vm.args.hasOwnProperty('allowRound') && vm.args.allowRound ? vm.args.allowRound : vm.allowRound;
         }
     },
 
     template: `
                  <div class="ccb-inner-wrapper">
-                    <label :style="labels" :for="id_for_label">{{label}}:</label>
-                    <input type="number" :class="classes" :placeholder="placeholder" :id="id_for_label" v-model="quantityValue"  v-on:input="$emit('keyup', quantityValue, total, id, alias, unit)">
-                    <p class="ccb-inner-description"><small>{{description}}</small></p>
+                    <label :style="styles.labels" :for="id_for_label" v-if="styles">{{label}}:</label>
+                    <input type="number" :style="styles['quantity']" v-bind:style="additionalCss" :class="classes" :placeholder="placeholder" :id="id_for_label" v-model="quantityValue"  v-on:input="$emit('keyup', quantityValue, total, id, alias, unit, allowRound)">
+                    <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
                 </div>
               `,
 });

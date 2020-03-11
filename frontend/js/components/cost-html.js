@@ -1,23 +1,25 @@
 Vue.component('cost-html', {
-    props: ['args'],
+    props: ['args', 'styles'],
     data: function(){
         return {
             classes: '',
             description: '',
             htmlContent: '',
+            additionalCss: '',
+
         }
     },
 
     created(){
-        console.log('work');
         if(this.args){
             this.classes = this.args.additionalStyles;
             this.htmlContent = this.args.htmlContent ? this.args.htmlContent : '';
+            this.additionalCss = this.args.hasOwnProperty('additionalCss') ? this.args.additionalCss : '';
         }
     },
 
     template: `<template>
-                   <fieldset v-html="htmlContent" :class="classes"></fieldset>
+                   <fieldset   v-bind:style="additionalCss" v-html="htmlContent" :class="classes"></fieldset>
                </template>
              `,
 });

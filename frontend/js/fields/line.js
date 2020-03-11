@@ -27,6 +27,7 @@ Vue.component('line-field', {
                 len: 'medium',
                 style: 'solid',
                 _tag: 'cost-line',
+                additionalCss: '',
                 additionalStyles: '',
                 icon: 'fas fa-ellipsis-h',
             };
@@ -74,6 +75,15 @@ Vue.component('line-field', {
                             </h4>
                         </div>
                         <input type="text" v-model="lineField.additionalStyles">
+                    </div>
+                    <div class="ccb-additional-classes">
+                        <div class="ccb-modal-row">
+                            <h4 class="ccb-title">
+                              <i class="fab fa-css3"></i>
+                                Additional css
+                            </h4>
+                        </div>
+                        <textarea type="text" v-model="lineField.additionalCss"></textarea>
                     </div>
                     <button @click="$emit(\'click\', lineField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div class="ccb-modal-view">`,

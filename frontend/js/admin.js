@@ -4,7 +4,8 @@ import store from './data';
 
     $(document).ready(function () {
 
-        Vue.component('date-picker', DatePicker.default);
+        if(typeof DatePicker !== "undefined")
+            Vue.component('date-picker', DatePicker.default);
 
         var iteration = 0;
 
@@ -13,6 +14,9 @@ import store from './data';
             new Vue({
                 el: $(this)[0],
                 store,
+                components: {
+                    'sketch-picker': VueColor.Chrome
+                },
                 data: function () {
                     return {
                         temp: '',
@@ -37,6 +41,7 @@ import store from './data';
                         modalData: null,
                         isActive: false,
                         projectId: null,
+                        styleStore: {},
                         projectName: '',
                         readyFields: [],
                         preloader: true,
@@ -47,7 +52,9 @@ import store from './data';
                         hasAccess: false,
                         showTools: false,
                         toolZIndex: false,
+                        custom_fields: {},
                         stmDisplay: false,
+                        toggleColor: false,
                         isCalcReady: false,
                         dateDescription: [],
                         projectNameMain: '',
@@ -55,9 +62,16 @@ import store from './data';
                         removeArrayId: false,
                         previewSuccess: false,
                         stmMainContainer: true,
+                        currency_settings: null,
+                        container: "v-container",
                         location_url: stmCalc.siteurl,
-
                         paymentMethod: '',
+                        background: {
+                            v_container: {
+                                type: 'solid'
+                            }
+                        },
+
                         stripe: {
                             stripe: '',
                             stripeCard: '',
@@ -76,25 +90,33 @@ import store from './data';
                             hasX: false
                         },
                         list: [],
-
                     }
                 },
 
                 created() {
                     let vm = this;
-                    vm.setOption();
+                    if(typeof stmCalc !=="undefined")
+                        vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
+
                     vm.editItem();
+                    vm.customizeListing();
                     vm.getListings().then(function (response) {
                         if (response.body.success) {
                             vm.listings = response.body.message.main;
                             vm.contactForms = response.body.message.forms;
                             vm.wcProducts = response.body.message.products;
+
+                            setTimeout(function () {
+                                vm.isCalcReady = true;
+                            }, 2000)
                         }
                     });
+
+                    if(typeof DatePicker !== "undefined")
+                        vm.setCalendarCss();
+
                     vm.stmAutoCalc();
-                    setTimeout(function () {
-                        vm.isCalcReady = true;
-                    }, 2000)
+
                 },
 
                 computed: {
@@ -130,6 +152,95 @@ import store from './data';
                 },
 
                 methods: {
+                    storeStyles: function(name, obj, field, index){
+                        let vm = this;
+                        vm.custom_fields[name].fields[index] = field;
+
+                        if(typeof obj === "object")
+                            for(let o in obj)
+                                vm.$set(vm.styleStore[name], o, obj[o]);
+                    },
+
+                    changeStyles: function () {
+                        let vm = this;
+
+                        let id = vm.checkURI('id');
+                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/save-styles/', {
+                            id: id,
+                            styles: vm.styleStore,
+                            fields: vm.custom_fields,
+                        }).then(function (response) {
+                            vm.stmCloseModal('.ccb-changes-saved');
+                            // document.location.reload(true)
+                        });
+                    },
+
+                    customizeListing: function()
+                    {
+                        let vm = this;
+                        let id = vm.checkURI('id');
+                        if (vm.checkURI('action') === 'customize' && id) {
+                            vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/edit-listing/', {id: id}).then(function (response) {
+                                let data = response.body.message.field;
+                                if (response.body.success) {
+                                    vm.readyFields = data.field;
+                                    vm.projectName = data.project_name;
+                                    vm.custom_fields = data.custom_fields;
+                                    vm.formula = response.body.message.formula[0];
+                                    vm.styleStore = Object.assign({}, vm.styleStore, data.defaults);
+
+                                    vm.settings = data.settings[0];
+                                    if(vm.settings && vm.settings.currency)
+                                        vm.currency_settings = vm.settings.currency;
+                                    setTimeout(function () {
+                                        vm.hasAccess = true;
+                                    }, 1000)
+                                }
+                            });
+                        } else if (vm.checkURI('action') === 'listing') {
+                            vm.create = true;
+                            document.querySelector('#ccb-create-calc').removeAttribute('checked');
+                            document.querySelector('#ccb-calc-list').setAttribute('checked', 'checked');
+                        }
+                    },
+
+                    currencyFormat: function(val){
+                        let vm = this;
+                        if(vm.currency_settings)
+                            val = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+
+                        return val;
+                    },
+
+                    currencyFormatPreview: function(val, element){
+                        let vm = this;
+
+                        if(element && element.hasOwnProperty('allowRound') && element.allowRound)
+                            return Math.round(val);
+
+                        if(vm.currency_settings){
+                            val = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+                            vm.currency_settings.currency = vm.currency_settings.currency ? vm.currency_settings.currency : '';
+                            if(vm.currency_settings.currencyPosition === 'left'){
+                                val = vm.currency_settings.currency + val;
+                            }
+
+                            if(vm.currency_settings.currencyPosition === 'right'){
+                                val = val + vm.currency_settings.currency;
+                            }
+
+                            if(vm.currency_settings.currencyPosition === 'left_with_space'){
+                                val = val + ' ' + vm.currency_settings.currency;
+                            }
+
+                            if(vm.currency_settings.currencyPosition === 'right_with_space'){
+                                val = vm.currency_settings.currency + ' ' + val;
+                            }
+                        }
+
+                        return val;
+                    },
+
                     checkAvailable() {
                         let vm = this;
                         vm.readyFields.forEach((value, index) => {
@@ -140,8 +251,10 @@ import store from './data';
                     },
 
                     log: function (event) {
+
                         let vm = this;
                         let current = event.added;
+
                         if (current) {
                             vm.newIndex = current.newIndex;
                             vm.getField(current.element.type);
@@ -329,10 +442,27 @@ import store from './data';
                         }
                     },
 
-                    saveCalc: function () {
+                    saveCalc: function (event, isSave) {
                         let vm = this;
                         let temp = vm.checkTotalFields();
                         let id = vm.projectId ? vm.projectId : null;
+
+                        if(vm.settings.length === 0 || !vm.settings[0].hasOwnProperty('general')){
+                            vm.settings[0] = {
+                                general: {
+                                    header_title: 'Total Summary',
+                                    descriptions: 'show',
+                                    boxStyle: 'vertical',
+                                },
+                                currency: {
+                                    currency: '$',
+                                    num_after_integer: 2,
+                                    decimal_separator: '.',
+                                    thousands_separator: ',',
+                                    currencyPosition: 'left_with_space',
+                                }
+                            };
+                        }
 
                         vm.extraInfo = [];
                         vm.extraInfo.push(id);
@@ -345,7 +475,11 @@ import store from './data';
                         }).then(function (response) {
                             if(response.body.success){
                                 let calc_id = response.body.calc_id;
-                                vm.stmCloseModal('.ccb-create-calc', 1500);
+                                let className = '.ccb-create-calc';
+                                if(isSave)
+                                    className = '.ccb-save-msg';
+
+                                vm.stmCloseModal(className, 1500);
                                 setTimeout(function () {
                                     window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + calc_id);
                                 }, 1000)
@@ -424,10 +558,8 @@ import store from './data';
                             vm.showTools = true;
                             vm.navZIndex = false;
                             vm.stmMainContainer = false;
-                            vm.stmCloseModal('.ccb-create-msg');
-                        } else {
-                            vm.stmCloseModal('.ccb-error-msg');
                         }
+
                         vm.projectName = '';
                     },
 
@@ -436,6 +568,8 @@ import store from './data';
                         vm.closeModal();
                         vm.settingsId = id;
                         vm.settings[id] = field;
+
+                        vm.currency_settings = vm.settings[0].currency;
                     },
 
                     nextButtonCallback: function (forms, descriptions, currency) {
@@ -518,9 +652,16 @@ import store from './data';
                                     vm.projectNameMain = data.project_name;
                                     vm.formula = response.body.message.formula;
 
+                                    vm.custom_fields = data.custom_fields;
+                                    vm.formula = response.body.message.formula[0];
+                                    vm.styleStore = Object.assign({}, vm.styleStore, data.defaults);
+
+
                                     if (data.settings.length) {
                                         vm.settingsId = 0;
                                         vm.settings = data.settings;
+                                        if(vm.settings[0] && vm.settings[0].currency)
+                                            vm.currency_settings = vm.settings[0].currency;
                                     }
                                 }
                             });
@@ -553,19 +694,6 @@ import store from './data';
                         }
                         vm.newIndex = null;
                         vm.closeModal();
-                    },
-
-                    setOption: function () {
-                        let vm = this;
-                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/get-styles/').then(function (response) {
-                            if (response.body.success) {
-                                vm.load = true;
-                                vm.styles = response.body.message;
-                            } else {
-                                vm.load = true;
-                                vm.styles = store.getters.getStyles;
-                            }
-                        });
                     },
 
                     stmCalendarField: function (index, total, id, alias, value = null) {
@@ -606,10 +734,19 @@ import store from './data';
                                 if (response.body.success) {
                                     let fields = response.body.message;
                                     let formula = fields['stm-formula'];
+
+                                    if(fields['currency_settings'])
+                                        vm.currency_settings = fields['currency_settings'];
+
                                     if (fields['stm-fields']) {
                                         fields['stm-fields'].forEach(function (elem, index) {
                                             let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
                                             if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
+
+                                                if(elem.default.indexOf('_') !== -1){
+                                                    elem.default = elem.default.split('_')[0];
+                                                }
+
                                                 vm.stmToCalculate(elem.default, formula, index, elem.alias, unit);
                                             }
                                         });
@@ -619,26 +756,30 @@ import store from './data';
                         }
                     },
 
-                    stmToCalculate(value, mainFormula, id, alias, unit = 1) {
+                    stmToCalculate(value, mainFormula, id, alias, unit = 1, allowRound = false) {
                         let vm = this;
+
                         vm.nextButton = true;
                         vm.errorMessage = false;
 
                         let _formula = JSON.parse(JSON.stringify(mainFormula));
                         if (typeof value === 'string' || typeof value === 'number') {
-                            value = parseFloat(value);
                             vm.calcTotal[id] = {value: value ? value * unit : 0, alias: alias};
                         } else if (typeof value === 'object') {
                             let total = 0;
                             for (let j in value) {
-                                total += parseFloat(value[j]);
+                                total += value[j];
                             }
                             vm.calcTotal[id] = {value: total, alias: alias};
                         }
 
                         _formula.forEach(function (item) {
                             vm.calcTotal.forEach(element => {
-                                item.formula = item.formula.replace(new RegExp(element.alias, 'g'), parseInt(element.value, 10));
+
+                                if(allowRound)
+                                    element.value = Math.round(element.value);
+
+                                item.formula = item.formula.replace(new RegExp(element.alias, 'g'), element.value);
                             });
                         });
 
@@ -667,15 +808,39 @@ import store from './data';
 
                         vm.formula = [];
                         _formula.forEach(function (element) {
+
                             let summary = eval(element.formula);
                             summary = summary !== summary || !isFinite(summary) ? 0 : summary;
+
+                            let val = summary;
+
+                            if(vm.currency_settings)
+                                val = vm.get_currency_format(summary, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+
                             vm.formula.push({
-                                label: element.label,
-                                total: summary.toFixed(2)
+                                total: val,
+                                label: element.label
 
                             });
                         });
                     },
+
+                    get_currency_format:function(amount, decimalCount = 2, decimal = ".", thousands = ",") {
+                        try {
+                            decimalCount = Math.abs(decimalCount);
+                            decimalCount = isNaN(decimalCount) ? 2 : decimalCount;
+
+                            const negativeSign = amount < 0 ? "-" : "";
+
+                            let i = parseInt(amount = Math.abs(Number(amount) || 0).toFixed(decimalCount)).toString();
+                            let j = (i.length > 3) ? i.length % 3 : 0;
+
+                            return negativeSign + (j ? i.substr(0, j) + thousands : '') + i.substr(j).replace(/(\d{3})(?=\d)/g, "$1" + thousands) + (decimalCount ? decimal + Math.abs(amount - i).toFixed(decimalCount).slice(2) : "");
+                        } catch (e) {
+                            console.log(e)
+                        }
+                    },
+
 
                     duplicateListing: function(id){
                         let vm = this;
@@ -705,19 +870,6 @@ import store from './data';
                                 vm.listings.splice(vm.removeArrayId, 1);
                                 vm.stmCloseModal('.ccb-delete-calc');
                             }
-                        });
-                    },
-
-                    changeStyles: function () {
-                        let vm = this;
-                        vm.styles.labelStyles.fontSize = parseInt(vm.styles.labelStyles.fontSize) + 'px';
-                        vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.boxShadow.replace(/inset/gi, ' ');
-                        vm.styles.containerStyles.boxShadow = vm.styles.containerStyles.inset + ' ' + vm.styles.containerStyles.boxShadow;
-
-                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/save-styles/', {
-                            styles: vm.styles,
-                        }).then(function () {
-                            vm.stmCloseModal('.ccb-changes-saved');
                         });
                     },
 
@@ -774,6 +926,22 @@ import store from './data';
                         if (!hasAccess) return needle;
                         return vm.readyFields.length;
                     },
+
+                    setCalendarCss: function () {
+
+                        if(!this.styleStore['date-picker']) return;
+
+                        let styleId = 'custom_styles';
+                        let $ = jQuery;
+                        if($('#' + styleId).length) $('#' + styleId).remove();
+
+                        let datePickerStyles = this.styleStore['date-picker'];
+                        let color = datePickerStyles['background-color'] ? datePickerStyles['background-color'] : '#ffffff';
+
+
+                        let innerStyle = '<style id="' + styleId + '"> .mx-datepicker-popup { background-color: ' + datePickerStyles['background-color'] + ' !important;}</style>';
+                        $('head').append(innerStyle);
+                    }
 
                 },
 

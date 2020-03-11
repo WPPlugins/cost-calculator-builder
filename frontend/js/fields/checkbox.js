@@ -26,6 +26,8 @@ Vue.component('checkbox-field', {
                 description: '',
                 _event: 'change',
                 type: 'Checkbox',
+                allowRound: false,
+                additionalCss: '',
                 additionalStyles: '',
                 allowCurrency: false,
                 _tag: 'cost-checkbox',
@@ -63,6 +65,7 @@ Vue.component('checkbox-field', {
                         <div class="ccb-available-form-fields-container">
                             <ul class="ccb-form-checkboxes">
                                 <li><input type="checkbox" id="allowCurrency" v-model="checkboxField.allowCurrency" value="1"><label for="allowCurrency">{{ checkboxField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                                <li><input type="checkbox" id="allowRound" v-model="checkboxField.allowRound" value="1"><label for="allowRound">{{ checkboxField.allowRound ?  'Round value to Whole enabled' : 'Round value to Whole disabled' }}</label></li>
                             </ul>
                         </div>      
                     </div>
@@ -109,6 +112,17 @@ Vue.component('checkbox-field', {
                         </div>
                         <input type="text" v-model="checkboxField.additionalStyles">
                     </div>
+                    
+                    <div class="ccb-additional-classes">
+                        <div class="ccb-modal-row">
+                            <h4 class="ccb-title">
+                              <i class="fab fa-css3"></i>
+                                Additional css
+                            </h4>
+                        </div>
+                        <textarea type="text" v-model="checkboxField.additionalCss"></textarea>
+                    </div>
+                    
                    <button v-on:click="$emit(\'click\', checkboxField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
               </div>`,
 });

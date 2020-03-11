@@ -14,11 +14,18 @@ Vue.component('free-main-settings', {
         resetValue(){
             return {
                 general: {
-                    currency: '$',
-                    boxStyle: 'vertical',
+                    header_title: 'Total Summary',
                     descriptions: 'show',
+                    boxStyle: 'vertical',
+                },
+                currency: {
+                    currency: '$',
+                    num_after_integer: 2,
+                    decimal_separator: '.',
+                    thousands_separator: ',',
                     currencyPosition: 'left_with_space',
                 },
+
                 formFields: {
                     fields: [],
                     emailSubject: '',
@@ -64,7 +71,7 @@ Vue.component('free-main-settings', {
 
     created() {
         let vm = this;
-        if (vm.id === null || !vm.field) {
+        if (vm.id === null || !vm.field || !vm.settingsField) {
             vm.settingsField = vm.resetValue();
         } else {
             vm.settingsField = vm.field;
@@ -84,12 +91,15 @@ Vue.component('free-main-settings', {
             <main class="ccb-main-wrapper">
                 <input id="ccb-general-radio" type="radio" name="ccb-tabs" checked>
                 <input id="ccb-form-radio" type="radio" name="ccb-tabs">
+                <input id="ccb-currency-radio" type="radio" name="ccb-tabs">
+                <input id="ccb-form-radio" type="radio" name="ccb-tabs">
                 <input id="ccb-woocommerce-radio" type="radio" name="ccb-tabs">
                 <input id="ccb-stripe-radio" type="radio" name="ccb-tabs">
                 <input id="ccb-paypal-radio" type="radio" name="ccb-tabs">
                 <input id="ccb-recaptcha-radio" type="radio" name="ccb-tabs">
                 <div id="ccb-tabs-wrap">
                     <label id="ccb-general" for="ccb-general-radio"><i class="fas fa-cog"></i>General</label>
+                    <label id="ccb-currency" for="ccb-currency-radio"><i class="fas fa-money-bill"></i>Currency</label>
                     <label id="ccb-form" for="ccb-form-radio"><i class="fas fa-envelope"></i>Send Form</label>
                     <label id="ccb-woocommerce" for="ccb-woocommerce-radio"><i class="fab fa-woocommerce"></i>WooCommerce</label>
                     <label id="ccb-stripe" for="ccb-stripe-radio"><i class="fab fa-cc-stripe"></i>Stripe</label>
@@ -98,6 +108,13 @@ Vue.component('free-main-settings', {
                 </div>
                 <div id="ccb-content">
                     <section id="ccb-general" v-if="settingsField.general">
+                           <div>
+                              <h4 class="ccb-title">Total Header Title</h4>
+                              <div class="ccb-input-group ccb-input-group-icon">
+                                  <input type="text" placeholder="Enter title" v-model="settingsField.general.header_title"/>
+                                  <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                              </div>
+                          </div>
                           <div>
                               <h4 class="ccb-title">Select Box Style of Form</h4>
                               <div class="ccb-input-group ccb-input-group-icon">
@@ -118,17 +135,20 @@ Vue.component('free-main-settings', {
                                 <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                              </div>
                           </div>
+                    </section>
+                    
+                    <section id="ccb-currency" v-if="settingsField.currency">
                           <div>
                               <h4 class="ccb-title">Enter a currency symbol</h4>
                               <div class="ccb-input-group ccb-input-group-icon">
-                                  <input type="text" placeholder="Curreny" v-model="settingsField.general.currency"/>
-                                  <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                                 <input type="text" placeholder="Currency" v-model="settingsField.currency.currency"/>
+                                 <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                               </div>
                           </div>
                           <div>
                               <h4 class="ccb-title">Currency Position</h4>
                               <div class="ccb-input-group ccb-input-group-icon">
-                                 <select v-model="settingsField.general.currencyPosition">
+                                 <select v-model="settingsField.currency.currencyPosition">
                                     <option value="left">Left</option>
                                     <option value="right">Right</option>
                                     <option value="left_with_space">Left with space</option>
@@ -137,7 +157,29 @@ Vue.component('free-main-settings', {
                                 <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                              </div>
                           </div>
+                          <div>
+                              <h4 class="ccb-title">Thousands separator</h4>
+                              <div class="ccb-input-group ccb-input-group-icon">
+                                  <input type="text" placeholder="Thousands separator" v-model="settingsField.currency.thousands_separator"/>
+                                  <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                              </div>
+                          </div>
+                          <div>
+                              <h4 class="ccb-title">Decimal separator</h4>
+                              <div class="ccb-input-group ccb-input-group-icon">
+                                  <input type="text" placeholder="Decimal separator" v-model="settingsField.currency.decimal_separator"/>
+                                  <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                              </div>
+                          </div>
+                          <div>
+                              <h4 class="ccb-title">Number of characters after integer</h4>
+                              <div class="ccb-input-group ccb-input-group-icon">
+                                  <input type="text" placeholder="Number after integer" v-model="settingsField.currency.num_after_integer"/>
+                                  <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                              </div>
+                          </div>
                     </section>
+                    
                     <section id="ccb-general" v-else>
                         <div class="ccb-locked-section">
                             <span>

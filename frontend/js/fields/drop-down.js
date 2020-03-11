@@ -27,8 +27,10 @@ Vue.component('drop-down-field', {
                 description: '',
                 _event: 'change',
                 type: 'Drop Down',
-                allowCurrency: false,
+                allowRound: false,
+                additionalCss: '',
                 additionalStyles: '',
+                allowCurrency: false,
                 _tag: 'cost-drop-down',
                 icon: 'fas fa-chevron-down',
                 alias: 'dropDown_field_id_',
@@ -64,7 +66,7 @@ Vue.component('drop-down-field', {
                     <div class="ccb-input-group ccb-input-group-icon"> 
                         <select v-model="dropField.default">
                             <option value="">Select a default value</option>
-                            <option v-for="(value, index) in dropField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
+                            <option v-for="(value, index) in dropField.options" :key="index" :value="value.optionValue + '_' + index">{{value.optionText}}</option>
                         </select>
                         <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                     </div>
@@ -72,6 +74,7 @@ Vue.component('drop-down-field', {
                         <div class="ccb-available-form-fields-container">
                             <ul class="ccb-form-checkboxes">
                                 <li><input type="checkbox" id="allowCurrency" v-model="dropField.allowCurrency"><label for="allowCurrency">{{ dropField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                                <li><input type="checkbox" id="allowRound" v-model="dropField.allowRound" value="1"><label for="allowRound">{{ dropField.allowRound ? 'Round value to Whole enabled' : 'Round value to Whole disabled' }}</label></li>
                             </ul>
                         </div>      
                     </div>
@@ -114,6 +117,16 @@ Vue.component('drop-down-field', {
                             </h4>
                         </div>
                         <input type="text" v-model="dropField.additionalStyles">
+                    </div>
+                    
+                    <div class="ccb-additional-classes">
+                        <div class="ccb-modal-row">
+                            <h4 class="ccb-title">
+                              <i class="fab fa-css3"></i>
+                                Additional css
+                            </h4>
+                        </div>
+                        <textarea type="text" v-model="dropField.additionalCss"></textarea>
                     </div>
                     <button v-on:click="$emit(\'click\', dropField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>`,

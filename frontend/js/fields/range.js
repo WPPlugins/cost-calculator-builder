@@ -30,6 +30,8 @@ Vue.component('range-field', {
                 maxValue: 100,
                 description: '',
                 _event: 'change',
+                additionalCss: '',
+                allowRound: false,
                 _tag: 'cost-range',
                 additionalStyles: '',
                 allowCurrency: false,
@@ -82,6 +84,7 @@ Vue.component('range-field', {
                         <div class="ccb-available-form-fields-container">
                             <ul class="ccb-form-checkboxes">
                                 <li><input type="checkbox" id="allowCurrency" v-model="rangeField.allowCurrency"><label for="allowCurrency">{{ rangeField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                                <li><input type="checkbox" id="allowRound" v-model="rangeField.allowRound" value="1"><label for="allowRound">{{ rangeField.allowRound ? 'Round value to Whole enabled' : 'Round value to Whole disabled' }}</label></li>
                             </ul>
                         </div>      
                     </div>
@@ -93,6 +96,15 @@ Vue.component('range-field', {
                             </h4>
                         </div>
                         <input type="text" v-model="rangeField.additionalStyles">
+                    </div>
+                    <div class="ccb-additional-classes">
+                        <div class="ccb-modal-row">
+                            <h4 class="ccb-title">
+                              <i class="fab fa-css3"></i>
+                                Additional css
+                            </h4>
+                        </div>
+                        <textarea type="text" v-model="rangeField.additionalCss"></textarea>
                     </div>
                     <button v-on:click="$emit(\'click\', rangeField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>

@@ -58,13 +58,6 @@
                                          require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/listing-page.php';
                                         ?>
                                     </li>
-                                    <li class="ccb-content ccb-tab-custom ccb-tab-custom-for-pos ccb-list">
-                                        <h1><?php echo __("Customize Form", "cost-calculator-builder"); ?></h1>
-                                        <?php
-                                          require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/tab-pages/custom-page.php';
-                                        ?>
-
-                                    </li>
                                 </ul>
                             </div>
                         </div>

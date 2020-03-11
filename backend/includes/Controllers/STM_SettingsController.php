@@ -16,11 +16,18 @@ class STM_SettingsController
             array($this, 'stm_calculate_create_page'),
             'dashicons-welcome-widgets-menus', 110
         );
+
+        add_submenu_page( null, 'Custom Calculator', 'Custom Calculator', 'manage_options', 'cost_calculator_custom',  array($this, 'stm_calculate_custom_page'));
     }
 
     public function stm_calculate_create_page()
     {
         require STM_CALCULATE_PATH . '/backend/includes/admin/view/main.php';
+    }
+
+    public function stm_calculate_custom_page()
+    {
+        require STM_CALCULATE_PATH . '/backend/includes/admin/view/partials/custom-page.php';
     }
 
     public static function stmGetInstance()

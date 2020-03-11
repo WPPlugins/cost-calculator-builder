@@ -1,13 +1,16 @@
 Vue.component('cost-checkbox', {
-    props: ['args', 'total', 'id', 'labels', 'calc'],
+    props: ['args', 'total', 'id', 'styles', 'calc'],
     data: function () {
         return {
             label: '',
             alias: '',
+            styles: '',
             classes: '',
             checkboxes: '',
             description: '',
             checkboxValue: [],
+            additionalCss: '',
+            allowRound: false,
             labelFor: 'option',
         }
     },
@@ -20,6 +23,10 @@ Vue.component('cost-checkbox', {
             vm.label = vm.args.label ? this.args.label : '';
             vm.checkboxes = vm.args.options ? vm.args.options : '';
             vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
+            vm.additionalCss = vm.args.hasOwnProperty('additionalCss') ? vm.args.additionalCss : '';
+
+            if(vm.args.hasOwnProperty('allowRound') && vm.args.allowRound)
+                vm.allowRound = vm.args.allowRound;
         }
     },
 
@@ -35,17 +42,17 @@ Vue.component('cost-checkbox', {
                 });
             }
 
-            vm.$emit('change', vm.checkboxValue, vm.total, vm.id, vm.alias)
+            vm.$emit('change', vm.checkboxValue, vm.total, vm.id, vm.alias, 1, vm.allowRound)
         }
     },
 
     template: `<div class="ccb-inner-wrapper">
-                  <label :style="labels">{{label}}:</label>
+                  <label :style="styles.labels" v-if="styles">{{label}}:</label>
                   <template v-for="(item, index) in checkboxes" :key="index">
-                     <input  type="checkbox" :id="labelFor + index + '_calc_id_' + calc" type="checkbox"  :value="item.optionValue" @change="changed">
-                     <label class="light" :for="labelFor + index + '_calc_id_' + calc" :class="classes">{{item.optionText}}</label><br>
+                     <input type="checkbox" v-bind:style="additionalCss" :id="labelFor + index + '_calc_id_' + calc" type="checkbox"  :value="item.optionValue" @change="changed">
+                     <label :style="styles['checkbox']" class="light" :for="labelFor + index + '_calc_id_' + calc" :class="classes">{{item.optionText}}</label><br>
                   </template>
-                  <p class="ccb-inner-description"><small>{{description}}</small></p>
+                  <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
               </div>
               `,
 });

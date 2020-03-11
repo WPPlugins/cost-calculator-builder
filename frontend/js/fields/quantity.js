@@ -29,8 +29,10 @@ Vue.component('quantity-field', {
                 placeholder: '',
                 _event: 'keyup',
                 type: 'Quantity',
-                allowCurrency: false,
+                allowRound: false,
+                additionalCss: '',
                 additionalStyles: '',
+                allowCurrency: false,
                 _tag: 'cost-quantity',
                 icon: 'fas fa-calculator',
                 alias: 'quantity_field_id_',
@@ -70,6 +72,7 @@ Vue.component('quantity-field', {
                         <div class="ccb-available-form-fields-container">
                             <ul class="ccb-form-checkboxes">
                                 <li><input type="checkbox" id="allowCurrency" v-model="quantityField.allowCurrency"><label for="allowCurrency">{{ quantityField.allowCurrency ? 'Currency symbol on total description displayed' : 'Currency symbol on total description hidden' }}</label></li>
+                                <li><input type="checkbox" id="allowRound" v-model="quantityField.allowRound" value="1"><label for="allowRound">{{ quantityField.allowRound ? 'Round value to Whole enabled' : 'Round value to Whole disabled' }}</label></li>
                             </ul>
                         </div>      
                     </div>
@@ -81,6 +84,16 @@ Vue.component('quantity-field', {
                             </h4>
                         </div>
                         <input type="text" v-model="quantityField.additionalStyles">
+                    </div>
+                    
+                    <div class="ccb-additional-classes">
+                        <div class="ccb-modal-row">
+                            <h4 class="ccb-title">
+                              <i class="fab fa-css3"></i>
+                                Additional css
+                            </h4>
+                        </div>
+                        <textarea type="text" v-model="quantityField.additionalCss"></textarea>
                     </div>
                     <button v-on:click="$emit(\'click\', quantityField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>

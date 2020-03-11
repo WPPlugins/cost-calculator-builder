@@ -26,6 +26,7 @@ Vue.component('text-area-field', {
                 placeholder: '',
                 _tag: 'cost-text',
                 type: 'Text Area',
+                additionalCss: '',
                 additionalStyles: '',
                 icon: 'far fa-pencil',
             };
@@ -59,6 +60,15 @@ Vue.component('text-area-field', {
                             </h4>
                         </div>
                         <input type="text" v-model="textField.additionalStyles">
+                    </div>
+                    <div class="ccb-additional-classes">
+                        <div class="ccb-modal-row">
+                            <h4 class="ccb-title">
+                              <i class="fab fa-css3"></i>
+                                Additional css
+                            </h4>
+                        </div>
+                        <textarea type="text" v-model="textField.additionalCss"></textarea>
                     </div>
                     <button v-on:click="$emit(\'click\', textField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>
