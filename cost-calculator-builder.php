@@ -8,7 +8,7 @@
  * License: GNU General Public License v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: cost-calculator-builder
- * Version: 1.1.3
+ * Version: 1.1.4
  */
 
 namespace STM_CALC;
@@ -18,14 +18,12 @@ use STM_CALC\backend\includes\Controllers\STM_Rest_Api;
 use STM_CALC\backend\includes\Controllers\STM_EnqueueController;
 use STM_CALC\backend\includes\Controllers\STM_SettingsController;
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-define('CALC_VERSION', '1.1.3');
+define('CALC_VERSION', '1.1.4');
 define('STM_CALCULATE', __FILE__);
 define('STM_CALCULATE_PATH', dirname(__FILE__));
 define('STM_CALCULATE_URL', plugins_url('', __FILE__));
+
+if(empty(get_option('ccb_version'))) update_option('ccb_version', CALC_VERSION);
 
 spl_autoload_register(__NAMESPACE__ . '\\stm_autoload');
 add_action('plugins_loaded', array(new STM_CALC, 'stm_init'));
@@ -48,16 +46,10 @@ class STM_CALC
 
     public function ccb_widgets_load()
     {
-        // Notice if the Elementor is not active
-        if ( ! did_action( 'elementor/loaded' ) ) {
-            add_action( 'admin_notices', array($this, 'ccb_widgets_fail_load') );
-            return;
-        }
-
         // Check required version
         $elementor_version_required = '2.6.7';
-        if ( ! version_compare( ELEMENTOR_VERSION, $elementor_version_required, '>=' ) ) {
-            add_action( 'admin_notices', array($this, 'sm_widgets_fail_load_out_of_date') );
+        if ( defined('ELEMENTOR_VERSION') && ! version_compare( ELEMENTOR_VERSION, $elementor_version_required, '>=' ) ) {
+            add_action( 'admin_notices', array($this, 'ccb_widgets_fail_load_out_of_date') );
             return;
         }
 
@@ -74,21 +66,12 @@ class STM_CALC
         $file_path = 'elementor/elementor.php';
 
         $upgrade_link = wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' ) . $file_path, 'upgrade-plugin_' . $file_path );
-        $message = '<p>' . __( 'Elementor SM Widgets is not working because you are using an old version of Elementor.', 'homepress-elementor' ) . '</p>';
-        $message .= '<p>' . sprintf( '<a href="%s" class="button-primary">%s</a>', $upgrade_link, __( 'Update Elementor Now', 'homepress-elementor' ) ) . '</p>';
+        $message = '<p>' . __( 'Elementor CCB Widgets is not working because you are using an old version of Elementor.', 'cost-calculator' ) . '</p>';
+        $message .= '<p>' . sprintf( '<a href="%s" class="button-primary">%s</a>', $upgrade_link, __( 'Update Elementor Now', 'cost-calculator' ) ) . '</p>';
 
         echo '<div class="error">' . $message . '</div>';
     }
-
-    function ccb_widgets_fail_load()
-    {
-        ?>
-        <div class="notice notice-error">
-            <p><?php esc_html_e( 'CCB Widget is not working because Elementor is disabled.', 'homepress-elementor' ) ?></p>
-        </div>
-        <?php
-    }
-
+    
     public function stm_init()
     {
         add_action('init', array($this->rest_api, 'stm_init'));

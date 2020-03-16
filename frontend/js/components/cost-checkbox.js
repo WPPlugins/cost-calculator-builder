@@ -11,12 +11,15 @@ Vue.component('cost-checkbox', {
             checkboxValue: [],
             additionalCss: '',
             allowRound: false,
-            labelFor: 'option',
+            labelFor: '',
         }
     },
 
-    created() {
+    mounted() {
         let vm = this;
+
+        vm.labelFor = 'option' + vm.randomID();
+
         if (vm.args) {
             vm.alias = vm.args.alias;
             vm.classes = vm.args.additionalStyles;
@@ -28,6 +31,8 @@ Vue.component('cost-checkbox', {
             if(vm.args.hasOwnProperty('allowRound') && vm.args.allowRound)
                 vm.allowRound = vm.args.allowRound;
         }
+
+        vm.setExtraCss();
     },
 
     methods: {
@@ -43,14 +48,37 @@ Vue.component('cost-checkbox', {
             }
 
             vm.$emit('change', vm.checkboxValue, vm.total, vm.id, vm.alias, 1, vm.allowRound)
-        }
+        },
+
+        randomID: function() {
+            return '_' + Math.random().toString(36).substr(2, 9);
+        },
+
+        setExtraCss: function()
+        {
+            let type = typeof this.additionalCss;
+            if(!(type === "undefined" || type === "string")){
+                this.additionalCss = this.additionalCss.split(';');
+                if(this.additionalCss.length) {
+                    for(let i = 0; i < this.additionalCss.length; i++) {
+                        if(typeof this.styles === "object"){
+                            if(typeof this.additionalCss[i] === "string"){
+                                let temp = this.additionalCss[i].split(':');
+                                this.styles['checkbox'][temp[0]] = temp[1];
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
     },
 
     template: `<div class="ccb-inner-wrapper">
                   <label :style="styles.labels" v-if="styles">{{label}}:</label>
                   <template v-for="(item, index) in checkboxes" :key="index">
-                     <input type="checkbox" v-bind:style="additionalCss" :id="labelFor + index + '_calc_id_' + calc" type="checkbox"  :value="item.optionValue" @change="changed">
-                     <label :style="styles['checkbox']" class="light" :for="labelFor + index + '_calc_id_' + calc" :class="classes">{{item.optionText}}</label><br>
+                     <input type="checkbox" v-bind:style="additionalCss" :id="labelFor + '_' + index" type="checkbox"  :value="item.optionValue" @change="changed">
+                     <label :style="styles['checkbox']" class="light" :for="labelFor + '_' + index" :class="classes">{{item.optionText}}</label><br>
                   </template>
                   <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
               </div>

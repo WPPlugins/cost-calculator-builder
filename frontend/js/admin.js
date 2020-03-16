@@ -448,6 +448,7 @@ import store from './data';
                         let id = vm.projectId ? vm.projectId : null;
 
                         if(vm.settings.length === 0 || !vm.settings[0].hasOwnProperty('general')){
+
                             vm.settings[0] = {
                                 general: {
                                     header_title: 'Total Summary',

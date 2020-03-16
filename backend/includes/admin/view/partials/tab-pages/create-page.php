@@ -67,7 +67,7 @@
                                                     </li>
                                                 </template>
                                                 <li :style="styleStore['total-summary']" class="ccb-horizontal-summary-list" v-for="(value, key) in formula" :key="key">
-                                                    <span :style="styleStore['total-summary']" class="ccb-summary-desc">{{value.label}}: </span>
+                                                    <span class="ccb-summary-desc">{{value.label}}: </span>
                                                     <span :style="styleStore['total-button']" class="ccb-summary-value" v-if="currency_settings && currency_settings.currencyPosition === 'left'">{{currency_settings.currency ? currency_settings.currency : ''}}{{value.total ? value.total : 0}}</span>
                                                     <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'left_with_space'">{{currency_settings.currency ? currency_settings.currency : ''}} {{value.total ? value.total : 0}}</span>
                                                     <span :style="styleStore['total-button']" class="ccb-summary-value" v-else-if="currency_settings && currency_settings.currencyPosition === 'right'">{{value.total ? value.total : 0 }}{{currency_settings.currency ? currency_settings.currency : ''}}</span>

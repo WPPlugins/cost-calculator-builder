@@ -19,6 +19,27 @@ Vue.component('cost-text', {
             this.description = this.args.hasOwnProperty('description') ? this.args.description : '';
             this.additionalCss = this.args.hasOwnProperty('additionalCss') ? this.args.additionalCss : '';
         }
+
+        this.setExtraCss();
+    },
+
+    methods: {
+        setExtraCss: function() {
+            let type = typeof this.additionalCss;
+            if(!(type === "undefined" || type === "string")) {
+                this.additionalCss = this.additionalCss.split(';');
+                if(this.additionalCss.length) {
+                    for(let i = 0; i < this.additionalCss.length; i++) {
+                        if(typeof this.styles === "object"){
+                            if(typeof this.additionalCss[i] === "string"){
+                                let temp = this.additionalCss[i].split(':');
+                                this.styles['text-area'][temp[0]] = temp[1];
+                            }
+                        }
+                    }
+                }
+            }
+        },
     },
 
     template: `

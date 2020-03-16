@@ -25,7 +25,6 @@
                 vm.options = vm.args.options ? vm.getOptions(vm.args.options) : '';
                 vm.description = vm.args.hasOwnProperty('description') ? vm.args.description : '';
                 vm.selectValue = vm.args.default && vm.args.default ? vm.args.default : '';
-                console.log(vm.selectValue)
                 vm.additionalCss = vm.args.hasOwnProperty('additionalCss') ? vm.args.additionalCss : '';
                 if(vm.args.hasOwnProperty('allowRound') && vm.args.allowRound)
                     vm.allowRound = vm.args.allowRound;
@@ -36,9 +35,29 @@
             if (jQuery.fn.select2) {
                 this.listeningForSelect2();
             }
+
+            this.setExtraCss();
         },
 
         methods: {
+
+            setExtraCss: function() {
+                let type = typeof this.additionalCss;
+                if(!(type === "undefined" || type === "string")) {
+                    this.additionalCss = this.additionalCss.split(';');
+                    if(this.additionalCss.length) {
+                        for(let i = 0; i < this.additionalCss.length; i++) {
+                            if(typeof this.styles === "object"){
+                                if(typeof this.additionalCss[i] === "string"){
+                                    let temp = this.additionalCss[i].split(':');
+                                    this.styles['drop-down'][temp[0]] = temp[1];
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+
             getOptions: function (options) {
 
                 let readyOptions = '<optgroup label="' + this.label + '">';
@@ -69,7 +88,7 @@
 
         template: ` <div class="ccb-inner-wrapper">
                         <label :style="styles.labels" v-if="styles">{{label}}:</label>
-                        <select :style="styles['drop-down']" :id="label_id" v-model="selectValue"  v-bind:style="additionalCss" v-on:change="change" v-html="options"></select>
+                        <select :style="styles['drop-down']" :id="label_id" v-model="selectValue" v-on:change="change" v-html="options"></select>
                         <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
                     </div>
               `,

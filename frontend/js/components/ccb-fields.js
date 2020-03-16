@@ -124,7 +124,6 @@ Vue.component('ccb-custom-border-field', {
             defaults: null,
             id: randomID(),
             dimension: 'px',
-            important: ' !important',
         }
     },
     created() {
@@ -149,7 +148,7 @@ Vue.component('ccb-custom-border-field', {
 
             vm.store[vm.defaults.width.name] = val.join(' ');
             vm.store[vm.defaults.style.name] = vm.defaults.style.value;
-            vm.store[vm.defaults.color.name] = vm.defaults.color.value + vm.important;
+            vm.store[vm.defaults.color.name] = vm.defaults.color.value;
             vm.$emit('change',vm.element.name, vm.store, vm.field, vm.index);
         }
     },
@@ -206,7 +205,6 @@ Vue.component('ccb-custom-border-radius-field', {
             defaults: null,
             id: randomID(),
             dimension: 'px',
-            important: ' !important',
         }
     },
     created() {
@@ -227,7 +225,7 @@ Vue.component('ccb-custom-border-radius-field', {
                 }
             }
 
-            vm.store[vm.defaults.radius.name] = val.join(' ') + vm.important;
+            vm.store[vm.defaults.radius.name] = val.join(' ');
 
             vm.$emit('change',vm.element.name, vm.store, vm.field, vm.index);
         }
@@ -265,7 +263,6 @@ Vue.component('ccb-custom-indentation-field', {
             defaults: null,
             dimension: 'px',
             id: randomID(),
-            important: ' !important',
         }
     },
 
@@ -281,7 +278,7 @@ Vue.component('ccb-custom-indentation-field', {
             for(let key in vm.defaults.options)
                 val.push(vm.defaults.options[key].value);
 
-            vm.store[vm.field.name] = val.join(' ') + vm.important;
+            vm.store[vm.field.name] = val.join(' ');
             vm.$emit('change',vm.element.name, vm.store, vm.field, vm.index);
         }
     },
@@ -345,7 +342,6 @@ Vue.component('ccb-custom-text-settings-field', {
             position: null,
             drop_down: null,
             text_shadow: null,
-            important: ' !important',
         }
     },
 
@@ -363,7 +359,7 @@ Vue.component('ccb-custom-text-settings-field', {
             let vm = this, keys = [];
 
             for(let key in vm.drop_down)
-                vm.store[vm.drop_down[key].name] = vm.drop_down[key].value + vm.important;
+                vm.store[vm.drop_down[key].name] = vm.drop_down[key].value;
 
             for(let key in vm.range)
                 vm.store[vm.range[key].name] = vm.range[key].default.value + vm.range[key].dimension;
@@ -372,7 +368,7 @@ Vue.component('ccb-custom-text-settings-field', {
                 keys.push(vm.text_shadow.options[key].value + vm.text_shadow.options[key].dimension);
 
             vm.store[vm.color.name] = vm.color.value ? vm.color.value : vm.color.default;
-            vm.store[vm.text_shadow.name] = keys.join(' ') + ' ' + hexToRgbA(vm.text_shadow.color.value,vm.text_shadow.opacity.value) + vm.important;
+            vm.store[vm.text_shadow.name] = keys.join(' ') + ' ' + hexToRgbA(vm.text_shadow.color.value,vm.text_shadow.opacity.value);
 
             vm.field.color.default = vm.store[vm.color.name];
             vm.$emit('change',vm.element.name, vm.store, vm.field, vm.index);
@@ -456,7 +452,6 @@ Vue.component('ccb-custom-box-shadow-field', {
             line: null,
             range: null,
             color: null,
-            important: ' !important',
         }
     },
     created() {
@@ -479,7 +474,7 @@ Vue.component('ccb-custom-box-shadow-field', {
             for(let key in vm.range)
                 keys.push(vm.range[key].value + vm.range[key].dimension);
 
-            vm.store[vm.field.name] = type + ' ' + keys.join(' ') + ' ' + hexToRgbA(vm.field.color.shadow_color.value, vm.field.opacity.value) + vm.important;
+            vm.store[vm.field.name] = type + ' ' + keys.join(' ') + ' ' + hexToRgbA(vm.field.color.shadow_color.value, vm.field.opacity.value);
             vm.$emit('change',vm.element.name, vm.store, vm.field, vm.index);
         },
     },
@@ -528,7 +523,6 @@ Vue.component('ccb-custom-single-color-field', {
         return {
             id: randomID(),
             store: {},
-            important: ' !important',
         }
     },
 
@@ -592,7 +586,6 @@ Vue.component('ccb-custom-background-color-field', {
             gradientDefault: '',
             solidDefault: '',
             gradient_id: '',
-            important: ' !important',
         }
     },
     created(){

@@ -39,7 +39,7 @@ Vue.component('cost-range', {
         }
 
         vm.applyCSS();
-
+        vm.setExtraCss();
     },
 
     methods: {
@@ -59,8 +59,24 @@ Vue.component('cost-range', {
 
                 $('head').append(innerStyle);
             })
+        },
 
-        }
+        setExtraCss: function() {
+            let type = typeof this.additionalCss;
+            if(!(type === "undefined" || type === "string")) {
+                this.additionalCss = this.additionalCss.split(';');
+                if(this.additionalCss.length) {
+                    for(let i = 0; i < this.additionalCss.length; i++) {
+                        if(typeof this.styles === "object"){
+                            if(typeof this.additionalCss[i] === "string"){
+                                let temp = this.additionalCss[i].split(':');
+                                this.styles['range-button'][temp[0]] = temp[1];
+                            }
+                        }
+                    }
+                }
+            }
+        },
     },
 
     template: `

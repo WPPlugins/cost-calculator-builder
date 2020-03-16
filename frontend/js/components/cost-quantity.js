@@ -31,6 +31,27 @@ Vue.component('cost-quantity', {
             vm.additionalCss = vm.args.hasOwnProperty('additionalCss') ? vm.args.additionalCss : '';
             vm.allowRound = vm.args.hasOwnProperty('allowRound') && vm.args.allowRound ? vm.args.allowRound : vm.allowRound;
         }
+
+        vm.setExtraCss();
+    },
+
+    methods: {
+        setExtraCss: function() {
+            let type = typeof this.additionalCss;
+            if(!(type === "undefined" || type === "string")){
+                this.additionalCss = this.additionalCss.split(';');
+                if(this.additionalCss.length) {
+                    for(let i = 0; i < this.additionalCss.length; i++) {
+                        if(typeof this.styles === "object"){
+                            if(typeof this.additionalCss[i] === "string"){
+                                let temp = this.additionalCss[i].split(':');
+                                this.styles['quantity'][temp[0]] = temp[1];
+                            }
+                        }
+                    }
+                }
+            }
+        },
     },
 
     template: `

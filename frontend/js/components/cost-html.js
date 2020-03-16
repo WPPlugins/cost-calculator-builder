@@ -16,10 +16,12 @@ Vue.component('cost-html', {
             this.htmlContent = this.args.htmlContent ? this.args.htmlContent : '';
             this.additionalCss = this.args.hasOwnProperty('additionalCss') ? this.args.additionalCss : '';
         }
+
     },
 
+
     template: `<template>
-                   <fieldset   v-bind:style="additionalCss" v-html="htmlContent" :class="classes"></fieldset>
+                    <div class="ccb-inner-wrapper" v-bind:style="additionalCss" v-html="htmlContent" :class="classes"></div>
                </template>
              `,
 });

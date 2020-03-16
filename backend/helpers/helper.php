@@ -91,6 +91,12 @@ function stm_calc_short_code($atts)
     $params = shortcode_atts(array(
         'id' => null,
     ), $atts);
+    $post = get_post_meta((int)$params['id']);
+
+    if(!(isset($post['ccb_version'][0]) && $post['ccb_version'][0] == CALC_VERSION)){
+        update_post_meta((int)$params['id'],'ccb_version', CALC_VERSION);
+        update_post_meta((int)$params['id'], 'ccb-custom-styles', \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles());
+    }
 
     $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $params['id'], 'data' =>  \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles()]);
     $defaults = isset(get_post_meta((int)$params['id'],'ccb-custom-styles')[0]) ? get_post_meta((int)$params['id'],'ccb-custom-styles')[0] : $ccb_custom['data'];
@@ -99,7 +105,7 @@ function stm_calc_short_code($atts)
     do_action('ccb-pro-enqueue-front-scripts');
     wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $params['id']]);
 
-    $post = get_post_meta((int)$params['id']);
+
     return ccb_get_template_calc($post, (int)$params['id']);
 }
 
@@ -233,7 +239,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
     }
 
     foreach ($totals as $key => $_total) {
-        $total_subject = "<li><span :style=\"styleStore['total-summary']\" class=\"ccb-summary-desc\">{$_total['label']}: </span><span :style=\"styleStore['total-button']\" class=\"ccb-summary-value\">[left][left_with_space]{{formula.length ? formula[{$key}].total : 0}}[right][right_with_space]</span></li>";
+        $total_subject = "<li :style=\"styleStore['total-summary']\"><span class=\"ccb-summary-desc\">{$_total['label']}: </span><span :style=\"styleStore['total-button']\" class=\"ccb-summary-value\">[left][left_with_space]{{formula.length ? formula[{$key}].total : 0}}[right][right_with_space]</span></li>";
         $output .= get_currency_format(false, $currency, $args, $total_subject);
     }
 
@@ -268,7 +274,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                         $parsed_value = json_encode($recaptcha_access);
 
                         $id = uniqid();
-                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton'><cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . $form . "' description='" . json_encode($descriptions) . "'></cost-send-form></div>";
+                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent'><cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . $form . "' description='" . json_encode($descriptions) . "'></cost-send-form></div>";
                         if ($recaptcha_access && !$recaptcha) {
 
                             ?>
@@ -448,7 +454,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                         $form = json_encode($form[0]);
                         $parsed_value = json_encode($recaptcha_access);
                         $id = uniqid();
-                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton'><cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' v-bind:currency='" . json_encode($currency) . "' value=\"{$recaptcha_info['siteKey']}\" :recaptcha='". esc_attr($parsed_value) ."' v-on:send-form='sendForm' v-bind:field='" . esc_attr($form) . "' description='" . esc_attr(json_encode($descriptions)) . "'></cost-send-form></div>";
+                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent'><cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' v-bind:currency='" . json_encode($currency) . "' value=\"{$recaptcha_info['siteKey']}\" :recaptcha='". esc_attr($parsed_value) ."' v-on:send-form='sendForm' v-bind:field='" . esc_attr($form) . "' description='" . esc_attr(json_encode($descriptions)) . "'></cost-send-form></div>";
                         if ($recaptcha_access && !$recaptcha) {
 
                             ?>

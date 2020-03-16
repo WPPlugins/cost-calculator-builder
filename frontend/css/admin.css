@@ -3330,7 +3330,6 @@ main.ccb-custom-main .ccb-main-calc {
 .ccb-custom-sidebar {
     width: 25%;
     flex: 0 0 25%;
-    height: 100vh;
     background: #737ebd;
     font-size: 0.65em;
 }
@@ -3759,4 +3758,10 @@ body.cost-calculator_page_cost_calculator_custom .ccb-radio label
 
 #customize_wrapper.is-active {
     display: block;
+}
+
+.ccb-sticky-wrapper {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
 }

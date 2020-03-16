@@ -71,7 +71,7 @@ Vue.component('free-main-settings', {
 
     created() {
         let vm = this;
-        if (vm.id === null || !vm.field || !vm.settingsField) {
+        if (vm.id === null || !vm.field) {
             vm.settingsField = vm.resetValue();
         } else {
             vm.settingsField = vm.field;
