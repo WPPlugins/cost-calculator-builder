@@ -62,7 +62,7 @@ class STM_EnqueueController
             }
 
             wp_enqueue_script('ccb-bundle', plugins_url('/frontend/dist/bundle.js', STM_CALCULATE), array('ccb-free-vue', 'ccb-vue-resource'), time(), true);
-            wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl'), 'defaults' => get_option('ccb-custom-styles') ));
+            wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl') ));
 
             do_action('ccb-pro-add-admin-scripts');
 

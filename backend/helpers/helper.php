@@ -101,7 +101,8 @@ function stm_calc_short_code($atts)
     $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $params['id'], 'data' =>  \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles()]);
     $defaults = isset(get_post_meta((int)$params['id'],'ccb-custom-styles')[0]) ? get_post_meta((int)$params['id'],'ccb-custom-styles')[0] : $ccb_custom['data'];
 
-    wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl'), 'defaults' => $defaults ));
+
+    wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl'), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data((int)$params['id']) ));
     do_action('ccb-pro-enqueue-front-scripts');
     wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $params['id']]);
 
@@ -174,7 +175,6 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
     if(count($post) > 0)
     {
         foreach ($post as $key => $value) {
-//        $css = isset($value['additionalCss']) ? $value['additionalCss'] : '';
             $data = json_encode($value);
             if ($value['type'] !== 'Total' && $value['type'] !== 'Date Picker') {
 
@@ -332,10 +332,10 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
             $descriptions = json_encode($descriptions);
             $output .= "<div v-show='nextButton' class='ccb-action'><button :style='styleStore[\"submit-button\"]' @click.prevent='wooCommerceCallback($parsed_form,  \"$project_name\", $descriptions)' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
         }
-        $output .= '</div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"><div :style="styleStore.spinner"></div><div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div></div></div></div>';
+        $output .= '</div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div></div></div></div>';
 
     } else {
-        $output .= '</div></div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"><div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div></div></div></div>';
+        $output .= '</div></div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div></div></div></div>';
     }
 
     return $output;

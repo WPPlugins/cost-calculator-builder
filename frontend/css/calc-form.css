@@ -183,9 +183,9 @@ margin-bottom: 10px;
     background: #1abc9c;
 }
 
-.ccb-range-slider__range:focus::-webkit-slider-thumb {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1abc9c;
-}
+/*.ccb-range-slider__range:focus::-webkit-slider-thumb {*/
+/*    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1abc9c;*/
+/*}*/
 
 .ccb-range-slider__value {
     display: inline-block;

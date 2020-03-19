@@ -149,6 +149,7 @@ Vue.component('ccb-custom-border-field', {
             vm.store[vm.defaults.width.name] = val.join(' ');
             vm.store[vm.defaults.style.name] = vm.defaults.style.value;
             vm.store[vm.defaults.color.name] = vm.defaults.color.value;
+            vm.defaults.color.default = vm.defaults.color.value;
             vm.$emit('change',vm.element.name, vm.store, vm.field, vm.index);
         }
     },
@@ -530,7 +531,7 @@ Vue.component('ccb-custom-single-color-field', {
         change: function () {
             let vm = this;
             vm.store[vm.field.name] = vm.field.value;
-
+            vm.field.default = vm.field.value;
             if(vm.element.name)
                 vm.applyCss();
 

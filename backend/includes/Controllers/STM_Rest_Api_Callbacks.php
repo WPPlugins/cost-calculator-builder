@@ -124,11 +124,22 @@ class STM_Rest_Api_Callbacks
         wp_send_json(['success' => true, 'message' => ['main' => $main, 'forms' => $forms, 'products' => $all_products]]);
     }
 
-    public function stm_auto_calc($data)
-    {
-        $post = get_post_meta($data['id']);
+    public function stm_auto_calc($data) {
 
-        $form = get_option('stm_ccb_form_settings_' . $data['id']);
+        $result = ['success' => false, 'message' => 'post auto calc not found'];
+        $post = self::get_data($data['id']);
+        if(!empty($post)){
+            $result['success'] = true;
+            $result['message'] = $post;
+        }
+
+        wp_send_json($result);
+    }
+
+    public static function get_data($id)
+    {
+        $post = get_post_meta($id);
+        $form = get_option('stm_ccb_form_settings_' . $id);
 
         $args = [
             'currency' => isset($form[0]['currency']['currency']) ? $form[0]['currency']['currency'] : '$',
@@ -145,9 +156,10 @@ class STM_Rest_Api_Callbacks
             }
 
             $post['currency_settings'] = $args;
-            wp_send_json(['success' => true, 'message' => $post]);
+            return $post;
         }
-        wp_send_json(['success' => false, 'message' => 'post auto calc not found']);
+
+        return [];
     }
 
     public function stm_save_calc($data)

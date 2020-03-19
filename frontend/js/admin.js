@@ -95,28 +95,26 @@ import store from './data';
 
                 created() {
                     let vm = this;
-                    if(typeof stmCalc !=="undefined")
-                        vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
+                        if (typeof stmCalc !== "undefined" && typeof stmCalc.autoCalc !== "undefined") {
 
-                    vm.editItem();
-                    vm.customizeListing();
-                    vm.getListings().then(function (response) {
-                        if (response.body.success) {
-                            vm.listings = response.body.message.main;
-                            vm.contactForms = response.body.message.forms;
-                            vm.wcProducts = response.body.message.products;
-
-                            setTimeout(function () {
-                                vm.isCalcReady = true;
-                            }, 2000)
+                            if(typeof stmCalc.defaults !== "undefined")
+                                vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
+                            vm.stmAutoCalc(stmCalc.autoCalc);
+                        } else {
+                            vm.getListings().then(function (response) {
+                                if (response.body.success) {
+                                    vm.listings = response.body.message.main;
+                                    vm.contactForms = response.body.message.forms;
+                                    vm.wcProducts = response.body.message.products;
+                                }
+                            });
+                            vm.editItem();
+                            vm.stmAutoCalc();
                         }
-                    });
 
-                    if(typeof DatePicker !== "undefined")
-                        vm.setCalendarCss();
-
-                    vm.stmAutoCalc();
-
+                        vm.customizeListing();
+                        if (typeof DatePicker !== "undefined")
+                            vm.setCalendarCss();
                 },
 
                 computed: {
@@ -175,8 +173,7 @@ import store from './data';
                         });
                     },
 
-                    customizeListing: function()
-                    {
+                    customizeListing: function() {
                         let vm = this;
                         let id = vm.checkURI('id');
                         if (vm.checkURI('action') === 'customize' && id) {
@@ -652,9 +649,7 @@ import store from './data';
                                     vm.projectName = data.project_name;
                                     vm.projectNameMain = data.project_name;
                                     vm.formula = response.body.message.formula;
-
                                     vm.custom_fields = data.custom_fields;
-                                    vm.formula = response.body.message.formula[0];
                                     vm.styleStore = Object.assign({}, vm.styleStore, data.defaults);
 
 
@@ -725,35 +720,62 @@ import store from './data';
                         window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=listing');
                     },
 
-                    stmAutoCalc: function () {
+                    stmAutoCalc: function (response) {
                         let vm = this;
-                        if (typeof stmCalculate !== 'undefined' && stmCalculate.hasOwnProperty('id')) {
-                            let currentId = stmCalculate.id;
-                            vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/auto-calc/', {
-                                id: currentId,
-                            }).then(function (response) {
-                                if (response.body.success) {
-                                    let fields = response.body.message;
-                                    let formula = fields['stm-formula'];
 
-                                    if(fields['currency_settings'])
-                                        vm.currency_settings = fields['currency_settings'];
+                        if(typeof response === "undefined"){
+                            if (typeof stmCalculate !== 'undefined' && stmCalculate.hasOwnProperty('id')) {
+                                let currentId = stmCalculate.id;
+                                vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/auto-calc/', {
+                                    id: currentId,
+                                }).then(function (response) {
+                                    if (response.body.success) {
+                                        let fields = response.body.message;
+                                        let formula = fields['stm-formula'];
 
-                                    if (fields['stm-fields']) {
-                                        fields['stm-fields'].forEach(function (elem, index) {
-                                            let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
-                                            if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
+                                        if(fields['currency_settings'])
+                                            vm.currency_settings = fields['currency_settings'];
 
-                                                if(elem.default.indexOf('_') !== -1){
-                                                    elem.default = elem.default.split('_')[0];
+                                        if (fields['stm-fields']) {
+                                            fields['stm-fields'].forEach(function (elem, index) {
+                                                let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
+                                                if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
+
+                                                    if(elem.default.indexOf('_') !== -1){
+                                                        elem.default = elem.default.split('_')[0];
+                                                    }
+
+                                                    vm.stmToCalculate(elem.default, formula, index, elem.alias, unit);
                                                 }
-
-                                                vm.stmToCalculate(elem.default, formula, index, elem.alias, unit);
-                                            }
-                                        });
+                                            });
+                                        }
                                     }
-                                }
-                            });
+                                    setTimeout(function () {
+                                        vm.isCalcReady = true;
+                                    }, 2000);
+                                });
+                            }
+                        }else{
+                            let formula = response['stm-formula'];
+                            if(response['currency_settings'])
+                                vm.currency_settings = response['currency_settings'];
+
+                            if (response['stm-fields']) {
+                                response['stm-fields'].forEach(function (elem, index) {
+                                    let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
+                                    if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
+
+                                        if(elem.default.indexOf('_') !== -1){
+                                            elem.default = elem.default.split('_')[0];
+                                        }
+
+                                        vm.stmToCalculate(elem.default, formula, index, elem.alias, unit);
+                                    }
+                                });
+                            }
+                            setTimeout(function () {
+                                vm.isCalcReady = true;
+                            }, 2000);
                         }
                     },
 
@@ -841,7 +863,6 @@ import store from './data';
                             console.log(e)
                         }
                     },
-
 
                     duplicateListing: function(id){
                         let vm = this;
