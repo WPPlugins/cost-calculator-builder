@@ -24,7 +24,7 @@ class STM_Rest_Api_Callbacks
 
         $id = $params['id'];
         $post = get_post_meta($id);
-        $formula = unserialize($post['stm-formula'][0]);
+        $formula = !empty($post['stm-formula'][0]) ? unserialize($post['stm-formula'][0]) : [];
 
         if(!(isset($post['ccb_version'][0]) && $post['ccb_version'][0] == CALC_VERSION)){
             update_post_meta($id,'ccb_version', CALC_VERSION);
@@ -38,7 +38,7 @@ class STM_Rest_Api_Callbacks
         if (!empty($post)) {
             $temp['id'] = $id;
             $temp['project_name'] = get_the_title($id);
-            $temp['field'] = unserialize($post['stm-fields'][0]);
+            $temp['field'] = !empty($post['stm-fields'][0]) ? unserialize($post['stm-fields'][0]) : [];
             $temp['defaults'] = $styles['data'];
             $temp['custom_fields'] = $defaults['data'];
             $temp['settings'] = get_option('stm_ccb_form_settings_' . $id);
@@ -50,10 +50,117 @@ class STM_Rest_Api_Callbacks
 
     }
 
+    public static function stm_demo_import_custom_callback() {
+        $result = [
+            'message' => [],
+            'success' => false,
+
+        ];
+
+        $files = $_FILES;
+
+        if(!empty($files['file']) && file_exists($files['file']['tmp_name'])){
+            $content = file_get_contents($files['file']['tmp_name']);
+            $content = is_string($content) ? json_decode($content) : $content;
+
+            if(is_array($content)){
+                $content = ccb__sanitize_array($content);
+
+                $result['success'] = true;
+                $result['message']['calculators'] = count($content);
+                $content = json_encode($content);
+                update_option('ccb_demo_import_content', sanitize_text_field($content));
+            }
+        }
+
+        wp_send_json($result);
+    }
+
+    public function stm_demo_import_run_callback() {
+        $result = [
+            "success" => true,
+            "step" => null,
+            "key" => 0,
+        ];
+
+        $request_body = file_get_contents('php://input');
+        $request_data = json_decode($request_body, true);
+
+
+
+        $file_name = "cost_calculator_data.txt";
+        $file      = STM_CALCULATE_PATH."/demo-sample/".$file_name;
+
+        if(isset($request_data['step']) && isset($request_data['key'])){
+            $result['step'] = $request_data['step'];
+            $result['key']  = $request_data['key'];
+
+            $contents = null;
+            $result['success'] = false;
+
+            if(file_exists($file) && empty($request_data['is_custom_import'])){
+
+                $contents = file_get_contents($file);
+                $contents = json_decode($contents, true);
+
+            } elseif(!empty($request_data['is_custom_import']) && !empty(get_option('ccb_demo_import_content'))) {
+                $contents = get_option('ccb_demo_import_content');
+                $contents = is_string($contents) ? json_decode($contents) : $contents;
+            }
+
+            $contents = (array) $contents;
+            $item = (array) $contents[$result['key']];
+
+            if(!empty($item['stm-fields']) && count($item['stm-fields']) > 0) {
+
+                $title = !empty($item['stm-name']) ? $item['stm-name'][0] : 'empty';
+
+                $my_post = array(
+                    'post_type' => 'cost-calc',
+                    'post_title' => $title,
+                    'post_status' => 'publish',
+                );
+
+                $id = wp_insert_post($my_post);
+
+                update_post_meta($id, 'stm-name', isset($item['stm-name'][0]) ? sanitize_text_field($item['stm-name'][0]) : 'empty');
+                update_post_meta($id, 'stm-fields', isset($item['stm-fields'][0]) ? ccb_sanitize_array($item['stm-fields'][0]) : []);
+                update_post_meta($id, 'stm-formula', isset($item['stm-formula'][0]) ? ccb_sanitize_array($item['stm-formula'][0]) : []);
+                update_post_meta($id, 'ccb_version', isset($item['ccb_version'][0]) ? sanitize_text_field($item['ccb_version'][0]) : CALC_VERSION);
+                update_post_meta($id, 'ccb-custom-fields', isset($item['ccb-custom-fields'][0]) ? ccb_sanitize_array($item['ccb-custom-fields'][0]) : []);
+                update_post_meta($id, 'ccb-custom-styles', isset($item['ccb-custom-fields'][0]) ? ccb_sanitize_array($item['ccb-custom-styles'][0]) : []);
+
+                $item['stm_ccb_form_settings'] = (array)$item['stm_ccb_form_settings'];
+                update_option('stm_ccb_form_settings_' . $id, isset($item['stm_ccb_form_settings'][0]) ? ccb_sanitize_array($item['stm_ccb_form_settings'][0]) : []);
+
+                $result['key']++;
+                $result['data'] = "Create Calculator: " . $title;
+                $result['success'] = true;
+            }
+        }
+
+        wp_send_json($result);
+    }
+
+    public function stm_demo_import_callback() {
+
+        $file_name = "cost_calculator_data.txt";
+        $file      = STM_CALCULATE_PATH."/demo-sample/".$file_name;
+        $info_data = [];
+
+        if(file_exists($file)){
+            $contents = file_get_contents($file);
+            $contents = json_decode($contents, true);
+            $info_data['calculators'] = count($contents);
+        }
+
+        wp_send_json($info_data);
+    }
+
     public function stm_duplicate_calc_callback($data)
     {
         $response = [
-            'listings' => [],
+            'calculators' => [],
             'success' => false,
             'message' => 'Invalid id',
         ];
@@ -83,7 +190,7 @@ class STM_Rest_Api_Callbacks
 
 
             $response['success'] = true;
-            $response['listings'] = $main;
+            $response['calculators'] = $main;
             $response['message'] = 'Post duplicated successfully';
         }
 
@@ -117,7 +224,7 @@ class STM_Rest_Api_Callbacks
             $post = get_post_meta($key);
             $temp['id'] = $key;
             $temp['project_name'] = !empty($value) ? $value : 'name is empty';
-            $temp['field'] = unserialize($post['stm-fields'][0]);
+            $temp['field'] = !empty($post['stm-fields'][0]) ? unserialize($post['stm-fields'][0]) : [];
             $main[] = $temp;
         }
 
@@ -170,13 +277,14 @@ class STM_Rest_Api_Callbacks
         $settings = (isset($params['settings'])) ? $params['settings'] : [];
         $data = (isset($params['readyFields'])) ? $params['readyFields'] : [];
 
+
         $calc_posts = stm_calc_get_all_posts('cost-calc');
 
         if (empty($calc_posts) || empty($extra[0])) {
             $id = stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings);
         } else {
             $id = (int)$extra[0];
-            update_option('stm_ccb_form_settings_' . $extra[0], $settings);
+            update_option('stm_ccb_form_settings_' . $extra[0], ccb_sanitize_array($settings));
             foreach ($calc_posts as $key => $value) {
                 if ($key === (int)$extra[0]) {
                     $calc_update = ['ID' => $key, 'post_title' => $extra[1]];

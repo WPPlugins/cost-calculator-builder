@@ -51,6 +51,6 @@
         </table>
     </div>
     <div v-if="!listings.length">
-        <p class="ccb-no-posts"><?php echo __('There are no listings yet', 'cost-calculator-builder') ?></p>
+        <p class="ccb-no-posts"><?php echo __('There are no calculators yet', 'cost-calculator-builder') ?></p>
     </div>
 </section>

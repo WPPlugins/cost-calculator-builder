@@ -68,7 +68,7 @@ Vue.component('radio-button', {
                     <div class="ccb-input-group ccb-input-group-icon">
                         <select v-model="radioField.default">
                             <option value="">Select a default value</option>
-                            <option v-for="(value, index) in radioField.options" :key="index" :value="value.optionValue">{{value.optionText}}</option>
+                            <option v-for="(value, index) in radioField.options" :key="index" :value="value.optionValue + '_' + index">{{value.optionText}}</option>
                         </select>
                         <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                     </div>

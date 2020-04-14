@@ -908,7 +908,7 @@ class STM_CustomFields
                     "name"    => "font-family",
                     "value"   => "",
                     "label"  => "Font-family",
-                    "options" => ['select', 'Arial', 'Helvetica', 'Verdana', 'Trebuchet MS', '"Open Sans"', 'Gill Sans', 'Noto Sans', 'Avantgarde', 'Georgia', 'sans-serif'],
+                    "options" => ['inherit',  'Arial', 'Helvetica', 'Verdana', 'Trebuchet MS', '"Open Sans"', 'Gill Sans', 'Noto Sans', 'Avantgarde', 'Georgia', 'sans-serif'],
                 ],
                 "font_wight" => [
                     "name"    => "font-weight",

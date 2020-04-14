@@ -17,7 +17,7 @@
                 <div><?php echo __("Name:", "cost-calculator-builder"); ?> <span class="ccb-project-name">{{projectNameMain}}</span></div>
             </div>
             <div class="ccb-modal-body" v-bind:class="{ 'ccb-tools-opacity' : readyFields.length }">
-                <p>
+                <p class="preview-button">
                     <button type="button" class="accent" @click.prevent="toggleModal(event)"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
                 </p>
 

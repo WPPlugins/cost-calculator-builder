@@ -66,6 +66,31 @@ import store from './data';
                         container: "v-container",
                         location_url: stmCalc.siteurl,
                         paymentMethod: '',
+
+                        demoImport: {
+                            // Custom demo import
+                            image: {
+                                file: null
+                            },
+                            files: null,
+                            file: null,
+                            custom: false,
+                            noFile: 'No file chosen',
+
+                            // Default demo import
+                            load:true,
+                            progress_load:false,
+                            progress:0,
+                            step_progress: null,
+                            step:[],
+                            info: {
+                                "calculators": 0,
+                            },
+                            info_progress: [],
+                            finish: false,
+                            progress_data: ""
+                        },
+
                         background: {
                             v_container: {
                                 type: 'solid'
@@ -95,26 +120,21 @@ import store from './data';
 
                 created() {
                     let vm = this;
-                        if (typeof stmCalc !== "undefined" && typeof stmCalc.autoCalc !== "undefined") {
 
-                            if(typeof stmCalc.defaults !== "undefined")
-                                vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
-                            vm.stmAutoCalc(stmCalc.autoCalc);
-                        } else {
-                            vm.getListings().then(function (response) {
-                                if (response.body.success) {
-                                    vm.listings = response.body.message.main;
-                                    vm.contactForms = response.body.message.forms;
-                                    vm.wcProducts = response.body.message.products;
-                                }
-                            });
-                            vm.editItem();
-                            vm.stmAutoCalc();
-                        }
+                    if (typeof stmCalc !== "undefined" && typeof stmCalc.autoCalc !== "undefined") {
 
-                        vm.customizeListing();
-                        if (typeof DatePicker !== "undefined")
-                            vm.setCalendarCss();
+                        if(typeof stmCalc.defaults !== "undefined")
+                            vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
+                        vm.stmAutoCalc(stmCalc.autoCalc);
+                    } else {
+                        vm.initListings();
+                        vm.editItem();
+                        vm.stmAutoCalc();
+                    }
+
+                    vm.customizeListing();
+                    if (typeof DatePicker !== "undefined")
+                        vm.setCalendarCss();
                 },
 
                 computed: {
@@ -150,6 +170,18 @@ import store from './data';
                 },
 
                 methods: {
+
+                    initListings: function(){
+                        let vm = this;
+                        vm.getListings().then(function (response) {
+                            if (response.body.success) {
+                                vm.listings = response.body.message.main;
+                                vm.contactForms = response.body.message.forms;
+                                vm.wcProducts = response.body.message.products;
+                            }
+                        });
+                    },
+
                     storeStyles: function(name, obj, field, index){
                         let vm = this;
                         vm.custom_fields[name].fields[index] = field;
@@ -479,7 +511,7 @@ import store from './data';
 
                                 vm.stmCloseModal(className, 1500);
                                 setTimeout(function () {
-                                    window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + calc_id);
+                                    window.location.replace(vm. location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + calc_id);
                                 }, 1000)
                             }
                         });
@@ -779,6 +811,122 @@ import store from './data';
                         }
                     },
 
+
+                    applyImporter: function() {
+                        let vm = this;
+                        let demo = vm.demoImport;
+                        console.log('work');
+                        demo.file = document.querySelector('#ccb-file');
+                        demo.file.click();
+                    },
+
+                    loadImage: function () {
+                        let vm = this;
+                        let demo = vm.demoImport;
+
+                        if(demo.file.value)
+                            demo.noFile = demo.file.value.match(/[\/\\]([\w\d\s\.\-\(\)]+)$/)[1];
+                        else
+                            demo.noFile = 'No file chosen';
+
+                        let fileToUpload = vm.$refs['image-file'].files[0];
+
+                        if (fileToUpload) {
+                            demo.files = fileToUpload;
+                        }
+                    },
+
+                    importNewLayout: function(){
+                        let vm = this;
+                        let demo = vm.demoImport;
+                        if(demo.files){
+                            let formData = new FormData();
+                            let _id = vm.generateId();
+                            formData.append('type', 'single');
+                            formData.append('file', demo.files);
+
+                            vm.$set(demo.image, 'message', '');
+                            vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/custom-demo-import/', formData).then(function (response) {
+                                if(response.body.success) {
+                                    demo.files = null;
+                                    demo.noFile = 'No file chosen';
+                                    vm.$set(demo.image, 'file', '');
+
+                                    demo.info = response.body.message;
+                                    for(let index in demo.info)
+                                        demo.info_progress[index] = 0;
+                                    demo.custom = true;
+                                    vm.importDemos();
+                                }
+                            });
+                        }
+                    },
+
+                    getImportData: function(){
+                        let vm = this;
+                        vm.demoImport.load = true;
+                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/demo-import/').then(function(response){
+                            vm.demoImport.load = false;
+                            vm.demoImport.info = response.body;
+                            for(let index in vm.demoImport.info)
+                                vm.demoImport.info_progress[index] = 0;
+
+                            console.log(vm.demoImport.info)
+                        });
+                    },
+
+                    importDemos: function(){
+                        let vm = this;
+
+                        vm.demoImport.progress_load = true;
+                        console.log(vm.demoImport.info);
+                        vm.demoImport.step = Object.keys(vm.demoImport.info);
+                        vm.demoImport.step_progress = vm.demoImport.step[0];
+
+                        vm.progressImport();
+                    },
+
+                    progressImport: function(){
+                        let vm = this;
+
+                        let demo = vm.demoImport;
+                        let params = { step:demo.step_progress, key:demo.info_progress[demo.step_progress] };
+                        if(demo.custom) params['is_custom_import'] = true;
+
+                        vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/demo-import-run/', params).then(function(response){
+
+                            demo.progress_data += response.body.data+" \n ";
+                            let textarea = document.querySelector('#progress_data_textarea');
+                            textarea.scrollTop = textarea.scrollHeight;
+                            if(demo.info[demo.step_progress] > demo.info_progress[demo.step_progress]) {
+                                demo.info_progress[demo.step_progress] = response.body.key;
+                                demo.progress = Math.ceil( (response.body.key / demo.info[demo.step_progress]) * 100 );
+                            }
+
+                            if(demo.info[demo.step_progress] === demo.info_progress[demo.step_progress]) {
+                                demo.step_progress = vm.nextKey(demo.info, demo.step_progress);
+                                demo.progress = 0;
+                                vm.initListings();
+                            }
+
+                            if(demo.step_progress != null && response.body.success){
+                                vm.progressImport();
+                            }
+
+                            if(demo.step_progress == null){
+                                demo.finish = true;
+                                demo.progress_load = false;
+                            }
+                        });
+                    },
+
+                    nextKey: function(db, key) {
+                        var keys = Object.keys(db), i = keys.indexOf(key); i++;
+                        if(typeof keys[i] != "undefined")
+                            return keys[i];
+                        return null;
+                    },
+
                     stmToCalculate(value, mainFormula, id, alias, unit = 1, allowRound = false) {
                         let vm = this;
 
@@ -964,7 +1112,6 @@ import store from './data';
                         let innerStyle = '<style id="' + styleId + '"> .mx-datepicker-popup { background-color: ' + datePickerStyles['background-color'] + ' !important;}</style>';
                         $('head').append(innerStyle);
                     }
-
                 },
 
                 updated() {
@@ -983,6 +1130,5 @@ import store from './data';
         });
 
     })
-
 
 })(jQuery);

@@ -360,7 +360,7 @@ Vue.component('ccb-custom-text-settings-field', {
             let vm = this, keys = [];
 
             for(let key in vm.drop_down)
-                vm.store[vm.drop_down[key].name] = vm.drop_down[key].value;
+                vm.store[vm.drop_down[key].name] = vm.drop_down[key].value === 'select' ? 'inherit' : vm.drop_down[key].value;
 
             for(let key in vm.range)
                 vm.store[vm.range[key].name] = vm.range[key].default.value + vm.range[key].dimension;
@@ -390,7 +390,7 @@ Vue.component('ccb-custom-text-settings-field', {
                                 <optgroup label="Drop Down field">
                                     <template v-for="(element) in item.options">
                                         {{element}}
-                                        <option :value="element">{{element}}</option>
+                                        <option :value="element">{{element === 'select' ? 'inherit' : element}}</option>
                                     </template>
                                 </optgroup>
                             </select>

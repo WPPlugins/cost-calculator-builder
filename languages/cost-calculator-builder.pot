@@ -269,7 +269,7 @@ msgid "Text-shadow"
 msgstr ""
 
 #: backend/includes/admin/view/partials/tab-pages/listing-page.php:43
-msgid "There are no listings yet"
+msgid "There are no calculators yet"
 msgstr ""
 
 #: backend/includes/admin/view/main.php:46

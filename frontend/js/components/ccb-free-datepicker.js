@@ -16,7 +16,7 @@ Vue.component('ccb-free-datepicker', {
                     <span>
                       <i class="fas fa-lock"></i>
                       <h4>This feature is part of Premium Add-on</h4>
-                      <a href="https://stylemixthemes.com/plugins/cost-calculator-builder-pro/" target="_blank"
+                      <a href="https://stylemixthemes.com/cost-calculator-plugin/" target="_blank"
                          class="ccb-plugin-buy-now-btn">Buy Now</a>
                     </span>
                 </div>

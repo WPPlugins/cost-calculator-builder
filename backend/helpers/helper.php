@@ -120,6 +120,7 @@ function ccb_get_template_calc($post, $calc_id)
         $post = isset($post['stm-fields'][0]) ? unserialize($post['stm-fields'][0]) : [];
 
         $form = get_option('stm_ccb_form_settings_' . $calc_id);
+
         $parsed_form = json_encode($form);
 
         $title     = isset($form[0]['general']['header_title']) ? $form[0]['general']['header_title'] : '';
@@ -131,7 +132,7 @@ function ccb_get_template_calc($post, $calc_id)
             'num_after_integer'   => isset($form[0]['currency']['num_after_integer']) ? $form[0]['currency']['num_after_integer'] : 2,
             'decimal_separator'   => isset($form[0]['currency']['decimal_separator']) ? $form[0]['currency']['decimal_separator'] : '.',
             'thousands_separator' => isset($form[0]['currency']['thousands_separator']) ? $form[0]['currency']['thousands_separator'] : ',',
-            'currency_position'   => isset($form[0]['general']['currencyPosition']) ? $form[0]['general']['currencyPosition'] : 'left_with_space',
+            'currency_position'   => isset($form[0]['currency']['currencyPosition']) ? $form[0]['currency']['currencyPosition'] : 'left_with_space',
         ];
 
         if(count($formula) > 0)
@@ -558,10 +559,12 @@ add_shortcode('stm-calc', 'stm_calc_short_code');
 
 function ccb_sanitize_array($items)
 {
+    $items = (array)$items;
     foreach ($items as $key => $val) {
         if (!is_array($val))
             $items[$key] = sanitize_text_field($val);
         else {
+            $val = (array)$val;
             foreach ($val as $k => $v) {
                 if (!is_array($v))
                     $items[$key][$k] = sanitize_text_field($v);
@@ -629,6 +632,7 @@ function get_currency_format($desc, $currency, $args, $subject)
         $output = str_replace(['[left]', '[right]', '[right_with_space]'], '', $output);
 
     }
+
 
     return $output;
 }

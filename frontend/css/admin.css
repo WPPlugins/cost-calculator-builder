@@ -2297,7 +2297,7 @@ ul.ccb-custom-ul li::before {
     overflow: hidden;
 }
 
-.ccb-modal-body p {
+.ccb-modal-body .preview-button {
     margin: 0 !important;
     text-align: right !important;
 }
@@ -2479,6 +2479,7 @@ section.ccb-modal-section {
 }
 
 #ccb-tabs-wrap {
+    display: flex;
     padding: 0 0 0 50px;
     width: calc(100% + 100px);
     margin-left: -50px;
@@ -2798,12 +2799,12 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
     }
 
     #ccb-tabs-wrap label {
-        width: 81px;
+        width: 70px;
         font-size: 8px;
     }
 
     #ccb-tabs-wrap::after {
-        width: 81px;
+        width: 70px;
     }
 
     #ccb-general-radio:checked ~ #ccb-tabs-wrap::after {
@@ -2811,27 +2812,27 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
     }
 
     #ccb-currency-radio:checked ~ #ccb-tabs-wrap::after {
-        transform: translateX(81px);
+        transform: translateX(70px);
     }
 
     #ccb-form-radio:checked ~ #ccb-tabs-wrap::after {
-        transform: translateX(162px);
+        transform: translateX(140px);
     }
 
     #ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
-        transform: translateX(243px);
+        transform: translateX(210px);
     }
 
     #ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
-        transform: translateX(324px);
+        transform: translateX(280px);
     }
 
     #ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
-        transform: translateX(405px);
+        transform: translateX(350px);
     }
 
     #ccb-recaptcha-radio:checked ~ #ccb-tabs-wrap::after {
-        transform: translateX(486px);
+        transform: translateX(420px);
     }
 
     #ccb-tabs-wrap i {
@@ -3764,4 +3765,68 @@ body.cost-calculator_page_cost_calculator_custom .ccb-radio label
     width: 100%;
     display: flex;
     flex-wrap: wrap;
+}
+
+.demo-btn-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.demo-btn-item {
+    width: 30%;
+    position: relative;
+}
+
+.demo-btn-item.or {
+    width: 15% !important;
+    padding: 8px 12px;
+    margin: 0 20px;
+    transform: translateY(30%)
+}
+
+.ccb-file-upload {
+    padding-top: 10px;
+}
+
+.ccb-file-container {
+    display: flex;
+    flex-direction: column;
+}
+
+#ccb-upload {
+    border: 1px solid #bbb5b5;
+    padding: 1px 10px;
+    min-width: 95px;
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.ccb-demo-import-button {
+    padding: 10px;
+    color: #fff;
+    display: block;
+    margin: 5px 0;
+    font-size: 10px;
+    background-color: #4CAF50;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.ccb-demo-import-button.default {
+    transform: translateY(75%);
+}
+
+.ccb-file-container {
+    width: 100%;
+}
+
+.ccb-demo-import-button button[disabled] {
+    background-color: #00b28f !important;
+}
+
+.ccb-demo-import-button:hover {
+    background-color: #00b28f;
 }
