@@ -5,7 +5,7 @@ Donate link: https://stylemixthemes.com
 Tags: cost calculator, calculator, calculator form builder, cost estimation, shipping calculator, taxi fare calculator, price calculator, tax calculation
 Requires at least: 4.6
 Tested up to: 5.4
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,9 @@ Demo sample XML file included in plugin archive.
 
 == Changelog ==
 
+
+= 1.1.9 =
+* Minor bug fixes
 
 = 1.1.8 =
 * One click demo import/export

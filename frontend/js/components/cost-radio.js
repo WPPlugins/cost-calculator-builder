@@ -20,14 +20,14 @@ Vue.component('cost-radio',{
             return '_' + Math.random().toString(36).substr(2, 9);
         },
 
-        change: function(event){
+        change: function(event, label){
             let vm = this, value = vm.radioValue;
 
             if(value.indexOf('_') !== -1){
                 value = value.split('_')[0];
             }
 
-            vm.$emit('change', value, vm.total, vm.id, vm.alias, 1, vm.allowRound)
+            vm.$emit('change', {value: value, label: label}, vm.total, vm.id, vm.alias, 1, vm.allowRound)
         },
 
         setExtraCss: function() {
@@ -73,7 +73,7 @@ Vue.component('cost-radio',{
                <div class="ccb-inner-wrapper">
                     <label :style="styles.labels" v-if="styles">{{label}}:</label>
                     <template v-for="(item, index) in radioButtons" :key="index">
-                        <input type="radio"  :id="labelFor + '_' + index" @change="change" v-model="radioValue" :name="labelFor" :value="item.optionValue + '_' + index">
+                        <input type="radio"  :id="labelFor + '_' + index" @change="change(event, item.optionText)" v-model="radioValue" :name="labelFor" :value="item.optionValue + '_' + index">
                         <label :style="styles['radio-button']" :for="labelFor + '_' + index" class="light" :class="classes">{{item.optionText}}</label><br>
                     </template>
                     <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>

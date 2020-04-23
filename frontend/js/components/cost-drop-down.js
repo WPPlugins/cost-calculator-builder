@@ -7,6 +7,7 @@
                 label: '',
                 classes: '',
                 options: null,
+                optionData: [],
                 selectValue: '',
                 description: '',
                 additionalCss: '',
@@ -63,6 +64,7 @@
                 let readyOptions = '<optgroup label="' + this.label + '">';
                 let i = 0;
                 for (let optionCount in options) {
+                    this.optionData.push({value: options[optionCount].optionValue, label: options[optionCount].optionText});
                     let value = options[optionCount].optionValue ? options[optionCount].optionValue : 0;
                     readyOptions += '<option value="' + value + '_' + i +'">' + options[optionCount].optionText + '</option>';
                     i++;
@@ -81,8 +83,10 @@
             },
 
             change: function () {
+
                 let val = this.selectValue.split('_')[0];
-                this.$emit('change', val, this.total, this.id, this.alias, 1, this.allowRound)
+                let option = this.optionData.find(element => element.value = this.selectValue);
+                this.$emit('change', {value: val, label: option.label}, this.total, this.id, this.alias, 1, this.allowRound)
             }
         },
 

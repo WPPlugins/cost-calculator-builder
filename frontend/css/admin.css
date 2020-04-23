@@ -1283,12 +1283,21 @@ input#create-input::placeholder {
     }
 }
 
+.ccb_settings_label {
+    display: flex;
+    width: 100%;
+    padding: 0.5em;
+}
+
 .ccb-title {
     color: #17a2b8;
     text-transform: uppercase;
     letter-spacing: 3px;
     font-size: 15px;
     font-weight: 600;
+    margin-bottom: 0;
+    margin-right: 25px;
+    line-height: 2.5;
 }
 
 .ccb-title-wrap {
@@ -3829,4 +3838,170 @@ body.cost-calculator_page_cost_calculator_custom .ccb-radio label
 
 .ccb-demo-import-button:hover {
     background-color: #00b28f;
+}
+
+
+/*switch button*/
+
+.ccb-switch-wrap {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.ccb-switch-wrap input {
+    display: none;
+}
+
+.ccb-switch-wrap .ccb-switch-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+
+.ccb-switch-wrap .ccb-switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+
+.ccb-switch-wrap input:checked + .ccb-switch-slider {
+    background-color: #17a2b8;
+}
+
+.ccb-switch-wrap input:focus + .ccb-switch-slider {
+    box-shadow: 0 0 1px #17a2b8;
+}
+
+.ccb-switch-wrap input:checked + .ccb-switch-slider:before {
+    transform: translateX(26px);
+}
+
+.ccb-switch-wrap .ccb-switch-slider.ccb-switch-round {
+    border-radius: 34px;
+}
+
+.ccb-switch-wrap .ccb-switch-slider.ccb-switch-round:before {
+    border-radius: 50%;
+}
+
+.ccb-settings-wrap {
+    position: relative;
+}
+
+.ccb-settings-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1000000;
+    background-color: rgba(255,255,255, 0.6);
+}
+
+.ccb-settings-wrap .ccb-form-checkboxes {
+    padding-top: 0;
+}
+
+.ccb-info {
+    font-size: 12px;
+    padding: 0;
+    margin-top: -7px;
+    margin-left: 5px;
+    color: #bfbb14;
+}
+
+@media screen and (max-width: 1685px) {
+    body {
+
+    }
+    .ccb-available-form-fields-container.ccb-form-checkboxes {
+        margin-bottom: 10px !important;
+    }
+
+    .ccb-available-form-fields-container li label::before {
+        font-size: 8px !important;
+    }
+    .ccb-available-form-fields-container ul li label {
+        font-size: 9px !important;
+    }
+
+    .ccb-title {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+
+    .ccb-switch-wrap {
+        height: 25px;
+        width: 53px;
+        left: 6px;
+        right: 6px;
+    }
+
+    .ccb-switch-wrap .ccb-switch-slider:before {
+        height: 18px;
+        width: 18px;
+    }
+
+
+    .ccb-calc-preview-wrapper {
+        width: 63%;
+    }
+
+    .form-wrapper {
+        min-width: unset !important;
+    }
+
+    #ccb-tabs-wrap {
+        padding: 0 10%;
+    }
+
+    #ccb-tabs-wrap label {
+        width: 70px;
+        font-size: 8px;
+    }
+
+    #ccb-tabs-wrap::after {
+        width: 70px;
+    }
+
+    #ccb-general-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(0);
+    }
+
+    #ccb-currency-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(70px);
+    }
+
+    #ccb-form-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(140px);
+    }
+
+    #ccb-woocommerce-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(210px);
+    }
+
+    #ccb-stripe-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(280px);
+    }
+
+    #ccb-paypal-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(350px);
+    }
+
+    #ccb-recaptcha-radio:checked ~ #ccb-tabs-wrap::after {
+        transform: translateX(420px);
+    }
 }

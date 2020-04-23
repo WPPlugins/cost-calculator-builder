@@ -75,7 +75,6 @@ function stm_calc_short_code($atts)
     wp_enqueue_script('ccb-vue-draggable', plugins_url('/frontend/js/libs/vuedraggable.js', STM_CALCULATE));
 
     wp_enqueue_style('cc-bcalc-form', plugins_url('/frontend/css/calc-form.css', STM_CALCULATE), []);
-//    wp_enqueue_script('ccb-date', plugins_url('/frontend/js/libs/vue2-datepicker.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-hr-component', plugins_url('/frontend/js/components/cost-line.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-text-component', plugins_url('/frontend/js/components/cost-text.js', STM_CALCULATE));
     wp_enqueue_script('ccb-vue-html-component', plugins_url('/frontend/js/components/cost-html.js', STM_CALCULATE));
@@ -104,6 +103,7 @@ function stm_calc_short_code($atts)
 
     wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl'), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data((int)$params['id']) ));
     do_action('ccb-pro-enqueue-front-scripts');
+
     wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $params['id']]);
 
 
@@ -120,6 +120,7 @@ function ccb_get_template_calc($post, $calc_id)
         $post = isset($post['stm-fields'][0]) ? unserialize($post['stm-fields'][0]) : [];
 
         $form = get_option('stm_ccb_form_settings_' . $calc_id);
+        if(isset($form[0]['general'])) $form[0]['general']['title'] = $project_name;
 
         $parsed_form = json_encode($form);
 
@@ -135,8 +136,7 @@ function ccb_get_template_calc($post, $calc_id)
             'currency_position'   => isset($form[0]['currency']['currencyPosition']) ? $form[0]['currency']['currencyPosition'] : 'left_with_space',
         ];
 
-        if(count($formula) > 0)
-        {
+        if(count($formula) > 0) {
             foreach ($formula as $item) {
                 if (!empty($item)) {
                     $item['currency_settings'] = $args;
@@ -256,6 +256,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
         $paypal = isset($form[0]['paypal']['enable']) ? filter_var($form[0]['paypal']['enable'], FILTER_VALIDATE_BOOLEAN) : false;
         $stripe = isset($form[0]['stripe']['enable']) ? filter_var($form[0]['stripe']['enable'], FILTER_VALIDATE_BOOLEAN) : false;
         $email = isset($form[0]['formFields']['accessEmail']) ? filter_var($form[0]['formFields']['accessEmail'], FILTER_VALIDATE_BOOLEAN) : false;
+        $use_payment = isset($form[0]['formFields']['payment']) ? filter_var($form[0]['formFields']['payment'], FILTER_VALIDATE_BOOLEAN) : false;
         $recaptcha_enable = isset($form[0]['recaptcha']['enable']) ? filter_var($form[0]['recaptcha']['enable'], FILTER_VALIDATE_BOOLEAN) : false;
         $wooCommerce = isset($form[0]['wooCommerce']['enable']) ? (filter_var($form[0]['wooCommerce']['enable'], FILTER_VALIDATE_BOOLEAN) && !empty($form[0]['wooCommerce']['product_id'])) : false;
 
@@ -266,36 +267,50 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
 
         $recaptcha_access = ($recaptcha_enable && !empty($recaptcha_info['siteKey']));
 
-        if (!$wooCommerce) {
+        if (!$wooCommerce || $use_payment) {
+            ?>
+            <script>
+                let stripe_id = '<?php  esc_html_e($form[0]['stripe']['publishKey']);?>';
+            </script>
 
-            if (!($paypal || $stripe) && $email) {
+            <?php
+            if (!(($paypal || $stripe) && !$use_payment) && $email) {
                 if (empty($contactForm)) {
                     if (count($form) > 0) {
                         $form = json_encode($form[0]);
                         $parsed_value = json_encode($recaptcha_access);
 
                         $id = uniqid();
-                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent'><cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . $form . "' description='" . json_encode($descriptions) . "' inline-template>
-                                        <form method=\"post\" class=\"form-inner-content ccb-send-form-wrapper\" style=\"background: transparent\">
-                                            <fieldset>
-                                                <legend><span class=\"number\"><i class=\"fas fa-info\"></i></span>". __('Contact Form', 'cost-calculator-builder') ."</legend>
-                                                <label :class=\"{'fillable-fields' : sendFields[0].required, 'require-fields' : requires[0].required}\">". __('Name', 'cost-calculator-builder') .":</label>
-                                                <input type=\"text\" v-model=\"sendFields[0].value\">
-                                                <label  :class=\"{'fillable-fields' : sendFields[1].required, 'require-fields' : requires[1].required}\" >". __('Email', 'cost-calculator-builder') .":</label>
-                                                <input type=\"email\" v-model=\"sendFields[1].value\">
-                                                <label :class=\"{'fillable-fields' : sendFields[2].required, 'require-fields' : requires[2].required}\">". __('Phone', 'cost-calculator-builder') .":</label>
-                                                <input type=\"number\"  v-model=\"sendFields[2].value\">
-                                                <label :class=\"{'fillable-fields' : sendFields[3].required, 'require-fields' : requires[3].required}\">". __('Message', 'cost-calculator-builder') .":</label>
-                                                <textarea name=\"message\" v-model=\"sendFields[3].value\"></textarea>
-                                                <div  v-if=\"Boolean(recaptcha) && Boolean(value)\" :id=\"id\" class=\"g-rec\"></div>
-                                                <p v-if=\"successMessage\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
-                                                <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>
-                                                <button :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
-                                            </fieldset>
-                                        </form>
-                                    </cost-send-form></div>";
+                        $output .= "<div v-if='showPayPal' class=\"ccb-thanks-message\"> " . __('Thank you for your message. It has been sent. Redirecting to PayPal…', 'cost-calculator-builder') . "</div>";
+                        $output .= "<div v-if='showWooCommerce' class=\"ccb-thanks-message\"> " . __('Thank you for your message. It has been sent. Redirecting to WooCommerce…', 'cost-calculator-builder') . " </div>";
+                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent'>
+                                        <cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' :enable='showStripe' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . esc_attr($form) . "' description='" . json_encode($descriptions) . "' :formula='formula' v-on:generate-stripe='sendFromStripe'  inline-template>
+                                                                                     
+                                            <form v-show='showForm' method=\"post\" class=\"form-inner-content ccb-send-form-wrapper\" style=\"background: transparent\">
+                                                <fieldset v-show=\"!enable\">
+                                                    <legend><span class=\"number\"><i class=\"fas fa-info\"></i></span>". __('Contact Form', 'cost-calculator-builder') ."</legend>
+                                                    <label :class=\"{'fillable-fields' : sendFields[0].required, 'require-fields' : requires[0].required}\">". __('Name', 'cost-calculator-builder') .":</label>
+                                                    <input type=\"text\" v-model=\"sendFields[0].value\">
+                                                    <label  :class=\"{'fillable-fields' : sendFields[1].required, 'require-fields' : requires[1].required}\" >". __('Email', 'cost-calculator-builder') .":</label>
+                                                    <input type=\"email\" v-model=\"sendFields[1].value\">
+                                                    <label :class=\"{'fillable-fields' : sendFields[2].required, 'require-fields' : requires[2].required}\">". __('Phone', 'cost-calculator-builder') .":</label>
+                                                    <input type=\"number\"  v-model=\"sendFields[2].value\">
+                                                    <label :class=\"{'fillable-fields' : sendFields[3].required, 'require-fields' : requires[3].required}\">". __('Message', 'cost-calculator-builder') .":</label>
+                                                    <textarea name=\"message\" v-model=\"sendFields[3].value\"></textarea>
+                                                    <div  v-if=\"Boolean(recaptcha) && Boolean(value)\" :id=\"id\" class=\"g-rec\"></div>
+                                                    <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>
+                                                    <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+                                                </fieldset>
+                                                
+                                                    <p v-if=\"successMessage || enable\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
+                                                
+                                                <div v-show=\"enable\" id=\"stm-lms-stripe\"></div>
+                                                <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
+                                            
+                                            </form>
+                                        </cost-send-form>
+                                    </div>";
                         if ($recaptcha_access && !$recaptcha) {
-
                             ?>
                             <script>
                                 var ccbCaptchaFnc = function () {
@@ -319,17 +334,11 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                     $output .= do_shortcode('[contact-form-7 id="' . $contactForm . '"]');
                     $output .= '</div>';
                 }
-                $output .= "<div v-show='nextButton' class='ccb-action'><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback({$parsed_form}," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
+                $output .= "<div v-show='nextButton' class='ccb-action'><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback(". esc_attr($parsed_form) ."," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
             }
             $output .= '</div>';
 
-            if ($paypal || $stripe) {
-                ?>
-                <script>
-                    let stripe_id = '<?php  esc_html_e($form[0]['stripe']['publishKey']);?>';
-                </script>
-
-                <?php
+            if (($paypal || $stripe) && !$use_payment) {
 
                 $output .= '<div class="ccb-calc-description form-wrapper-content form-inner-content"><div class="ccb-total-description">
                         <ul id="ccb_payments"><li class="ccb-summary-title" :style="styleStore[\'total-summary\']"><span><h4 class="ccb_payment_methods">' . __('Payment Methods', 'cost-calculator-builder') . '</h4></span></li>';
@@ -351,10 +360,10 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
             $descriptions = json_encode($descriptions);
             $output .= "<div v-show='nextButton' class='ccb-action'><button :style='styleStore[\"submit-button\"]' @click.prevent='wooCommerceCallback($parsed_form,  \"$project_name\", $descriptions)' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
         }
-        $output .= '</div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div></div></div></div>';
+        $output .= '</div></div></div><div class="ccb-preloader-wrapper" v-show="!isCalcReady"><div class="ccb-spinner"> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div></div></div></div>';
 
     } else {
-        $output .= '</div></div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div></div></div></div>';
+        $output .= '</div></div></div></div><div class="ccb-preloader-wrapper" v-show="!isCalcReady"><div class="ccb-spinner"> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div></div></div></div>';
     }
 
     return $output;
@@ -456,6 +465,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
         $paypal = filter_var($form[0]['paypal']['enable'], FILTER_VALIDATE_BOOLEAN);
         $stripe = filter_var($form[0]['stripe']['enable'], FILTER_VALIDATE_BOOLEAN);
         $email = filter_var($form[0]['formFields']['accessEmail'], FILTER_VALIDATE_BOOLEAN);
+        $use_payment = isset($form[0]['formFields']['payment']) ? filter_var($form[0]['formFields']['payment'], FILTER_VALIDATE_BOOLEAN) : false;
         $recaptcha_enable = filter_var($form[0]['recaptcha']['enable'], FILTER_VALIDATE_BOOLEAN);
         $wooCommerce = (filter_var($form[0]['wooCommerce']['enable'], FILTER_VALIDATE_BOOLEAN) && !empty($form[0]['wooCommerce']['product_id']));
 
@@ -463,17 +473,23 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
         global $recaptcha_info;
         $recaptcha = false;
         $recaptcha_info = $form[0]['recaptcha'];
-
         $recaptcha_access = ($recaptcha_enable && !empty($recaptcha_info['siteKey']));
+        ?>
+        <script>
+            let stripe_id = '<?php  esc_html_e($form[0]['stripe']['publishKey']);?>';
+        </script>
 
-        if (!$wooCommerce) {
-            if (!($paypal || $stripe) && $email) {
+        <?php
+
+        if (!$wooCommerce || $use_payment) {
+            if (!(($paypal || $stripe) && !$use_payment) && $email) {
                 if (empty($contactForm)) {
                     if (count($form) > 0) {
                         $form = json_encode($form[0]);
                         $parsed_value = json_encode($recaptcha_access);
                         $id = uniqid();
-                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent' inline-template>
+                        $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent'>
+                                    <cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' v-bind:currency='" . json_encode($currency) . "' value=\"{$recaptcha_info['siteKey']}\" :recaptcha='". esc_attr($parsed_value) ."' v-on:send-form='sendForm' v-bind:field='" . esc_attr($form) . "' description='" . esc_attr(json_encode($descriptions)) . "' inline-template>
                                         <form method=\"post\" class=\"form-inner-content ccb-send-form-wrapper\" style=\"background: transparent\">
                                             <fieldset>
                                                 <legend><span class=\"number\"><i class=\"fas fa-info\"></i></span>". __('Contact Form', 'cost-calculator-builder') ."</legend>
@@ -486,14 +502,18 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                                                 <label :class=\"{'fillable-fields' : sendFields[3].required, 'require-fields' : requires[3].required}\">". __('Message', 'cost-calculator-builder') .":</label>
                                                 <textarea name=\"message\" v-model=\"sendFields[3].value\"></textarea>
                                                 <div  v-if=\"Boolean(recaptcha) && Boolean(value)\" :id=\"id\" class=\"g-rec\"></div>
+               
+                                                <div v-show=\"enable\" id=\"stm-lms-stripe\"></div> 
+                                                <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
+                                                <button v-show=\"!enable\"  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+               
                                                 <p v-if=\"successMessage\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
-                                                <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>
-                                                <button :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+                                                <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>                                                                           
                                             </fieldset>
                                         </form>
-                                    <cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' v-bind:currency='" . json_encode($currency) . "' value=\"{$recaptcha_info['siteKey']}\" :recaptcha='". esc_attr($parsed_value) ."' v-on:send-form='sendForm' v-bind:field='" . esc_attr($form) . "' description='" . esc_attr(json_encode($descriptions)) . "'></cost-send-form></div>";
-                        if ($recaptcha_access && !$recaptcha) {
+                                    </cost-send-form></div>";
 
+                        if ($recaptcha_access && !$recaptcha) {
                             ?>
                             <script>
                                 var ccbCaptchaFnc = function () {
@@ -518,16 +538,10 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                     $output .= '</div>';
                 }
 
-                $output .= "<div v-show='nextButton' class='ccb-action' :class=\"{'next-button-active': nextButton}\"><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback({$parsed_form}," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
+                $output .= "<div v-show='nextButton' class='ccb-action' :class=\"{'next-button-active': nextButton}\"><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback(". esc_attr($parsed_form) ."," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
 
             }
-            if ($paypal || $stripe) {
-                ?>
-                <script>
-                    let stripe_id = '<?php  esc_html_e($form[0]['stripe']['publishKey']);?>';
-                </script>
-
-                <?php
+            if (($paypal || $stripe) && !$use_payment) {
 
                 $output .= '<div class="ccb-calc-description form-wrapper-content form-inner-content"><div class="ccb-total-description">
                         <ul id="ccb_payments"><li class="ccb-summary-title" :style="styleStore[\'total-summary\']"><span><h4 class="ccb_payment_methods">' . __('Payment Methods', 'cost-calculator-builder') . '</h4></span></li>';
@@ -550,7 +564,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
             $output .= "<div v-show='nextButton' class='ccb-action' :class=\"{'next-button-active': nextButton}\"><button :style='styleStore[\"submit-button\"]' @click.prevent='wooCommerceCallback($parsed_form,  \"$project_name\", $descriptions)' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
         }
     }
-    $output .= '</div></div></div></div></div><div class="ccb-preloader-wrapper" v-if="!isCalcReady"><div class="ccb-spinner"><div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div></div></div></div>';
+    $output .= '</div></div></div></div></div><div class="ccb-preloader-wrapper" v-show="!isCalcReady"><div class="ccb-spinner"><div  :style="styleStore.spinner"></div> <div  :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div> <div :style="styleStore.spinner"></div></div></div></div>';
 
     return $output;
 }
