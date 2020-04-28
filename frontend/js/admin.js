@@ -394,6 +394,7 @@ import store from './data';
                                     vm.paymentMethod = 'paypal';
                                     vm.paymentMethodCallback( vm.redirectData.params,  vm.redirectData.item_name,  vm.redirectData.payment, 1000);
                                 } else if(body.redirect.type === 'stripe') {
+                                    console.log('work');
                                     vm.showStripe = true;
                                 }
                             }
@@ -658,7 +659,6 @@ import store from './data';
 
                     applyContactForm: function(cfForm, redirect) {
                         let vm = this, input;
-
                         if(typeof wpcf7 !== "undefined") {
                             $( 'div.wpcf7 > form' ).each( function() {
                                 let $form = $( this );
@@ -739,7 +739,6 @@ import store from './data';
                     },
 
                     nextButtonCallback: function (forms, descriptions, currency) {
-
                         let i = 0;
                         let vm = this;
                         let subtotal = '';

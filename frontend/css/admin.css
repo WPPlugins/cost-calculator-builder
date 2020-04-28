@@ -1297,6 +1297,10 @@ input#create-input::placeholder {
     font-weight: 600;
     margin-bottom: 0;
     margin-right: 25px;
+    line-height: 2;
+}
+
+.ccb_settings_label .ccb-title {
     line-height: 2.5;
 }
 

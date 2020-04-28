@@ -8,7 +8,7 @@
  * License: GNU General Public License v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: cost-calculator-builder
- * Version: 1.1.9
+ * Version: 1.2
  */
 
 namespace STM_CALC;
@@ -18,7 +18,7 @@ use STM_CALC\backend\includes\Controllers\STM_Rest_Api;
 use STM_CALC\backend\includes\Controllers\STM_EnqueueController;
 use STM_CALC\backend\includes\Controllers\STM_SettingsController;
 
-define('CALC_VERSION', '1.1.9');
+define('CALC_VERSION', '1.2');
 define('STM_CALCULATE', __FILE__);
 define('STM_CALCULATE_PATH', dirname(__FILE__));
 define('STM_CALCULATE_URL', plugins_url('', __FILE__));

@@ -289,24 +289,35 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                                             <form v-show='showForm' method=\"post\" class=\"form-inner-content ccb-send-form-wrapper\" style=\"background: transparent\">
                                                 <fieldset v-show=\"!enable\">
                                                     <legend><span class=\"number\"><i class=\"fas fa-info\"></i></span>". __('Contact Form', 'cost-calculator-builder') ."</legend>
+                                                      <p>
                                                     <label :class=\"{'fillable-fields' : sendFields[0].required, 'require-fields' : requires[0].required}\">". __('Name', 'cost-calculator-builder') .":</label>
                                                     <input type=\"text\" v-model=\"sendFields[0].value\">
-                                                    <label  :class=\"{'fillable-fields' : sendFields[1].required, 'require-fields' : requires[1].required}\" >". __('Email', 'cost-calculator-builder') .":</label>
-                                                    <input type=\"email\" v-model=\"sendFields[1].value\">
-                                                    <label :class=\"{'fillable-fields' : sendFields[2].required, 'require-fields' : requires[2].required}\">". __('Phone', 'cost-calculator-builder') .":</label>
-                                                    <input type=\"number\"  v-model=\"sendFields[2].value\">
-                                                    <label :class=\"{'fillable-fields' : sendFields[3].required, 'require-fields' : requires[3].required}\">". __('Message', 'cost-calculator-builder') .":</label>
-                                                    <textarea name=\"message\" v-model=\"sendFields[3].value\"></textarea>
+                                                    </p>
+                                                    <p>
+                                                        <label  :class=\"{'fillable-fields' : sendFields[1].required, 'require-fields' : requires[1].required}\" >". __('Email', 'cost-calculator-builder') .":</label>
+                                                        <input type=\"email\" v-model=\"sendFields[1].value\">  
+                                                    </p>
+                                                    <p>
+                                                      <label :class=\"{'fillable-fields' : sendFields[2].required, 'require-fields' : requires[2].required}\">". __('Phone', 'cost-calculator-builder') .":</label>
+                                                        <input type=\"number\"  v-model=\"sendFields[2].value\">
+                                                    </p>
+                                                    <p>
+                                                        <label :class=\"{'fillable-fields' : sendFields[3].required, 'require-fields' : requires[3].required}\">". __('Message', 'cost-calculator-builder') .":</label>
+                                                        <textarea name=\"message\" v-model=\"sendFields[3].value\"></textarea>
+                                                    </p>
+                                               
                                                     <div  v-if=\"Boolean(recaptcha) && Boolean(value)\" :id=\"id\" class=\"g-rec\"></div>
+                                         
                                                     <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>
-                                                    <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+                                                    <p>
+                                                        <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+                                                    </p>
                                                 </fieldset>
-                                                
+                                                <p>                                                
                                                     <p v-if=\"successMessage || enable\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
-                                                
-                                                <div v-show=\"enable\" id=\"stm-lms-stripe\"></div>
-                                                <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
-                                            
+                                                    <div v-show=\"enable\" id=\"stm-lms-stripe\"></div>
+                                                    <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
+                                                </p>
                                             </form>
                                         </cost-send-form>
                                     </div>";
@@ -489,27 +500,39 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                         $parsed_value = json_encode($recaptcha_access);
                         $id = uniqid();
                         $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent'>
-                                    <cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' v-bind:currency='" . json_encode($currency) . "' value=\"{$recaptcha_info['siteKey']}\" :recaptcha='". esc_attr($parsed_value) ."' v-on:send-form='sendForm' v-bind:field='" . esc_attr($form) . "' description='" . esc_attr(json_encode($descriptions)) . "' inline-template>
-                                        <form method=\"post\" class=\"form-inner-content ccb-send-form-wrapper\" style=\"background: transparent\">
-                                            <fieldset>
-                                                <legend><span class=\"number\"><i class=\"fas fa-info\"></i></span>". __('Contact Form', 'cost-calculator-builder') ."</legend>
-                                                <label :class=\"{'fillable-fields' : sendFields[0].required, 'require-fields' : requires[0].required}\">". __('Name', 'cost-calculator-builder') .":</label>
-                                                <input type=\"text\" v-model=\"sendFields[0].value\">
-                                                <label  :class=\"{'fillable-fields' : sendFields[1].required, 'require-fields' : requires[1].required}\" >". __('Email', 'cost-calculator-builder') .":</label>
-                                                <input type=\"email\" v-model=\"sendFields[1].value\">
-                                                <label :class=\"{'fillable-fields' : sendFields[2].required, 'require-fields' : requires[2].required}\">". __('Phone', 'cost-calculator-builder') .":</label>
-                                                <input type=\"number\"  v-model=\"sendFields[2].value\">
-                                                <label :class=\"{'fillable-fields' : sendFields[3].required, 'require-fields' : requires[3].required}\">". __('Message', 'cost-calculator-builder') .":</label>
-                                                <textarea name=\"message\" v-model=\"sendFields[3].value\"></textarea>
+                                    <cost-send-form ::styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' :enable='showStripe' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . esc_attr($form) . "' description='" . json_encode($descriptions) . "' :formula='formula' v-on:generate-stripe='sendFromStripe'  inline-template>
+                                        <form v-show='showForm' method=\"post\" class=\"form-inner-content ccb-send-form-wrapper\" style=\"background: transparent\">
+                                            <fieldset v-show=\"!enable\">
+                                                 <legend><span class=\"number\"><i class=\"fas fa-info\"></i></span>". __('Contact Form', 'cost-calculator-builder') ."</legend>
+                                              
+                                                <p>
+                                                    <label :class=\"{'fillable-fields' : sendFields[0].required, 'require-fields' : requires[0].required}\">". __('Name', 'cost-calculator-builder') .":</label>
+                                                    <input type=\"text\" v-model=\"sendFields[0].value\">
+                                                </p>
+                                                <p>
+                                                    <label  :class=\"{'fillable-fields' : sendFields[1].required, 'require-fields' : requires[1].required}\" >". __('Email', 'cost-calculator-builder') .":</label>
+                                                    <input type=\"email\" v-model=\"sendFields[1].value\">  
+                                                </p>
+                                                <p>
+                                                  <label :class=\"{'fillable-fields' : sendFields[2].required, 'require-fields' : requires[2].required}\">". __('Phone', 'cost-calculator-builder') .":</label>
+                                                    <input type=\"number\"  v-model=\"sendFields[2].value\">
+                                                </p>
+                                                <p>
+                                                    <label :class=\"{'fillable-fields' : sendFields[3].required, 'require-fields' : requires[3].required}\">". __('Message', 'cost-calculator-builder') .":</label>
+                                                    <textarea name=\"message\" v-model=\"sendFields[3].value\"></textarea>
+                                                </p>
                                                 <div  v-if=\"Boolean(recaptcha) && Boolean(value)\" :id=\"id\" class=\"g-rec\"></div>
                
-                                                <div v-show=\"enable\" id=\"stm-lms-stripe\"></div> 
-                                                <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
-                                                <button v-show=\"!enable\"  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
-               
-                                                <p v-if=\"successMessage\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
                                                 <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>                                                                           
+                                                <p>       
+                                                     <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+                                                </p>
                                             </fieldset>
+                                                <p>
+                                                    <p v-if=\"successMessage || enable\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
+                                                    <div v-show=\"enable\" id=\"stm-lms-stripe\"></div>
+                                                    <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
+                                                </p>
                                         </form>
                                     </cost-send-form></div>";
 
@@ -533,7 +556,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                         }
                     }
                 } else {
-                    $output .= '<div v-show="!nextButton" class="ccb-horizontal-contact-form7">';
+                    $output .= '<div v-show="!nextButton" class="ccb-horizontal-contact-form7 ccb-contact-form7">';
                     $output .= do_shortcode('[contact-form-7 id="' . $contactForm . '"]');
                     $output .= '</div>';
                 }

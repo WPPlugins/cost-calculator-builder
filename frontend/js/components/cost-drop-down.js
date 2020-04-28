@@ -85,7 +85,7 @@
             change: function () {
 
                 let val = this.selectValue.split('_')[0];
-                let option = this.optionData.find(element => element.value = this.selectValue);
+                let option = this.optionData.find(element => element.value == val);
                 this.$emit('change', {value: val, label: option.label}, this.total, this.id, this.alias, 1, this.allowRound)
             }
         },
