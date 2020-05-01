@@ -101,7 +101,7 @@ Vue.component('checkbox-field', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="checkboxField.additionalStyles"></textarea>
+                        <input type="text" v-model="checkboxField.additionalStyles">
                     </div>
                    <button v-on:click="$emit(\'click\', checkboxField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
               </div>`,

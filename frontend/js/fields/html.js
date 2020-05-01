@@ -1,4 +1,3 @@
-import ClassicEditor from '../libs/ckeditor';
 
 Vue.component('html-field', {
     props: ['field', 'id', 'order', 'index'],
@@ -26,7 +25,7 @@ Vue.component('html-field', {
 
         saveItems: function () {
             let vm = this;
-            vm.htmlField.htmlContent = document.querySelector('.ck-editor__editable').innerHTML;
+            // vm.htmlField.htmlContent = document.querySelector('.ck-editor__editable').innerHTML;
             vm.$emit('click', vm.htmlField, vm.id, this.index);
         },
     },
@@ -42,16 +41,7 @@ Vue.component('html-field', {
     },
 
     mounted() {
-        setTimeout(function () {
-            ClassicEditor
-                .create( document.querySelector( '#editor' ) )
-                .then( editor => {
-                    window.editor = editor;
-                } )
-                .catch( err => {
-                    console.error( err.stack );
-                } );
-        }, 100);
+
 
     },
 
@@ -63,10 +53,8 @@ Vue.component('html-field', {
                             {{htmlField.type}}
                         </h4>
                     </div>
-                    <div>
-                         <textarea name="content" id="editor">
-                           {{ htmlField.htmlContent }}
-                        </textarea>
+                    <div class="ccb-modal-row">
+                    <textarea name="" id="" v-model="htmlField.htmlContent"></textarea>
                     </div>
                     <div class="ccb-additional-classes">
                         <div class="ccb-modal-row">
@@ -75,7 +63,7 @@ Vue.component('html-field', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="htmlField.additionalStyles"></textarea>
+                        <input type="text" v-model="htmlField.additionalStyles">
                     </div>
                     <button v-on:click.prevent="saveItems" class="ccb-submit-button">{{btnMsg}}</button>
                  </div>

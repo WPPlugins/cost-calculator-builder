@@ -79,7 +79,7 @@ Vue.component('range-field', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="rangeField.additionalStyles"></textarea>
+                        <input type="text" v-model="rangeField.additionalStyles">
                     </div>
                     <button v-on:click="$emit(\'click\', rangeField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>

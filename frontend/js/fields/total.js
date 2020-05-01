@@ -104,7 +104,7 @@ Vue.component('total-field', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="totalField.additionalStyles"></textarea>
+                        <input type="text" v-model="totalField.additionalStyles">
                     </div>
                     <button v-on:click="$emit(\'click\', totalField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>

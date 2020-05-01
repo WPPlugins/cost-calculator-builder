@@ -134,13 +134,15 @@
                 <div class="main-settings" v-on:click="checkSettings('main-settings', settingsId)">
                     <i title="Edit Field" class="fal fa-pencil"></i>
                 </div>
-
-                <div>
-                    <div class="ccb-cost-calc-empty" v-if="!readyFields.length">
-                        <i title="<?php echo __("Add", "cost-calculator-builder"); ?>"
-                           class="fa fa-plus ccb-show-tools"></i>
-                    </div>
-                </div>
+                <span v-if="!readyFields.length" class="ccb-empty-field"><?php echo __('Please drag & drop calculator elements here', 'cost-calculator-builder');?></span>
+                <draggable  v-if="!readyFields.length"
+                        group="fields"
+                        :list="readyFields"
+                        v-model="readyFields"
+                        v-bind="dragOptions"
+                        @change="log"
+                        class="ccb-empty-field-hide"
+                ></draggable>
                 <draggable group="fields"
                            :list="readyFields"
                            v-model="readyFields"

@@ -204,12 +204,23 @@ import store from './data';
                         return result;
                     },
 
-                    sendForm: function (userEmail, subject, fields, ccb_recaptcha) {
+                    sendForm: function (userEmail, subject, fields, ccb_recaptcha, descriptions) {
+                        console.log(descriptions);
                         let vm = this;
+
+                        let totalDesc = [];
+                        console.log(vm.calcTotal);
+
+                        for(let i in descriptions){
+                            let current = descriptions[i];
+                            totalDesc.push({label: current.label, value: vm.calcTotal[current.key].value})
+                        }
+
                         vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/send-form/', {
                             mainInfo: {
                                 subject: subject,
                                 userEmail: userEmail,
+                                fields: totalDesc,
                             },
                             sendFields: fields,
                             calcTotals: vm.formula,

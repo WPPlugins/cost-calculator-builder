@@ -26,14 +26,13 @@ class STM_EnqueueController
             wp_enqueue_script('ccb-vue-resource', plugins_url('/frontend/js/libs/vue-resource.min.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-stm-show-preview', plugins_url('/frontend/js/components/stm-show-preview.js', STM_CALCULATE), array(), time(), true);
 
-            wp_enqueue_script('ccb-vue-html', plugins_url('/frontend/dist/html.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-index', plugins_url('/frontend/dist/index.js', STM_CALCULATE), array(), time(), true);
+            wp_enqueue_script('ccb-vue-html', plugins_url('/frontend/js/fields/html.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-text', plugins_url('/frontend/js/fields/text.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-line', plugins_url('/frontend/js/fields/line.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-Sortable', plugins_url('/frontend/js/Sortable.min.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-total', plugins_url('/frontend/js/fields/total.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-range', plugins_url('/frontend/js/fields/range.js', STM_CALCULATE), array(), time(), true);
-            wp_enqueue_script('ccb-vue-input', plugins_url('/frontend/js/fields/input.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-checkbox', plugins_url('/frontend/js/fields/checkbox.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-quantity', plugins_url('/frontend/js/fields/quantity.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-radio-button', plugins_url('/frontend/js/fields/radio.js', STM_CALCULATE), array(), time(), true);

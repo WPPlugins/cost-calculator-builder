@@ -73,7 +73,7 @@ Vue.component('line-field', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="lineField.additionalStyles"></textarea>
+                        <input type="text" v-model="lineField.additionalStyles">
                     </div>
                     <button @click="$emit(\'click\', lineField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div class="ccb-modal-view">`,

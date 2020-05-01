@@ -100,7 +100,7 @@ Vue.component('drop-down-field', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="dropField.additionalStyles"></textarea>
+                        <input type="text" v-model="dropField.additionalStyles">
                     </div>
                     <button v-on:click="$emit(\'click\', dropField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>`,

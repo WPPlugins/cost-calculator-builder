@@ -62,6 +62,11 @@ Demo sample XML file included in plugin archive.
 
 == Changelog ==
 
+= 1.0.9 =
+* Checkboxes problem fixed
+* Hide/Show descriptions
+* Minor bug fixes
+
 = 1.0.8 =
 * Preview problem fixed
 

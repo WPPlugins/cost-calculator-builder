@@ -995,20 +995,18 @@ input#create-input::placeholder {
     position: relative;
 }
 
-
-.ccb-cost-calc-empty {
-    height: 30px;
-    line-height: 30px;
-    top: -10px;
-    left: -10px;
+.ccb-empty-field {
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 10px;
+    display: block;
     text-align: center;
-    transition: all .5s ease;
+    padding: 10px 0;
 }
 
-.ccb-cost-calc-empty i {
-    cursor: pointer;
-    font-size: 18px;
-    color: #17a2b8;
+.ccb-empty-field-hide {
+    padding: 2px;
 }
 
 .ccb-formula-select {
@@ -1238,6 +1236,9 @@ input#create-input::placeholder {
 
 .ccb-modal-row {
     zoom: 1;
+}
+.ccb-modal-row textarea {
+    width: 100%;
 }
 
 .ccb-modal-row:before,

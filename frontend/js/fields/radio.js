@@ -104,7 +104,7 @@ Vue.component('radio-button', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="radioField.additionalStyles"></textarea>
+                        <input type="text" v-model="radioField.additionalStyles"></input>
                     </div>
                     <button v-on:click="$emit(\'click\', radioField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>`,

@@ -53,7 +53,7 @@ Vue.component('text-area-field', {
                                 Additional classes
                             </h4>
                         </div>
-                        <textarea v-model="textField.additionalStyles"></textarea>
+                        <input type="text" v-model="textField.additionalStyles">
                     </div>
                     <button v-on:click="$emit(\'click\', textField, id, index)" class="ccb-submit-button">{{btnMsg}}</button>
                 </div>

@@ -98,14 +98,14 @@ class STM_Rest_Api_Callbacks
         $calc_posts = stm_calc_get_all_posts('cost-calc');
 
         if (empty($calc_posts) || empty($extra[0])) {
-            stm_update_or_create_post($data, $extra, $formula, $settings);
+            stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings);
         } else {
             update_option('stm_ccb_form_settings_' . $extra[0], $settings);
             foreach ($calc_posts as $key => $value) {
                 if ($key === (int)$extra[0]) {
                     $calc_update = ['ID' => $key, 'post_title' => $extra[1]];
                     wp_update_post($calc_update);
-                    update_post_meta($key, 'stm-fields', $data);
+                    update_post_meta($key, 'stm-fields', ccb__sanitize_array($data));
                     update_post_meta($key, 'stm-name', $extra[1]);
                     update_post_meta($key, 'stm-formula', $formula);
                 }

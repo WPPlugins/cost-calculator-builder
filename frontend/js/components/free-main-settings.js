@@ -16,6 +16,7 @@ Vue.component('free-main-settings', {
                 general: {
                     boxStyle: 'vertical',
                     currency: '$',
+                    descriptions: 'show',
                 },
                 formFields: {
                     fields: [],
@@ -66,6 +67,8 @@ Vue.component('free-main-settings', {
             vm.settingsField = vm.resetValue();
         } else {
             vm.settingsField = vm.field;
+            if(!vm.settingsField.hasOwnProperty('descriptions'))
+                vm.settingsField.description = 'show';
         }
     },
 
@@ -100,6 +103,16 @@ Vue.component('free-main-settings', {
                                  <select v-model="settingsField.general.boxStyle">
                                     <option value="vertical">Vertical</option>
                                     <option value="horizontal">Horizontal</option>
+                                 </select>
+                                <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
+                             </div>
+                          </div>
+                          <div>
+                              <h4 class="ccb-title">Show/Hide Total descriptions</h4>
+                              <div class="ccb-input-group ccb-input-group-icon">
+                                 <select v-model="settingsField.general.descriptions">
+                                    <option value="show">show</option>
+                                    <option value="hide">hide</option>
                                  </select>
                                 <div class="ccb-input-icon"><i class="fas fa-list"></i></div>
                              </div>
