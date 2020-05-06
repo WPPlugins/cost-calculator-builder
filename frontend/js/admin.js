@@ -1,4 +1,7 @@
 import store from './data';
+String.prototype.replaceAll = function (search, replace) {
+    return this.split(search).join(replace);
+};
 
 (function ($) {
 
@@ -29,6 +32,7 @@ import store from './data';
                         styles: null,
                         create: true,
                         listings: [],
+                        calcId: null,
                         fieldId: null,
                         extraInfo: [],
                         access: false,
@@ -126,9 +130,13 @@ import store from './data';
                 created() {
                     let vm = this;
                     if (typeof stmCalc !== "undefined" && typeof stmCalc.autoCalc !== "undefined") {
+                        window.stripe_id = '';
+                        if(typeof stripeData !== "undefined") window.stripe_id = stripeData.id;
 
-                        if(typeof stmCalc.defaults !== "undefined")
+                        if(typeof stmCalc.defaults !== "undefined"){
                             vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
+                        }
+
                         vm.stmAutoCalc(stmCalc.autoCalc);
                     } else {
                         vm.initListings();
@@ -205,7 +213,7 @@ import store from './data';
                             fields: vm.custom_fields,
                         }).then(function (response) {
                             vm.stmCloseModal('.ccb-changes-saved');
-                            // document.location.reload(true)
+                            document.location.reload(true)
                         });
                     },
 
@@ -394,7 +402,6 @@ import store from './data';
                                     vm.paymentMethod = 'paypal';
                                     vm.paymentMethodCallback( vm.redirectData.params,  vm.redirectData.item_name,  vm.redirectData.payment, 1000);
                                 } else if(body.redirect.type === 'stripe') {
-                                    console.log('work');
                                     vm.showStripe = true;
                                 }
                             }
@@ -747,10 +754,6 @@ import store from './data';
 
 
                         vm.nextButton = false;
-                        String.prototype.replaceAll = function (search, replace) {
-                            return this.split(search).join(replace);
-                        };
-
                         descriptions.forEach(function (element) {
                             let value = vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0;
                             let alias = vm.calcTotal[element.key] ? vm.calcTotal[element.key].label : '';
@@ -924,7 +927,6 @@ import store from './data';
 
                         if(typeof response === "undefined"){
                             if (typeof stmCalculate !== 'undefined' && stmCalculate.hasOwnProperty('id')) {
-
                                 let currentId = stmCalculate.id;
                                 vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/auto-calc/', {
                                     id: currentId,
@@ -962,7 +964,6 @@ import store from './data';
                             let formula = response['stm-formula'];
                             if(response['currency_settings'])
                                 vm.currency_settings = response['currency_settings'];
-
                             if (response['stm-fields']) {
 
                                 response['stm-fields'].forEach(function (elem, index) {
@@ -977,9 +978,33 @@ import store from './data';
                                         value = value || elem.default;
 
                                         vm.stmToCalculate(value, formula, index, elem.alias, unit);
+                                    }else if(elem && elem._tag === 'cost-checkbox') {
+                                        vm.stmToCalculate([], formula, index, elem.alias, 1, elem.allowCurrency);
                                     }
                                 });
+
+                                let noFields = response['stm-fields'].find(element =>  element.hasOwnProperty('default') || (element._tag === 'cost-checkbox'|| element.type !== 'Total' || element.type === 'Date Picker'));
+                                if(noFields === undefined) {
+                                    response['stm-fields'].forEach(element => {
+                                        vm.formula = [];
+                                        if(element.costCalcFormula.indexOf('_field_id_') === -1){
+                                            let summary = eval(element.costCalcFormula);
+                                            summary = summary !== summary || !isFinite(summary) ? 0 : summary;
+                                            let val = summary;
+                                            if(vm.currency_settings)
+                                                val = vm.get_currency_format(summary, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+
+                                            vm.formula.push({
+                                                total: val,
+                                                label: element.label
+
+                                            });
+                                        }
+                                    })
+                                }
+
                             }
+
                             setTimeout(function () {
                                 vm.isCalcReady = true;
                             }, 2000);
@@ -1111,39 +1136,53 @@ import store from './data';
                         vm.showStripe = false;
                         vm.errorMessage = false;
 
-
+                        let [,field_id] = alias.split('_id_');
                         if(typeof wpcf7 !== "undefined") {
                             vm.clearDom('none', 'block');
                         }
 
-
                         let _formula = JSON.parse(JSON.stringify(mainFormula));
                         if (typeof value === 'string' || typeof value === 'number') {
-                            vm.calcTotal[id] = {value: value ? value * unit : 0, alias: alias};
+                            vm.calcTotal[id] = {value: value ? value * unit : 0, alias: alias, id: parseInt(field_id)};
                         } else if (Array.isArray(value)) {
                             let total = 0;
                             for (let j in value) {
                                 total += value[j];
                             }
-                            vm.calcTotal[id] = {value: total, alias: alias};
-                        }else if(typeof value === 'object'){
-                            vm.calcTotal[id] = {value: value.value, alias: alias, label: value.label};
+                            vm.calcTotal[id] = {value: total, alias: alias, id: parseInt(field_id)};
+                        } else if(typeof value === 'object'){
+                            vm.calcTotal[id] = {value: value.value, alias: alias, label: value.label, id: parseInt(field_id)};
                         }
 
                         _formula.forEach(function (item) {
                             vm.calcTotal.forEach(element => {
-
                                 if(allowRound)
                                     element.value = Math.round(element.value);
+                                let count = 0;
 
-                                item.formula = item.formula.replace(new RegExp(element.alias, 'g'), element.value);
+                                while (item.formula.indexOf(element.alias) !== -1) {
+                                    item.formula.trim();
+                                    let posStart = item.formula.indexOf(element.alias);
+                                    let length = element.alias.length;
+                                    let last = item.formula[posStart + length];
+                                    last = last === ' ' ? NaN : last;
+                                    if(isNaN(last)){
+                                        item.formula = item.formula.replace(element.alias, element.value);
+                                    }else {
+                                        let alias = element.alias + last;
+                                        let found = vm.calcTotal.find(elem => elem.alias === alias);
+                                        if(typeof found !== "undefined")
+                                        item.formula = item.formula.replace(found.alias, found.value);
+                                    }
+
+                                    count++;
+                                    if(count === 5) break;
+                                }
                             });
                         });
 
                         let replacement = ['range_field_id_', 'radio_field_id_', 'quantity_field_id_', 'dropDown_field_id_', 'checkbox_field_id_', 'datePicker_field_id_'];
-
                         _formula.forEach(function (element) {
-
                             let i = 0;
                             while (element.formula.indexOf('_field_id_') !== -1) {
                                 let position = element.formula.indexOf(replacement[i]);
@@ -1154,7 +1193,6 @@ import store from './data';
                                     if(parseInt(lastIndex) !== parseInt(lastIndex)) {
                                         temp = element.formula.substr(position, replacement[i].length + 1);
                                     }
-
                                     element.formula = element.formula.replace(temp, 0);
 
                                 } else {
@@ -1164,8 +1202,8 @@ import store from './data';
                         });
 
                         vm.formula = [];
-                        _formula.forEach(function (element) {
 
+                        _formula.forEach(function (element) {
                             let summary = eval(element.formula);
                             summary = summary !== summary || !isFinite(summary) ? 0 : summary;
 
@@ -1180,6 +1218,7 @@ import store from './data';
 
                             });
                         });
+
                     },
 
                     get_currency_format:function(amount, decimalCount = 2, decimal = ".", thousands = ",") {

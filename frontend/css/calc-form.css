@@ -170,14 +170,14 @@ input[type="checkbox"] {
     appearance: none;
     width: 20px;
     height: 20px;
-    border-radius: 50% !important;
-    background: #2c3e50 !important;
+    border-radius: 50%;
+    background: #2c3e50;
     cursor: pointer;
     transition: background .15s ease-in-out;
 }
 
 .ccb-range-slider__range:focus {
-    border-color: transparent !important;
+    border-color: transparent;
     outline: unset !important;
     outline-offset: unset !important;
 }

@@ -50,7 +50,7 @@ Vue.component('cost-range', {
                 let $ = jQuery;
                 let style = '';
                 let id = 'ccb-range-slider-style';
-                style += '.ccb-range-slider__range::-webkit-slider-thumb {background: '+ rangeStyles.bColor +'  !important;}';
+                style += '.ccb-range-slider__range::-webkit-slider-thumb {background: '+ rangeStyles.circleColor +'  !important;}';
                 style += '.ccb-inner-wrapper .ccb-range-slider__value:after {border-right: 7px solid ' + rangeStyles.lineColor + ';} .ccb-inner-wrapper .ccb-range-slider input, .ccb-inner-wrapper .ccb-range-slider__value{ background: '+ rangeStyles.lineColor +' }';
                 style += '.ccb-range-slider__range::-webkit-slider-thumb:hover { background: ' +rangeStyles.bColor + ' !important;} .ccb-range-slider__range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 6px '+ rangeStyles.bColor  +'; } .ccb-range-slider__range:active::-webkit-slider-thumb { background: ' + rangeStyles.bColor + ' !important;}';
 

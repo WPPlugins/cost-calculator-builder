@@ -29,6 +29,7 @@ Vue.component('free-main-settings', {
                 formFields: {
                     fields: [],
                     emailSubject: '',
+                    submitBtnText: '',
                     contactFormId: '',
                     accessEmail: false,
                     adminEmailAddress: '',

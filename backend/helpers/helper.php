@@ -90,24 +90,19 @@ function stm_calc_short_code($atts)
     $params = shortcode_atts(array(
         'id' => null,
     ), $atts);
-    $post = get_post_meta((int)$params['id']);
+    $param_id = (int)$params['id'];
+    $post = get_post_meta($param_id);
 
-    if(!(isset($post['ccb_version'][0]) && $post['ccb_version'][0] == CALC_VERSION)){
-        update_post_meta((int)$params['id'],'ccb_version', CALC_VERSION);
-        update_post_meta((int)$params['id'], 'ccb-custom-styles', \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles());
-    }
-
-    $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $params['id'], 'data' =>  \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles()]);
-    $defaults = isset(get_post_meta((int)$params['id'],'ccb-custom-styles')[0]) ? get_post_meta((int)$params['id'],'ccb-custom-styles')[0] : $ccb_custom['data'];
-
-
-    wp_localize_script('ccb-bundle', 'stmCalc', array( 'siteurl' => get_option('siteurl'), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data((int)$params['id']) ));
+    $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $param_id, 'data' =>  get_post_meta($param_id,'ccb-custom-styles')[0]]);
+    
+    $defaults = !empty(get_post_meta($param_id,'ccb-custom-styles')[0]) ? $ccb_custom['data'] : $ccb_custom['data'];
+    wp_localize_script('ccb-bundle', 'stmCalc', array( 'calc_id' => $param_id,  'siteurl' => get_option('siteurl'), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data($param_id) ));
     do_action('ccb-pro-enqueue-front-scripts');
 
-    wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $params['id']]);
+    wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $param_id]);
 
 
-    return ccb_get_template_calc($post, (int)$params['id']);
+    return ccb_get_template_calc($post, $param_id);
 }
 
 function ccb_get_template_calc($post, $calc_id)
@@ -122,11 +117,19 @@ function ccb_get_template_calc($post, $calc_id)
         $form = get_option('stm_ccb_form_settings_' . $calc_id);
         if(isset($form[0]['general'])) $form[0]['general']['title'] = $project_name;
 
+        if(isset($form[0]['stripe']['publishKey']))
+            wp_localize_script('ccb-bundle', 'stripeData', array( 'id' => esc_attr($form[0]['stripe']['publishKey'])));
         $parsed_form = json_encode($form);
 
-        $title     = isset($form[0]['general']['header_title']) ? $form[0]['general']['header_title'] : '';
+        $titles = [
+          'title' => isset( $form[0]['general']['header_title']) ? $form[0]['general']['header_title'] : '',
+          'send_form_btn' => !empty($form[0]['formFields']['submitBtnText']) ? $form[0]['formFields']['submitBtnText'] : __('Submit', 'cost-calculator-builder'),
+
+        ];
+
         $currency  = isset($form[0]['currency']['currency']) ? $form[0]['currency']['currency'] : '$';
         $box_style = isset($form[0]['general']['boxStyle'] ) ? $form[0]['general']['boxStyle'] : 'vertical';
+
 
         $args = [
             'currency'            => $currency,
@@ -147,9 +150,9 @@ function ccb_get_template_calc($post, $calc_id)
         }
 
         if ($box_style === 'vertical') {
-            return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $title, $args);
+            return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $titles, $args);
         } elseif ($box_style) {
-            return ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $title, $args);
+            return ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $titles, $args);
         }
 
     }
@@ -157,8 +160,12 @@ function ccb_get_template_calc($post, $calc_id)
     return __('No calculator was found', 'cost-calculator-builder');
 }
 
-function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $title, $args)
+function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $titles, $args)
 {
+
+    $title = $titles['title'];
+    $send_form_btn = $titles['send_form_btn'];
+
 
     $currency = $args['currency'];
 
@@ -250,13 +257,13 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
     $has_premiums = apply_filters('ccb-pro-exist', $has_premiums);
 
 
-    if ($has_premiums && count($form) > 0) {
+    if ($has_premiums && (is_array($form) && count($form) > 0)) {
 
         $contactForm = isset($form[0]['formFields']['contactFormId']) ? $form[0]['formFields']['contactFormId'] : '';
         $paypal = isset($form[0]['paypal']['enable']) ? filter_var($form[0]['paypal']['enable'], FILTER_VALIDATE_BOOLEAN) : false;
         $stripe = isset($form[0]['stripe']['enable']) ? filter_var($form[0]['stripe']['enable'], FILTER_VALIDATE_BOOLEAN) : false;
         $email = isset($form[0]['formFields']['accessEmail']) ? filter_var($form[0]['formFields']['accessEmail'], FILTER_VALIDATE_BOOLEAN) : false;
-        $use_payment = isset($form[0]['formFields']['payment']) ? filter_var($form[0]['formFields']['payment'], FILTER_VALIDATE_BOOLEAN) : false;
+        $use_payment = isset($form[0]['formFields']['payment']) && $email ? filter_var($form[0]['formFields']['payment'], FILTER_VALIDATE_BOOLEAN) : false;
         $recaptcha_enable = isset($form[0]['recaptcha']['enable']) ? filter_var($form[0]['recaptcha']['enable'], FILTER_VALIDATE_BOOLEAN) : false;
         $wooCommerce = isset($form[0]['wooCommerce']['enable']) ? (filter_var($form[0]['wooCommerce']['enable'], FILTER_VALIDATE_BOOLEAN) && !empty($form[0]['wooCommerce']['product_id'])) : false;
 
@@ -268,12 +275,6 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
         $recaptcha_access = ($recaptcha_enable && !empty($recaptcha_info['siteKey']));
 
         if (!$wooCommerce || $use_payment) {
-            ?>
-            <script>
-                let stripe_id = '<?php  esc_html_e($form[0]['stripe']['publishKey']);?>';
-            </script>
-
-            <?php
             if (!(($paypal || $stripe) && !$use_payment) && $email) {
                 if (empty($contactForm)) {
                     if (count($form) > 0) {
@@ -310,7 +311,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                                          
                                                     <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>
                                                     <p>
-                                                        <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+                                                        <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">{$send_form_btn}</button>
                                                     </p>
                                                 </fieldset>
                                                 <p>                                                
@@ -345,7 +346,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                     $output .= do_shortcode('[contact-form-7 id="' . $contactForm . '"]');
                     $output .= '</div>';
                 }
-                $output .= "<div v-show='nextButton' class='ccb-action'><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback(". esc_attr($parsed_form) ."," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
+                $output .= "<div v-show='nextButton' class='ccb-action'><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback(". esc_attr($parsed_form) ."," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>{$send_form_btn}</div>";
             }
             $output .= '</div>';
 
@@ -380,8 +381,11 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
     return $output;
 }
 
-function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $title, $args)
+function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $titles, $args)
 {
+
+    $title = $titles['title'];
+    $send_form_btn = $titles['send_form_btn'];
 
     $currency = $args['currency'];
 
@@ -485,12 +489,6 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
         $recaptcha = false;
         $recaptcha_info = $form[0]['recaptcha'];
         $recaptcha_access = ($recaptcha_enable && !empty($recaptcha_info['siteKey']));
-        ?>
-        <script>
-            let stripe_id = '<?php  esc_html_e($form[0]['stripe']['publishKey']);?>';
-        </script>
-
-        <?php
 
         if (!$wooCommerce || $use_payment) {
             if (!(($paypal || $stripe) && !$use_payment) && $email) {
@@ -525,7 +523,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                
                                                 <p v-if=\"errorMessage || errorCaptcha\" class=\"ccb-error-message\">". __('One more fields have an error. Please check and try again!', 'cost-calculator-builder') ."</p>                                                                           
                                                 <p>       
-                                                     <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">". __('Submit', 'cost-calculator-builder') ."</button>
+                                                     <button  :style=\"styles\" type=\"submit\" @click.prevent=\"checkForm\">{$send_form_btn}</button>
                                                 </p>
                                             </fieldset>
                                                 <p>
@@ -561,7 +559,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                     $output .= '</div>';
                 }
 
-                $output .= "<div v-show='nextButton' class='ccb-action' :class=\"{'next-button-active': nextButton}\"><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback(". esc_attr($parsed_form) ."," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>". __('Submit', 'cost-calculator-builder')  ."</div>";
+                $output .= "<div v-show='nextButton' class='ccb-action' :class=\"{'next-button-active': nextButton}\"><button :style='styleStore[\"submit-button\"]' @click.prevent='nextButtonCallback(". esc_attr($parsed_form) ."," . json_encode($descriptions) . ", " . json_encode($currency) . ")' class='btn btn-success'>{$send_form_btn}</div>";
 
             }
             if (($paypal || $stripe) && !$use_payment) {

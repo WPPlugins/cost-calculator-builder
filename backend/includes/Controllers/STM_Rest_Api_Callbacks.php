@@ -26,12 +26,6 @@ class STM_Rest_Api_Callbacks
         $post = get_post_meta($id);
         $formula = !empty($post['stm-formula'][0]) ? unserialize($post['stm-formula'][0]) : [];
 
-        if(!(isset($post['ccb_version'][0]) && $post['ccb_version'][0] == CALC_VERSION)){
-            update_post_meta($id,'ccb_version', CALC_VERSION);
-            update_post_meta($id, 'ccb-custom-fields', STM_CustomFields::custom_fields());
-            update_post_meta($id, 'ccb-custom-styles', STM_CustomFields::custom_default_styles());
-        }
-
         $styles   =  !empty(get_post_meta($id, 'ccb-custom-styles')[0]) ? apply_filters('ccb-custom-styles', ['data' => get_post_meta($id, 'ccb-custom-styles')[0], 'id' => $id])  : apply_filters('ccb-custom-styles', ['data' => STM_CustomFields::custom_default_styles(), 'id' => $id]) ;
         $defaults =  !empty(get_post_meta($id, 'ccb-custom-fields')[0]) ? apply_filters('ccb-custom-fields', ['data' => get_post_meta($id, 'ccb-custom-fields')[0], 'id' => $id])  : apply_filters('ccb-custom-fields', ['data' => STM_CustomFields::custom_fields(), 'id' => $id]) ;
 
