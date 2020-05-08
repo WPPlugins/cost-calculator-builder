@@ -55,9 +55,9 @@ Vue.component('cost-quantity', {
     },
 
     template: `
-                 <div class="ccb-inner-wrapper">
+                 <div class="ccb-inner-wrapper" :class="'wrap_' + alias">
                     <label :style="styles.labels" :for="id_for_label" v-if="styles">{{label}}:</label>
-                    <input type="number" :style="styles['quantity']" v-bind:style="additionalCss" :class="classes" :placeholder="placeholder" :id="id_for_label" v-model="quantityValue"  v-on:input="$emit('keyup', quantityValue, total, id, alias, unit, allowRound)">
+                    <input type="number" :style="styles['quantity']" :data-alias="alias"  v-bind:style="additionalCss" :class="classes" :placeholder="placeholder" :id="id_for_label" v-model="quantityValue"  v-on:input="$emit('keyup', quantityValue, total, id, alias, unit, allowRound)">
                     <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
                 </div>
               `,

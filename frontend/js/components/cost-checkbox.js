@@ -74,7 +74,7 @@ Vue.component('cost-checkbox', {
 
     },
 
-    template: `<div class="ccb-inner-wrapper">
+    template: `<div class="ccb-inner-wrapper " :class="'wrap' + alias">
                   <label :style="styles.labels" v-if="styles">{{label}}:</label>
                   <template v-for="(item, index) in checkboxes" :key="index">
                      <input type="checkbox" v-bind:style="additionalCss" :id="labelFor + '_' + index" type="checkbox"  :value="item.optionValue" @change="changed">

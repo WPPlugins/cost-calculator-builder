@@ -15,6 +15,12 @@ class STM_EnqueueController
             $v = CALC_VERSION;
 
             wp_enqueue_script("jquery");
+
+//            if(defined('STM_CALCULATE_PRO')) {
+//                wp_enqueue_script('ccb-jq-concat', plugins_url('/frontend/js/libs/jquery.concat.js', STM_CALCULATE_PRO));
+//                wp_enqueue_script('ccb-jq-ui', plugins_url('/frontend/js/libs/jquery-ui.js', STM_CALCULATE_PRO));
+//            }
+
             wp_enqueue_style('ccb-admin', plugins_url('/frontend/css/admin.css', STM_CALCULATE), [], $v);
             wp_enqueue_style('ccb-calc-form', plugins_url('/frontend/css/calc-form.css', STM_CALCULATE), []);
             wp_enqueue_script('ccb-free-vue', plugins_url('/frontend/js/libs/vue.min.js', STM_CALCULATE), array(), time(), true);
@@ -25,7 +31,6 @@ class STM_EnqueueController
             wp_enqueue_style('ccb-fontawesome', plugins_url('/frontend/css/fontawesome.min.css', STM_CALCULATE));
             wp_enqueue_script('ccb-vuex', plugins_url('/frontend/js/libs/vuex.js', STM_CALCULATE), array(), time(), true);
 
-//            wp_enqueue_script('ccb-date', plugins_url('/frontend/js/libs/vue2-datepicker.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-resource', plugins_url('/frontend/js/libs/vue-resource.min.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-stm-show-preview', plugins_url('/frontend/js/components/stm-show-preview.js', STM_CALCULATE), array(), time(), true);
 
@@ -42,6 +47,7 @@ class STM_EnqueueController
             wp_enqueue_script('ccb-vue-drop-down', plugins_url('/frontend/js/fields/drop-down.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-draggable', plugins_url('/frontend/js/libs/vuedraggable.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-hr-component', plugins_url('/frontend/js/components/cost-line.js', STM_CALCULATE), array(), time(), true);
+//            wp_enqueue_script('ccb-vue-condition', plugins_url('/frontend/js/components/ccb-condition.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-html-component', plugins_url('/frontend/js/components/cost-html.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-text-component', plugins_url('/frontend/js/components/cost-text.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-field-component', plugins_url('/frontend/js/components/cost-field.js', STM_CALCULATE), array(), time(), true);

@@ -80,10 +80,10 @@ Vue.component('cost-range', {
     },
 
     template: `
-                  <div class="ccb-inner-wrapper">
+                  <div class="ccb-inner-wrapper" :class="'wrap_' + alias">
                         <label :style="styles.labels" v-if="styles">{{label}}:</label>
                         <div class="ccb-range-slider">
-                            <input :style="styles['range-button']" class="ccb-range-slider__range" v-bind:style="additionalCss" type="range" value="0" :class="classes" :min="minValue" :step="step" :max="maxValue" v-model="rangeValue" v-on:change="$emit(\'change\', rangeValue, total, id, alias, unit, allowRound)">
+                            <input :style="styles['range-button']" :data-alias="alias" class="ccb-range-slider__range" v-bind:style="additionalCss" type="range" value="0" :class="classes" :min="minValue" :step="step" :max="maxValue" v-model="rangeValue" v-on:change="$emit(\'change\', rangeValue, total, id, alias, unit, allowRound)">
                             <span class="ccb-range-slider__value" :style="{'color': styles['range-button']['fColor']}">{{rangeValue}}</span>
                         </div>
                         <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>

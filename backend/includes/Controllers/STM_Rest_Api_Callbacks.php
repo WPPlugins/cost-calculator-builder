@@ -37,7 +37,9 @@ class STM_Rest_Api_Callbacks
             $temp['custom_fields'] = $defaults['data'];
             $temp['settings'] = get_option('stm_ccb_form_settings_' . $id);
 
-            wp_send_json(['success' => true, 'message' => ['field' => $temp, 'formula' => $formula]]);
+            $conditions = get_post_meta($id, 'stm-conditions');
+
+            wp_send_json(['success' => true, 'message' => ['field' => $temp, 'formula' => $formula, 'conditions' => $conditions]]);
         } else {
             wp_send_json(['success' => false, 'message' => 'post not found']);
         }
@@ -120,6 +122,7 @@ class STM_Rest_Api_Callbacks
                 update_post_meta($id, 'stm-name', isset($item['stm-name'][0]) ? sanitize_text_field($item['stm-name'][0]) : 'empty');
                 update_post_meta($id, 'stm-fields', isset($item['stm-fields'][0]) ? ccb_sanitize_array($item['stm-fields'][0]) : []);
                 update_post_meta($id, 'stm-formula', isset($item['stm-formula'][0]) ? ccb_sanitize_array($item['stm-formula'][0]) : []);
+                update_post_meta($id, 'stm-conditions', isset($item['stm-conditions'][0]) ? ccb_sanitize_array($item['stm-conditions'][0]) : []);
                 update_post_meta($id, 'ccb_version', isset($item['ccb_version'][0]) ? sanitize_text_field($item['ccb_version'][0]) : CALC_VERSION);
                 update_post_meta($id, 'ccb-custom-fields', isset($item['ccb-custom-fields'][0]) ? ccb_sanitize_array($item['ccb-custom-fields'][0]) : []);
                 update_post_meta($id, 'ccb-custom-styles', isset($item['ccb-custom-fields'][0]) ? ccb_sanitize_array($item['ccb-custom-styles'][0]) : []);
@@ -170,7 +173,8 @@ class STM_Rest_Api_Callbacks
             $settings = get_option('stm_ccb_form_settings_' . $id);
             $custom   = get_post_meta($id, 'ccb-custom-fields');
             $styles   = get_post_meta($id, 'ccb-custom-styles');
-            stm_update_or_create_post($fields, $title, $formula, $settings, $custom, $styles);
+            $conditions = get_post_meta($id, 'stm-conditions');
+            stm_update_or_create_post($fields, $title, $formula, $settings, $conditions, $custom, $styles);
 
             $main = [];
             foreach (stm_calc_get_all_posts('cost-calc') as $key => $value) {
@@ -257,6 +261,7 @@ class STM_Rest_Api_Callbacks
             }
 
             $post['currency_settings'] = $args;
+            $post['stm-conditions'] = get_post_meta($id, 'stm-conditions');
             return $post;
         }
 
@@ -270,12 +275,12 @@ class STM_Rest_Api_Callbacks
         $extra = (isset($params['extraInfo'])) ? $params['extraInfo'] : [];
         $settings = (isset($params['settings'])) ? $params['settings'] : [];
         $data = (isset($params['readyFields'])) ? $params['readyFields'] : [];
-
+        $conditions = isset($params['conditions']) ? $params['conditions'] : [];
 
         $calc_posts = stm_calc_get_all_posts('cost-calc');
 
         if (empty($calc_posts) || empty($extra[0])) {
-            $id = stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings);
+            $id = stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings, $conditions);
         } else {
             $id = (int)$extra[0];
             update_option('stm_ccb_form_settings_' . $extra[0], ccb_sanitize_array($settings));
@@ -286,6 +291,7 @@ class STM_Rest_Api_Callbacks
                     update_post_meta($key, 'stm-fields', ccb__sanitize_array($data));
                     update_post_meta($key, 'stm-name', $extra[1]);
                     update_post_meta($key, 'stm-formula', $formula);
+                    update_post_meta($key, 'stm-conditions', $conditions);
                 }
             }
         }

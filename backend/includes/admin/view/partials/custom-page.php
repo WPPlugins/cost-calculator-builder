@@ -28,11 +28,6 @@
         <div class="ccb-sticky-wrapper">
             <div style="position: sticky; align-self: flex-start; top: 0;" class="container" v-if="hasAccess">
                 <div>
-                    <div class="ccb-preloader-container" v-if="preloader">
-                        <div class="inner-loader">
-                            <span class="text-loader"><?php echo __('Loading', 'cost-calculator-builder') ?></span>
-                        </div>
-                    </div>
                     <div class="ccb-wrapper" :class="{showContent : !preloader}">
                         <div class="ccb-layout">
                             <input name="nav" type="radio" class="nav ccb-container-radio" id="home" checked="checked"/>

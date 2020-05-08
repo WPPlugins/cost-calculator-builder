@@ -90,9 +90,9 @@
             }
         },
 
-        template: ` <div class="ccb-inner-wrapper">
+        template: ` <div class="ccb-inner-wrapper" :class="'wrap_' + alias">
                         <label :style="styles.labels" v-if="styles">{{label}}:</label>
-                        <select :style="styles['drop-down']" :id="label_id" v-model="selectValue" v-on:change="change" v-html="options"></select>
+                        <select :style="styles['drop-down']" :data-alias="alias" :id="label_id" v-model="selectValue" v-on:change="change" v-html="options"></select>
                         <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>
                     </div>
               `,

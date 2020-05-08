@@ -1,7 +1,7 @@
 <?php
 global $recaptcha;
 global $recaptcha_info;
-function stm_update_or_create_post($stm_temp, $extra, $formula, $settings, $fields = null, $styles = null)
+function stm_update_or_create_post($stm_temp, $extra, $formula, $settings, $conditions, $fields = null, $styles = null)
 {
     $title = is_string($extra) ? $extra : $extra[1];
     $my_post = array(
@@ -15,6 +15,7 @@ function stm_update_or_create_post($stm_temp, $extra, $formula, $settings, $fiel
     update_post_meta($id, 'stm-name', $title);
     update_post_meta($id, 'stm-fields', $stm_temp);
     update_post_meta($id, 'stm-formula', $formula);
+    update_post_meta($id, 'stm-conditions', $conditions);
     update_option('stm_ccb_form_settings_' . $id, $settings);
 
     if(!is_null($fields))
@@ -93,10 +94,12 @@ function stm_calc_short_code($atts)
     $param_id = (int)$params['id'];
     $post = get_post_meta($param_id);
 
-    $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $param_id, 'data' =>  get_post_meta($param_id,'ccb-custom-styles')[0]]);
-    
+    $conditions = get_post_meta($param_id, 'stm-conditions');
+    $styles = !empty(get_post_meta($param_id,'ccb-custom-styles')[0]) ? get_post_meta($param_id,'ccb-custom-styles')[0] : \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles();
+    $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $param_id, 'data' =>  $styles]);
+
     $defaults = !empty(get_post_meta($param_id,'ccb-custom-styles')[0]) ? $ccb_custom['data'] : $ccb_custom['data'];
-    wp_localize_script('ccb-bundle', 'stmCalc', array( 'calc_id' => $param_id,  'siteurl' => get_option('siteurl'), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data($param_id) ));
+    wp_localize_script('ccb-bundle', 'stmCalc', array( 'calc_id' => $param_id, 'conditions' => $conditions,  'siteurl' => get_option('siteurl'), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data($param_id) ));
     do_action('ccb-pro-enqueue-front-scripts');
 
     wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $param_id]);
@@ -169,7 +172,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
 
     $currency = $args['currency'];
 
-    $output = '<div class="ccb-main-calc">
+    $output = '<div class="ccb-main-calc" data-calc-id="'. esc_attr($calc_id) .'">
                       <div style="display: none" class="ccb-main-wrapper" :class="{\'is-block\': isCalcReady}">
                         <div class="form-wrapper">
 		                    <div v-bind:style="styleStore[\'v-container\']" class="form-wrapper-content ccb-left-form-wrapper">';

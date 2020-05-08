@@ -18,10 +18,16 @@
             </div>
             <div class="ccb-modal-body" v-bind:class="{ 'ccb-tools-opacity' : readyFields.length }">
                 <p class="preview-button">
-                    <button type="button" class="accent" @click.prevent="toggleModal(event)"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
+                    <button type="button" class="settings" v-on:click="checkSettings('main-settings', settingsId)"><?php echo __('Settings', 'cost-calculator-builder') ?></button>
+                </p>
+<!--                <p class="preview-button">-->
+<!--                    <button type="button" class="condition" @click.prevent="toggleModal(event, 'condition')">--><?php //echo __('Condition', 'cost-calculator-builder') ?><!--</button>-->
+<!--                </p>-->
+                <p class="preview-button">
+                    <button type="button" class="accent" @click.prevent="toggleModal(event, 'preview')"><?php echo __('Preview', 'cost-calculator-builder') ?></button>
                 </p>
 
-                <cost-modal v-if="modal.isOpen" :has-mask="modal.hasMask" :can-click-mask="modal.canClickMask"
+                <cost-modal v-if="modal.isOpen && modalType === 'preview'" :has-mask="modal.hasMask" :can-click-mask="modal.canClickMask"
                             :has-x="modal.hasX" @toggle.prevent="toggleModal()">
                     <article v-cloak>
                         <section class="ccb-modal-section" v-if="previewSuccess">
@@ -137,15 +143,22 @@
                         </div>
                     </footer>
                 </cost-modal>
+                <cost-modal v-if="modal.isOpen && modalType === 'condition'" :has-mask="modal.hasMask" :can-click-mask="modal.canClickMask"
+                            :has-x="modal.hasX" @toggle.prevent="toggleModal()">
+                    <article v-cloak>
+                        <ccb-condition
+                                @save="saveCondition"
+                                v-bind:conditions="conditions"
+                                v-bind:available="readyFields"
+                        ></ccb-condition>
+                    </article>
+                </cost-modal>
 
             </div>
         </div>
 
         <div v-bind:class="{'ccb-tools-opacity' : hasAccess, 'ccb-modal-active': toolZIndex}" class="ccb-form-wrap">
             <div class="ccb-cost-calc-block">
-                <div class="main-settings" v-on:click="checkSettings('main-settings', settingsId)">
-                    <i title="Edit Field" class="fal fa-pencil"></i>
-                </div>
                 <span v-if="!readyFields.length" class="ccb-empty-field"><?php echo __('Please drag & drop calculator elements here', 'cost-calculator-builder');?></span>
                 <draggable  v-if="!readyFields.length"
                         group="fields"

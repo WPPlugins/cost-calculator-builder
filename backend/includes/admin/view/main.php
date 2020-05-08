@@ -1,10 +1,14 @@
 <div class="ccb-main-calc">
-    <div class="ccb-preloader-container" v-if="preloader">
-        <div class="inner-loader">
-            <span class="text-loader"><?php echo __('Loading', 'cost-calculator-builder') ?></span>
-        </div>
-    </div>
-    <div class="ccb-wrapper" :class="{showContent : !preloader}">
+<!--    <div id="customize_wrapper" :class="{'is-active': preloader}">-->
+<!--        <div class="ccb-spinner">-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--        </div>-->
+<!--    </div>-->
+    <div class="ccb-wrapper showContent">
         <div>
             <div class="ccb-calc-main clear-both">
                 <div class="ccb-calc-main ccb-bg-white clear-both m-t-30 p-r-15">
