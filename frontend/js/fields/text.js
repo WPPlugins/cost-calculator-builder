@@ -15,6 +15,7 @@ Vue.component('text-area-field', {
             this.btnMsg = 'Save';
             this.textField = this.field;
         }
+
     },
     methods: {
         resetValue: function () {

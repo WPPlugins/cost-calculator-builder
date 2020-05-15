@@ -17,7 +17,13 @@
             <tr v-for="(item, index) in listings" v-bind:key="index">
                 <td>{{item.id}}</td>
                 <td> {{item.project_name}}</td>
-                <td>[stm-calc id="{{item.id}}"]</td>
+                <td>
+                    <span class="ccb-tooltip">
+                        <span class="ccb-item-short" @mouseleave="textCopy = 'Copy shortcode'"  @click.prevent="copyText(item.id)">[stm-calc id="{{item.id}}"]</span>
+                        <span class="ccb-tooltip-text">{{textCopy}}</span>
+                        <input type="hidden" class="calc-short-code" :data-id="item.id" :value='`[stm-calc id="` + item.id +`"]`'>
+                    </span>
+                </td>
                 <td>
                     <a class="ccb-listing-buttons ccb-green"
                        :href="location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=edit&id=' + item.id">

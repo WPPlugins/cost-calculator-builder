@@ -16,6 +16,8 @@ Vue.component('radio-button', {
             this.btnMsg = 'Save';
             this.radioField = this.field;
         }
+
+        console.log(this.radioField);
     },
 
     methods: {

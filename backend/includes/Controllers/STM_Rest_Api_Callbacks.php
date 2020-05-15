@@ -33,7 +33,7 @@ class STM_Rest_Api_Callbacks
             $temp['id'] = $id;
             $temp['project_name'] = get_the_title($id);
             $temp['field'] = !empty($post['stm-fields'][0]) ? unserialize($post['stm-fields'][0]) : [];
-            $temp['defaults'] = $styles['data'];
+            $temp['defaults'] = isset($styles['data'][0]) ? $styles['data'][0] : $styles['data'];
             $temp['custom_fields'] = $defaults['data'];
             $temp['settings'] = get_option('stm_ccb_form_settings_' . $id);
 
@@ -256,8 +256,16 @@ class STM_Rest_Api_Callbacks
 
         if (!empty($post) && isset($post['stm-fields'])) {
             $post['stm-fields'] = unserialize($post['stm-fields'][0]);
+
             foreach ($post['stm-formula'] as $key => $value) {
                 $post['stm-formula'] = unserialize($value);
+            }
+
+            $total_index = 0;
+            foreach ( $post['stm-fields'] as $key => $value) {
+                if(!empty($value['_tag']) && $value['_tag'] === 'cost-total' && isset($post['stm-formula'][$total_index])) {
+                    $post['stm-formula'][$total_index++]['id'] = $value['_id'];
+                }
             }
 
             $post['currency_settings'] = $args;
@@ -280,18 +288,23 @@ class STM_Rest_Api_Callbacks
         $calc_posts = stm_calc_get_all_posts('cost-calc');
 
         if (empty($calc_posts) || empty($extra[0])) {
-            $id = stm_update_or_create_post(ccb__sanitize_array($data), $extra, $formula, $settings, $conditions);
+            $id = stm_update_or_create_post(
+                ccb__sanitize_array($data),
+                apply_filters('ccb-sanitize-data', $extra),
+                apply_filters('ccb-sanitize-data', $formula),
+                apply_filters('ccb-sanitize-data', $settings),
+                apply_filters('ccb-sanitize-data', $conditions));
         } else {
             $id = (int)$extra[0];
-            update_option('stm_ccb_form_settings_' . $extra[0], ccb_sanitize_array($settings));
+            update_option('stm_ccb_form_settings_' . $extra[0], $settings);
             foreach ($calc_posts as $key => $value) {
                 if ($key === (int)$extra[0]) {
                     $calc_update = ['ID' => $key, 'post_title' => $extra[1]];
                     wp_update_post($calc_update);
                     update_post_meta($key, 'stm-fields', ccb__sanitize_array($data));
-                    update_post_meta($key, 'stm-name', $extra[1]);
-                    update_post_meta($key, 'stm-formula', $formula);
-                    update_post_meta($key, 'stm-conditions', $conditions);
+                    update_post_meta($key, 'stm-name', apply_filters('ccb-sanitize-data', $extra[1]));
+                    update_post_meta($key, 'stm-formula', apply_filters('ccb-sanitize-data', $formula));
+                    update_post_meta($key, 'stm-conditions', apply_filters('ccb-sanitize-data', $conditions));
                 }
             }
         }

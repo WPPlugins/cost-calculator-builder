@@ -94,7 +94,8 @@ function stm_calc_short_code($atts)
     $param_id = (int)$params['id'];
     $post = get_post_meta($param_id);
 
-    $conditions = get_post_meta($param_id, 'stm-conditions');
+    $conditions = apply_filters('ccb-get-conditions', $param_id);
+
     $styles = !empty(get_post_meta($param_id,'ccb-custom-styles')[0]) ? get_post_meta($param_id,'ccb-custom-styles')[0] : \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles();
     $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $param_id, 'data' =>  $styles]);
 
@@ -185,6 +186,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
 
     if(count($post) > 0)
     {
+        $total_id = 0;
         foreach ($post as $key => $value) {
             $data = json_encode($value);
             if ($value['type'] !== 'Total' && $value['type'] !== 'Date Picker') {
@@ -208,6 +210,9 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
 
                 $output .= '</div><p class="ccb-inner-description" :style="styleStore[\'description\']"><small>' . $field_desc . '</small></p></div>';
                 $i++;
+            }elseif($value['type'] === 'Total') {
+                $totals[$total_id]['id'] = $value['_id'];
+                $total_id++;
             }
         }
     }
@@ -224,7 +229,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
         foreach ($descriptions as $desc) {
             if (!isset($desc['date'])) {
 
-                $subject = "<li :style=\"styleStore['total-summary']\"><span>{$desc['label']}</span>";
+                $subject = "<li :style=\"styleStore['total-summary']\" v-if='calcTotal.length &&  calcTotal[{$desc['key']}] && !calcTotal[{$desc['key']}].hide'><span>{$desc['label']}</span>";
 
                 if(isset($desc['allow_currency']) && $desc['allow_currency']){
                   $subject .= "<span>[left][left_with_space]{{calcTotal.length ? calcTotal[{$desc['key']}] ? currencyFormat(calcTotal[{$desc['key']}].value) : 0 : 0}}[right][right_with_space]</span>";
@@ -250,7 +255,9 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
     }
 
     foreach ($totals as $key => $_total) {
-        $total_subject = "<li :style=\"styleStore['total-summary']\"><span class=\"ccb-summary-desc\">{$_total['label']}: </span><span :style=\"styleStore['total-button']\" class=\"ccb-summary-value\">[left][left_with_space]{{formula.length ? formula[{$key}].total : 0}}[right][right_with_space]</span></li>";
+
+        $_total['id'] = !empty($_total['id']) ? $_total['id'] : 0;
+        $total_subject = "<li :style=\"styleStore['total-summary']\" :class='`wrap_total_id_` + {$_total['id']} '><span class=\"ccb-summary-desc\">{$_total['label']}: </span><span :style=\"styleStore['total-button']\" class=\"ccb-summary-value\">[left][left_with_space]{{formula.length ? formula[{$key}].total : 0}}[right][right_with_space]</span></li>";
         $output .= get_currency_format(false, $currency, $args, $total_subject);
     }
 
@@ -458,7 +465,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                 $output .= get_currency_format($desc, $currency, $args, $subject);
 
             } else {
-                $output .= "<li :style=\"styleStore['total-summary']\" class='ccb-horizontal-summary-list'>
+                $output .= "<li :style=\"styleStore['total-summary']\" class='ccb-horizontal-summary-list' v-if='calcTotal.length &&  calcTotal[{$desc['key']}] && !calcTotal[{$desc['key']}].hide'>
                              <span>{$desc['label']}</span>
                              <span>
                                 {{ dateDescription[$ccb_date] ? dateDescription[{$ccb_date}].value : 0 }}

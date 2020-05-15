@@ -4,8 +4,6 @@ let $accordion_header;
 function render() {
     let accordion = (function ($) {
 
-        console.log('access: ', $accordion);
-        console.log('$accordion_header: ', $accordion_header);
         let settings = {
             speed: 400,
             oneOpen: false

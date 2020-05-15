@@ -829,3 +829,12 @@ div.ccb-main-wrapper {
 .ccb-summary-title h4 {
     color: inherit !important;
 }
+
+.ccb-inner-wrapper {
+    transition: opacity .2s linear;
+}
+
+.calc-field-disable {
+    opacity: .4;
+    pointer-events: none;
+}

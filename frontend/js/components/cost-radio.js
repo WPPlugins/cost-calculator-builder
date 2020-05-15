@@ -70,10 +70,10 @@ Vue.component('cost-radio',{
     },
 
     template: `
-               <div class="ccb-inner-wrapper" :class="'wrap' + alias">
+               <div class="ccb-inner-wrapper" :class="'wrap_' + alias">
                     <label :style="styles.labels" v-if="styles">{{label}}:</label>
                     <template v-for="(item, index) in radioButtons" :key="index">
-                        <input type="radio"  :id="labelFor + '_' + index" @change="change(event, item.optionText)" v-model="radioValue" :name="labelFor" :value="item.optionValue + '_' + index">
+                        <input type="radio" :class="'radio_' + alias"  :id="labelFor + '_' + index" @change="change(event, item.optionText)" v-model="radioValue" :name="labelFor" :value="item.optionValue + '_' + index">
                         <label :style="styles['radio-button']" :for="labelFor + '_' + index" class="light" :class="classes">{{item.optionText}}</label><br>
                     </template>
                     <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>

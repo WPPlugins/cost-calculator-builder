@@ -63,11 +63,14 @@
 
                 let readyOptions = '<optgroup label="' + this.label + '">';
                 let i = 0;
+
                 for (let optionCount in options) {
-                    this.optionData.push({value: options[optionCount].optionValue, label: options[optionCount].optionText});
-                    let value = options[optionCount].optionValue ? options[optionCount].optionValue : 0;
-                    readyOptions += '<option value="' + value + '_' + i +'">' + options[optionCount].optionText + '</option>';
-                    i++;
+                    if(typeof options[optionCount] !== "function") {
+                        this.optionData.push({value: options[optionCount].optionValue, label: options[optionCount].optionText});
+                        let value = options[optionCount].optionValue ? options[optionCount].optionValue : 0;
+                        readyOptions += '<option value="' + value + '_' + i +'">' + options[optionCount].optionText + '</option>';
+                        i++
+                    }
                 }
 
                 readyOptions += '<optgroup>';

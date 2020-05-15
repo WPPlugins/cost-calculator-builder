@@ -486,10 +486,6 @@ input#create-input::placeholder {
     z-index: 99999999999;
 }
 
-.ccb-sidebar-info {
-    margin: 0 0 -40px 20px;
-}
-
 /*sidebar*/
 #ccb-calc-wrap .ccb-side-bar-tools {
     padding: 50px 0;
@@ -1027,15 +1023,86 @@ input#create-input::placeholder {
 
 .ccb-sidebar-info {
     width: 250px;
-    margin-top: 20px;
+    padding: 0;
+    opacity: 0;
+    z-index: -111111;
+    margin-top: 25px;
 }
 
 .ccb-sidebar-info span {
-    font-weight: bold;
+    padding: 6px 10px;
+    margin: 0 0 0 20px;
+    border-radius: .35em;
+    background-color: #eeeeee;
+    color: #333333;
+    z-index: -111111;
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background-color .2s linear;
 }
 
-.ccb-sidebar-info div {
-    padding: 3px;
+.ccb-short-code-name {
+    opacity: 1;
+    z-index: 111111;
+    transition: opacity .2s linear;
+}
+
+.ccb-short-code-name .allow {
+    opacity: 1;
+}
+
+.ccb-sidebar-info .ccb-short-code-name:hover {
+    background-color:  #e8e8e8;
+}
+
+.ccb-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.ccb-color-picer .input-group-append button {
+    color: #212529;
+    background-color: #e2e6ea;
+    border-color: #dae0e5;
+}
+
+.ccb-tooltip .ccb-tooltip-text {
+    visibility: hidden;
+    width: 140px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: .35rem;
+    padding: 5px;
+    position: absolute;
+    z-index: 1221;
+    bottom: 185%;
+    left: 60%;
+    margin-left: -75px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.ccb-item-short {
+    color: #333333;
+    cursor: pointer;
+}
+
+.ccb-tooltip .ccb-tooltip-text:after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+.ccb-tooltip:hover .ccb-tooltip-text {
+    visibility: visible;
+    opacity: 1;
 }
 
 .ccb-tools-hide {
@@ -1575,7 +1642,6 @@ li.ghost strong {
     box-shadow: 0 0 9px 0 rgba(0, 0, 0, 0.3);
     margin: 10px 0;
     padding: 4px 0;
-    overflow-x: auto;
 }
 
 .ccb-calc-listing th {
@@ -2268,6 +2334,7 @@ ul.ccb-custom-ul li::before {
 
 .ccb-calc-preview-wrapper {
     overflow: auto;
+    z-index: 9999;
     position: relative;
     left: -115px;
     top: -80px;
@@ -2477,6 +2544,7 @@ section.ccb-modal-section {
     max-height: 100px;
     min-height: 100px;
     font-size: 14px;
+    white-space: pre-line;
     padding: 10px 20px;
 }
 
@@ -2769,6 +2837,17 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
     font-weight: 600;
 }
 
+.ccb-textarea {
+    border: 1px solid #D8D8D8;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    white-space: pre-line;
+    min-height: 100px;
+    font-size: 12px;
+    padding: 0.75rem;
+    background: #F5F5F5;
+}
+
 .ccb-switch-form {
     font-family: "Open Sans", sans-serif;
     line-height: 1.6;
@@ -2826,7 +2905,7 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 
 @media screen and (max-width: 1585px) {
     .ccb-calc-preview-wrapper {
-        width: 63%;
+        width: 75%;
     }
 
     .form-wrapper {
@@ -2881,7 +2960,7 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 
 @media screen and (max-width: 1380px) {
     .ccb-calc-preview-wrapper {
-        width: 63%;
+        width: 75%;
     }
 
     .form-wrapper {
@@ -3129,18 +3208,23 @@ ul.ccb-form-checkboxes li input[type="checkbox"]:focus + label {
 
 .ccb-locked-section .ccb-plugin-buy-now-btn {
     display: block;
-    text-decoration: none;
+    text-decoration: none !important;
     outline: none;
     box-shadow: none;
     padding: 7px 20px;
     background-color: #17a2b8;
-    color: #fff;
+    color: #fff !important;
     text-align: center;
     transition: all .3s ease;
     margin: 15px auto 0;
     font-weight: 600;
     font-size: 12px;
     max-width: 200px;
+    border-radius: 5px;
+}
+
+.ccb-locked-section .ccb-plugin-buy-now-btn:hover {
+    background-color: #3a8490;
 }
 
 /*listing buttons*/
@@ -3903,10 +3987,17 @@ article.ccb-c-article {
     background-color: #00b163;
 }
 
+.ccb-c-header button i {
+    color: #fff;
+    font-size: 8px;
+    font-style: normal;
+}
+
 .ccb-c-header span{
     width: 102px;
     height: 15px;
     font-size: 12px;
+    text-transform: uppercase;
     font-weight: bold;
     font-stretch: normal;
     font-style: normal;
@@ -3938,54 +4029,51 @@ article.ccb-c-article {
 .ccb-c-rectangle{
     position: absolute;
     box-sizing: border-box;
-    z-index: 1;
+    z-index: 999;
     cursor: move;
     transform-origin: top left;
     width: 180px;
     height: 73px;
-    margin-right: 138px;
     border-radius: 10px;
     background-color: #dfe9ea;
 }
 
-.ccb-c-bind {
+.ccb-node-btn {
     width: 20px;
     height: 20px;
-    background-color: #dfe9ea;
-    border-radius: 50%;
-    z-index: 10;
-    border: 4px solid #fff;
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    background: #fff;
+    display: block;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 9px 0 rgba(0, 0, 0, 0.3);
 }
 
-.ccb-c-bind.right {
+.ccb-node-btn.ccb-delete {
+    top: -10px;
     right: -10px;
 }
 
-.ccb-c-bind.left {
-    left: -10px;
+.ccb-node-btn.ccb-link {
+    top: 55%;
+    right: -10px;
+    transform: translateX(0%) translateY(-50%);
 }
 
-.ccb-c-circle {
-    display: block;
+.ccb-node-btn i{
     position: absolute;
-    border: 1px dashed #dfe9ea;
 
-    width: 100%;
+    top: 50%;
+    left: 51%;
+    color: #333333;
+    font-style: normal;
+
+    transform: translateX(-50%) translateY(-50%);
 }
 
-.ccb-c-circle.item-1 {
-    right: -86%;
-    transform: rotate(-27deg);
-    top: 3%;
-}
 
-.ccb-c-circle.item-2 {
-    right: -86%;
-    transform: rotate(27deg);
-    bottom: 3%;
+.ccb-node-btn i:before {
+    font-size: 12px;
 }
 
 .ccb-c-main-condition .ccb-c-rectangle {
@@ -4004,8 +4092,6 @@ article.ccb-c-article {
 
 .ccb-c-rectangle-item {
     font-family: 'Montserrat';
-    width: 110px;
-    height: 36px;
     font-size: 14px;
     font-weight: bold;
     font-stretch: normal;
@@ -4013,10 +4099,13 @@ article.ccb-c-article {
     line-height: 1.29;
     letter-spacing: normal;
     color: #333333;
-    transform: translateX(35%) translateY(41%);
+    transform: translateX(-35%) translateY(-50%);
     position: absolute;
-    text-align: center;
-    top: 15%;
+    text-align: left;
+    top: 50%;
+    left: 35%;
+    max-width: 110px;
+    max-height: 45px;
 }
 
 .flowchart-container {
@@ -4024,6 +4113,37 @@ article.ccb-c-article {
     background: #ffff;
     position: relative;
     overflow-y: scroll;
+}
+
+.flowchart-container .ccb-link-active circle {
+    fill: #00b163 !important;
+}
+
+.flowchart-container g:after {
+    display: block;
+    width: 40px;
+    height: 40px;
+    content: '';
+    background-color: #fff;
+    clear: both;
+}
+
+.flowchart-container .ccb-link-active text {
+    fill: #fff !important;
+}
+
+.ccb-triangle:after {
+    position: absolute;
+    left: 50.5%;
+    transform: translate(-50.5%, 0);
+    content: '';
+    bottom: 95%;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 20px solid #fff;
+    clear: both;
 }
 
 .flowchart-container svg {
@@ -4074,20 +4194,7 @@ article.ccb-c-article {
 .node-output {
     right: -12px;
 }
-.node-delete {
-    position: absolute;
-    right: -6px;
-    top: -6px;
-    font-size: 12px;
-    width: 12px;
-    height: 12px;
-    color: rgb(255, 136, 85);
-    cursor: pointer;
-    background: white;
-    border: 1px solid rgb(255, 136, 85);
-    border-radius: 100px;
-    text-align: center;
-}
+
 .flowchart-container svg {
     width: 100%;
     height: 2000px;
@@ -4118,7 +4225,7 @@ g {
 .ccb-add-new.open .modal-window,
 .ccb-add-new.open .modal-overlay {
     opacity: 1;
-    z-index: 1000 !important;
+    z-index: 100000 !important;
 }
 
 .ccb-add-new.open .modal-window {
@@ -4130,7 +4237,7 @@ g {
 }
 
 .ccb-add-new.hide .modal-window {
-    transform: translateY(-200px);
+    transform: translateY(-500px);
 }
 
 .modal-overlay {
@@ -4198,29 +4305,16 @@ g {
     border: solid 1px #dddddd !important;
     background-color: #ffffff !important;
     padding: 0 10px !important;
+    -webkit-appearance: button !important;
 }
 
-.ccb-select-wrap select:before {
-    content: "";
-    position: absolute;
-    right: 10px;
-    top: 8px;
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid #f00;
-}
+
 .ccb-select-wrap select:after {
-    content: "";
+    content: "\f078";
+    display: block;
     position: absolute;
     right: 10px;
     top: 3px;
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid #333;
 }
 
 .ccb-select-label-wrap {
@@ -4296,6 +4390,7 @@ input.ccb-condition-select {
 
 .save-condition,
 .btn.ccb-add {
+    position: relative;
     width: 94px;
     height: 45px;
     text-transform: uppercase;
@@ -4385,6 +4480,13 @@ input.ccb-condition-select {
 .content-btn {
     width: 100%;
     text-align: center;
+}
+
+.add-new-condition i {
+    font-style: normal;
+    padding-right: 5px;
+    font-weight: 100;
+    font-size: 11px;
 }
 
 .add-new-condition {
@@ -4501,7 +4603,8 @@ input.ccb-condition-select {
 }
 
 .preview-button .accent:before,
-.preview-button .settings:before {
+.preview-button .settings:before,
+.preview-button .condition:before {
     display: inline-block;
     content: '\f085';
     position: absolute;
@@ -4511,6 +4614,52 @@ input.ccb-condition-select {
 
 .preview-button .accent:before {
     content: '\f002' !important;
+}
+
+.preview-button .condition:before {
+    content: '\f1b3' !important;
+}
+
+.ccb-add i {
+    font-size: 11px;
+    position: absolute;
+    left: 12px;
+    font-style: normal;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.no-condition-body {
+    position: fixed;
+    display: block;
+    width: 100%;
+    top: 35%;
+    transform: translateY(-35%);
+    z-index: 10000;
+}
+
+.no-condition-body p {
+    text-align: center !important;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: #333333;
+}
+
+.ccb-c-container .ccb-locked-section{
+    position: absolute;
+    top: 40%;
+    transform: translateY(-40%);
+    margin-top: 0 !important;
+    width: 100%;
+    max-width: 800px;
+}
+
+.ccb-c-container .ccb-locked-section h4{
+    padding: 60px !important;
+}
+
+.ccb-z-index-remove {
+    z-index: -10000;
 }
 
 @media screen and (max-width: 1685px) {
@@ -4546,9 +4695,8 @@ input.ccb-condition-select {
         width: 18px;
     }
 
-
     .ccb-calc-preview-wrapper {
-        width: 63%;
+        width: 75%;
     }
 
     .form-wrapper {

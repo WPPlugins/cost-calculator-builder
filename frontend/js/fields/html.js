@@ -21,6 +21,7 @@ Vue.component('html-field', {
                 additionalCss: '',
                 additionalStyles: '',
                 icon: 'fab fa-html5',
+                label: `Html ${this._id}`,
             }
         },
 

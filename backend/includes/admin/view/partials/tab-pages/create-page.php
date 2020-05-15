@@ -1,20 +1,23 @@
 <div class="create-page-wrapper">
     <div>
-        <h1><?php echo __("Create Cost Calculator", "cost-calculator-builder"); ?></h1>
         <div id="ccb-crete">
             <label for="create-input" class="ccb-create-input">
                 <input type="text" id="create-input" placeholder="&nbsp;" v-model="projectName">
                 <span class="ccb-label-1"><?php echo __("Name", "cost-calculator-builder"); ?></span>
                 <span class="border"></span>
 
-                <div v-on:click="showContainer()" id="ccb-add-form">
+                <div v-on:click="showContainer()" id="ccb-add-form" v-if="create">
                     <i class="fa fa-plus" id="plus"></i>
                 </div>
             </label>
         </div>
         <div class="ccb-temp-sidebar">
             <div class="ccb-sidebar-info" v-show="access" v-bind:class="{'ccb-tools-opacity' : hasAccess, 'ccb-modal-active': toolZIndex}">
-                <div><?php echo __("Name:", "cost-calculator-builder"); ?> <span class="ccb-project-name">{{projectNameMain}}</span></div>
+                <div class="ccb-tooltip">
+                    <span  @mouseleave="textCopy = 'Copy shortcode'" class="ccb-short-code-name" :class="{allow: !create}" @click.prevent="copyText(projectId)">{{'[stm-calc id="' + projectId +'"]'}}</span>
+                    <span class="ccb-tooltip-text">{{textCopy}}</span>
+                    <input type="hidden" class="calc-short-code" :data-id="projectId" :value='`[stm-calc id="` + projectId +`"]`'>
+                </div>
             </div>
             <div class="ccb-modal-body" v-bind:class="{ 'ccb-tools-opacity' : readyFields.length }">
                 <p class="preview-button">
@@ -143,16 +146,7 @@
                         </div>
                     </footer>
                 </cost-modal>
-                <cost-modal v-if="modal.isOpen && modalType === 'condition'" :has-mask="modal.hasMask" :can-click-mask="modal.canClickMask"
-                            :has-x="modal.hasX" @toggle.prevent="toggleModal()">
-                    <article v-cloak>
-                        <ccb-condition
-                                @save="saveCondition"
-                                v-bind:conditions="conditions"
-                                v-bind:available="readyFields"
-                        ></ccb-condition>
-                    </article>
-                </cost-modal>
+
 
             </div>
         </div>

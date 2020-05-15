@@ -47,7 +47,7 @@ class STM_EnqueueController
             wp_enqueue_script('ccb-vue-drop-down', plugins_url('/frontend/js/fields/drop-down.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-draggable', plugins_url('/frontend/js/libs/vuedraggable.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-hr-component', plugins_url('/frontend/js/components/cost-line.js', STM_CALCULATE), array(), time(), true);
-//            wp_enqueue_script('ccb-vue-condition', plugins_url('/frontend/js/components/ccb-condition.js', STM_CALCULATE), array(), time(), true);
+            wp_enqueue_script('ccb-vue-condition-free', plugins_url('/frontend/js/components/ccb-condition-free.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-html-component', plugins_url('/frontend/js/components/cost-html.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-text-component', plugins_url('/frontend/js/components/cost-text.js', STM_CALCULATE), array(), time(), true);
             wp_enqueue_script('ccb-vue-field-component', plugins_url('/frontend/js/components/cost-field.js', STM_CALCULATE), array(), time(), true);
