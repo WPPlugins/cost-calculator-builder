@@ -61,7 +61,6 @@ class STM_Rest_Api_Callbacks
 
             if(is_array($content)){
                 $content = ccb__sanitize_array($content);
-
                 $result['success'] = true;
                 $result['message']['calculators'] = count($content);
                 $content = json_encode($content);
@@ -104,13 +103,12 @@ class STM_Rest_Api_Callbacks
                 $contents = is_string($contents) ? json_decode($contents) : $contents;
             }
 
-            $contents = (array) $contents;
-            $item = (array) $contents[$result['key']];
+            $contents = json_decode(json_encode($contents), true);
+            $item = $contents[$result['key']];
 
             if(!empty($item['stm-fields']) && count($item['stm-fields']) > 0) {
 
-                $title = !empty($item['stm-name']) ? $item['stm-name'][0] : 'empty';
-
+                $title = !empty($item['stm-name']) ? sanitize_text_field($item['stm-name']) : 'empty';
                 $my_post = array(
                     'post_type' => 'cost-calc',
                     'post_title' => $title,
@@ -119,16 +117,22 @@ class STM_Rest_Api_Callbacks
 
                 $id = wp_insert_post($my_post);
 
-                update_post_meta($id, 'stm-name', isset($item['stm-name'][0]) ? sanitize_text_field($item['stm-name'][0]) : 'empty');
-                update_post_meta($id, 'stm-fields', isset($item['stm-fields'][0]) ? ccb_sanitize_array($item['stm-fields'][0]) : []);
-                update_post_meta($id, 'stm-formula', isset($item['stm-formula'][0]) ? ccb_sanitize_array($item['stm-formula'][0]) : []);
-                update_post_meta($id, 'stm-conditions', isset($item['stm-conditions'][0]) ? ccb_sanitize_array($item['stm-conditions'][0]) : []);
-                update_post_meta($id, 'ccb_version', isset($item['ccb_version'][0]) ? sanitize_text_field($item['ccb_version'][0]) : CALC_VERSION);
-                update_post_meta($id, 'ccb-custom-fields', isset($item['ccb-custom-fields'][0]) ? ccb_sanitize_array($item['ccb-custom-fields'][0]) : []);
-                update_post_meta($id, 'ccb-custom-styles', isset($item['ccb-custom-fields'][0]) ? ccb_sanitize_array($item['ccb-custom-styles'][0]) : []);
+                $item['stm-fields'] = isset($item['stm-fields']) ? (array) $item['stm-fields']: [];
+                $item['stm-formula'] = isset($item['stm-formula']) ? (array) $item['stm-formula'] : [];
+                $item['stm-conditions'] = isset($item['stm-conditions']) ? (array) $item['stm-conditions'] : [];
+                $item['ccb-custom-fields'] = isset($item['ccb-custom-fields']) ? (array) $item['ccb-custom-fields'] : [];
+                $item['ccb-custom-styles'] = isset($item['ccb-custom-styles']) ? (array) $item['ccb-custom-styles'] : [];
+
+                update_post_meta($id, 'stm-fields', $item['stm-fields']);
+                update_post_meta($id, 'stm-formula', $item['stm-formula']);
+                update_post_meta($id, 'stm-conditions',  $item['stm-conditions']);
+                update_post_meta($id, 'ccb-custom-fields', $item['ccb-custom-fields']);
+                update_post_meta($id, 'ccb-custom-styles',  $item['ccb-custom-styles']);
+                update_post_meta($id, 'stm-name', isset($item['stm-name']) ? sanitize_text_field($item['stm-name']) : 'empty');
+
 
                 $item['stm_ccb_form_settings'] = (array)$item['stm_ccb_form_settings'];
-                update_option('stm_ccb_form_settings_' . $id, isset($item['stm_ccb_form_settings'][0]) ? ccb_sanitize_array($item['stm_ccb_form_settings'][0]) : []);
+                update_option('stm_ccb_form_settings_' . $id, $item['stm_ccb_form_settings']);
 
                 $result['key']++;
                 $result['data'] = "Create Calculator: " . $title;
@@ -171,9 +175,10 @@ class STM_Rest_Api_Callbacks
             $fields = unserialize($post['stm-fields'][0]);
             $formula = unserialize($post['stm-formula'][0]);
             $settings = get_option('stm_ccb_form_settings_' . $id);
-            $custom   = get_post_meta($id, 'ccb-custom-fields');
-            $styles   = get_post_meta($id, 'ccb-custom-styles');
-            $conditions = get_post_meta($id, 'stm-conditions');
+            $styles   = unserialize($post['ccb-custom-styles'][0]);
+            $custom   = unserialize($post[ 'ccb-custom-fields'][0]);
+            $conditions = unserialize($post['stm-conditions'][0]);
+
             stm_update_or_create_post($fields, $title, $formula, $settings, $conditions, $custom, $styles);
 
             $main = [];

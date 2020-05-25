@@ -86,9 +86,14 @@
             },
 
             change: function () {
+                let [val, index] = this.selectValue.split('_');
+                let option = null;
+                this.optionData.forEach((element, key) => {
+                    if(!option && element.value == val && index == key){
+                        option = JSON.parse(JSON.stringify(element));
+                    }
+                });
 
-                let val = this.selectValue.split('_')[0];
-                let option = this.optionData.find(element => element.value == val);
                 this.$emit('change', {value: val, label: option.label}, this.total, this.id, this.alias, 1, this.allowRound)
             }
         },

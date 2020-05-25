@@ -16,9 +16,23 @@ Vue.component('drop-down-field', {
             this.btnMsg = 'Save';
             this.dropField = this.field;
         }
+
+        if(!this.dropField.default)  this.dropField.default = '';
     },
 
     methods: {
+        changeDefault(event, val, index) {
+            const vm = this;
+            let [,indexValue] = vm.dropField.default.split('_');
+            if(indexValue == index) vm.dropField.default = val + '_' + index;
+        },
+
+        removeOption(index, optionValue) {
+            if(this.dropField.default === optionValue + '_' + index)
+                this.dropField.default = '';
+            this.dropField.options.splice(index, 1)
+        },
+
         resetValue: function () {
             return {
                 label: '',
@@ -92,18 +106,18 @@ Vue.component('drop-down-field', {
                                 <div>
                                      <div class="ccb-col-half">
                                         <div class="ccb-input-group ccb-input-group-icon">
-                                            <input type="text" placeholder="Option Text" v-model="option.optionText"/>
+                                            <input type="text" placeholder="Option Text" v-model="option.optionText" @input="changeDefault(event, option.optionValue, index)"/>
                                             <div class="ccb-input-icon"><i class="far fa-bookmark"></i></div>
                                         </div>
                                      </div>
                                      <div class="ccb-col-half">
                                          <div class="ccb-input-group ccb-input-group-icon">
-                                             <input type="text" placeholder="Option Value" v-model="option.optionValue"/>
+                                             <input type="number" placeholder="Option Value" v-model="option.optionValue" @input="changeDefault(event, option.optionValue, index)"/>
                                              <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                                          </div>
                                      </div>
                                      <div class="ccb-col-half delete-option">
-                                        <button class="ccb-delete-option" v-on:click.prevent="dropField.options.splice(index, 1)"><i class="fa fa-trash"></i></button>
+                                        <button class="ccb-delete-option" v-on:click.prevent="removeOption(index, option.optionValue)"><i class="fa fa-trash"></i></button>
                                     </div>
                                 </div>
                             </template>

@@ -11,7 +11,7 @@
             </thead>
         </table>
     </div>
-    <div class="ccb-table-body" v-if="listings.length">
+    <div class="ccb-table-body" v-if="listings && listings.length">
         <table class="ccb-calc-listing-table" cellpadding="0" cellspacing="0" border="0">
             <tbody>
             <tr v-for="(item, index) in listings" v-bind:key="index">

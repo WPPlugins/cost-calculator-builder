@@ -414,8 +414,8 @@ input#create-input::placeholder {
 }
 
 #ccb-crete .ccb-create-input input:focus + span + .border {
-    transform: scaleX(1);
-}
+     transform: scaleX(1);
+ }
 
 #create-input {
     box-shadow: none;
@@ -491,7 +491,7 @@ input#create-input::placeholder {
     padding: 50px 0;
     clear: both;
     position: relative;
-    width: 250px;
+    width: 15%;
     transition: all 0.7s ease;
     opacity: 0;
 }
@@ -987,7 +987,7 @@ input#create-input::placeholder {
 
 .ccb-cost-calc-block {
     width: 700px;
-    margin: 20px;
+    margin: 20px 20px 20px 0;
     background: #eee;
     border: 1px dashed #5b9dd9;
     padding: 15px;
@@ -1031,7 +1031,7 @@ input#create-input::placeholder {
 
 .ccb-sidebar-info span {
     padding: 6px 10px;
-    margin: 0 0 0 20px;
+    margin: 0;
     border-radius: .35em;
     background-color: #eeeeee;
     color: #333333;
@@ -1648,17 +1648,29 @@ li.ghost strong {
     padding: 20px 15px;
     text-align: left;
     font-weight: 500;
+    width: 25%;
     font-size: 12px;
     text-transform: uppercase;
 }
 
 .ccb-calc-listing td {
     padding: 15px;
+    width: 25%;
     text-align: left;
     vertical-align: middle;
     font-weight: 300;
     font-size: 12px;
     border-bottom: solid 1px #eee;
+}
+
+.ccb-calc-listing th:first-child,
+.ccb-calc-listing td:first-child {
+    width: 7%;
+}
+
+.ccb-calc-listing th:last-child,
+.ccb-calc-listing td:last-child {
+    width: 43%;
 }
 
 .ccb-calc-listing tr:last-child td {
@@ -2284,8 +2296,14 @@ ul.ccb-custom-ul li::before {
 
 .create-page-wrapper {
     display: flex;
+    margin: 0;
+    padding-right: 15px;
     flex-direction: unset;
     justify-content: space-between;
+}
+
+.ccb-create-left {
+    width: 80%;
 }
 
 .fa-money-bill-alt::before {
@@ -2490,10 +2508,14 @@ section.ccb-modal-section {
 .ccb-temp-sidebar {
     display: flex;
     justify-content: space-between;
-    margin-top: 120px;
+    margin-top: 50px;
     height: 1px;
     width: 100%;
-    max-width: 720px;
+    max-width: 700px;
+}
+
+.ccb-temp-sidebar.condition-close {
+    margin-top: 120px !important;
 }
 
 .ccb-no-posts {
@@ -3956,7 +3978,6 @@ body.cost-calculator_page_cost_calculator_custom .ccb-radio label
 
 
 /*Condition*/
-
 .ccb-c-container {
     width: 100%;
     display: flex;
@@ -3967,22 +3988,27 @@ body.cost-calculator_page_cost_calculator_custom .ccb-radio label
     flex-direction: column;
 }
 
+.ccb-c-container.free {
+    height: 400px;
+    position: relative;
+}
+
 article.ccb-c-article {
     min-height: 70vh;
     overflow: auto !important;
 }
 
 .ccb-c-header {
-    text-align: right;
-    position: fixed;
-    z-index: 100;
-    right: 25px;
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    top: 10px;
 }
 
 .ccb-c-header button{
     width: 164px;
-    margin: 50px 30px;
     height: 45px;
+    border: none;
     border-radius: 4px;
     background-color: #00b163;
 }
@@ -4029,7 +4055,7 @@ article.ccb-c-article {
 .ccb-c-rectangle{
     position: absolute;
     box-sizing: border-box;
-    z-index: 999;
+    z-index: 1;
     cursor: move;
     transform-origin: top left;
     width: 180px;
@@ -4112,7 +4138,6 @@ article.ccb-c-article {
     margin: 0;
     background: #ffff;
     position: relative;
-    overflow-y: scroll;
 }
 
 .flowchart-container .ccb-link-active circle {
@@ -4195,11 +4220,6 @@ article.ccb-c-article {
     right: -12px;
 }
 
-.flowchart-container svg {
-    width: 100%;
-    height: 2000px;
-}
-
 g {
     cursor: pointer;
 }
@@ -4229,7 +4249,7 @@ g {
 }
 
 .ccb-add-new.open .modal-window {
-    transform: translateY(100px);
+    transform: translateY(250px);
 }
 
 .ccb-add-new.hide .modal-overlay {
@@ -4256,9 +4276,10 @@ g {
     border-radius: 8px;
     width: 400px;
     margin: 0 auto;
+    position: relative;
     background-color: #ffffff;
-    transform: translateY(-200px);
-    transition: transform .3s ease;
+    transform: translateY(-300px);
+    transition: transform .2s linear;
     box-shadow: 0 10px 50px 0 rgba(0, 0, 0, 0.4);
 }
 
@@ -4301,11 +4322,13 @@ g {
 .ccb-select-wrap select {
     position: relative;
     height: 40px !important;
+    width: 100%;
     border-radius: 4px !important;
-    border: solid 1px #dddddd !important;
     background-color: #ffffff !important;
-    padding: 0 10px !important;
-    -webkit-appearance: button !important;
+    padding: 0 25px 0 10px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
 
@@ -4469,11 +4492,21 @@ input.ccb-condition-select {
     border-radius: 50%;
 }
 
-.ccb-c-container .modal-header {
+.ccb-condition-wrap {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.ccb-condition-wrap.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ccb-condition-wrap .modal-header {
     padding: 1rem 1rem 0;
 }
 
-.ccb-c-container .modal-body {
+.ccb-condition-wrap .modal-body {
     padding: 1rem 1rem 0 1rem;
 }
 
@@ -4630,12 +4663,12 @@ input.ccb-condition-select {
 }
 
 .no-condition-body {
-    position: fixed;
+    position: absolute;
     display: block;
     width: 100%;
     top: 35%;
     transform: translateY(-35%);
-    z-index: 10000;
+    z-index: 1;
 }
 
 .no-condition-body p {
@@ -4645,7 +4678,7 @@ input.ccb-condition-select {
     color: #333333;
 }
 
-.ccb-c-container .ccb-locked-section{
+.ccb-condition-wrap .ccb-locked-section{
     position: absolute;
     top: 40%;
     transform: translateY(-40%);
@@ -4654,7 +4687,7 @@ input.ccb-condition-select {
     max-width: 800px;
 }
 
-.ccb-c-container .ccb-locked-section h4{
+.ccb-condition-wrap .ccb-locked-section h4{
     padding: 60px !important;
 }
 
@@ -4745,3 +4778,60 @@ input.ccb-condition-select {
     }
 }
 
+.ccb-condition-wrap {
+    width: 100%;
+    max-width: 1582px;
+    position: relative;
+    border: 1px dashed #ccc;
+    overflow: hidden;
+}
+
+.ccb-condition-buttons {
+    width: 100%;
+    margin-bottom: 10px;
+    min-width: 800px;
+    position: relative;
+    height: 50px;
+}
+
+.ccb-page-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.show-content {
+    opacity: 0;
+    transition: opacity .2s linear;
+}
+
+.show-content.is-ready {
+    opacity: 1;
+}
+
+@media screen and (max-width: 1740px) {
+    .ccb-condition-wrap {
+        max-width: 1475px;
+    }
+
+    .create-page-wrapper {
+        justify-content: flex-start;
+    }
+}
+
+@media screen and (max-width: 1600px) {
+    .ccb-condition-wrap {
+        max-width: 1275px;
+    }
+}
+
+@media screen and (max-width: 1440px) {
+    .ccb-condition-wrap {
+        max-width: 1475px;
+    }
+}
+
+@media screen and (max-width: 1220px) {
+    .ccb-condition-wrap {
+        max-width: 1475px;
+    }
+}

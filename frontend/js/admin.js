@@ -4,16 +4,12 @@ String.prototype.replaceAll = function (search, replace) {
 };
 
 (function ($) {
-
     $(document).ready(function () {
-
         if(typeof DatePicker !== "undefined")
             Vue.component('date-picker', DatePicker.default);
 
         var iteration = 0;
-
         $('.ccb-main-calc').each(function () {
-            let $this = $(this);
             new Vue({
                 el: $(this)[0],
                 store,
@@ -33,7 +29,7 @@ String.prototype.replaceAll = function (search, replace) {
                         styles: null,
                         create: true,
                         listings: [],
-                        calcId: null,
+                        response: {},
                         fieldId: null,
                         extraInfo: [],
                         access: false,
@@ -44,7 +40,6 @@ String.prototype.replaceAll = function (search, replace) {
                         modalField: '',
                         showForm: true,
                         oderFields: [],
-                        modalType: '',
                         removeId: null,
                         newIndex: null,
                         modalData: null,
@@ -71,6 +66,7 @@ String.prototype.replaceAll = function (search, replace) {
                         dateDescription: [],
                         iteration: iteration,
                         removeArrayId: false,
+                        conditionOpen: false,
                         previewSuccess: false,
                         stmMainContainer: true,
                         showWooCommerce: false,
@@ -139,17 +135,20 @@ String.prototype.replaceAll = function (search, replace) {
                         if(typeof stripeData !== "undefined") window.stripe_id = stripeData.id;
 
                         if(typeof stmCalc.defaults !== "undefined"){
-                            vm.calcId = stmCalc.calc_id;
+                            vm.projectId = stmCalc.calc_id;
                             vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
                         }
 
-                        vm.stmAutoCalc(stmCalc.autoCalc);
-                        // if(typeof stmCalc.conditions !== "undefined")
-                        //     vm.startCondition(stmCalc.conditions);
+                        vm.response = stmCalc.autoCalc;
+                        vm.stmAutoCalc();
+
+                        if(typeof stmCalc.conditions !== "undefined"){
+                            vm.conditions = stmCalc.conditions[0];
+                            vm.startCondition();
+                        }
                     } else {
                         vm.initListings();
                         vm.editItem();
-                        vm.stmAutoCalc();
                     }
 
                     vm.customizeListing();
@@ -255,8 +254,9 @@ String.prototype.replaceAll = function (search, replace) {
 
                     currencyFormat: function(val){
                         let vm = this;
-                        if(vm.currency_settings)
+                        if(vm.currency_settings){
                             val = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+                        }
 
                         return val;
                     },
@@ -268,8 +268,18 @@ String.prototype.replaceAll = function (search, replace) {
                             return Math.round(val);
 
                         if(vm.currency_settings){
-                            val = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
-                            vm.currency_settings.currency = vm.currency_settings.currency ? vm.currency_settings.currency : '';
+
+                            val = this.get_currency_format(
+                                val,
+                                vm.currency_settings.num_after_integer,
+                                vm.currency_settings.decimal_separator,
+                                vm.currency_settings.thousands_separator
+                            );
+
+                            vm.currency_settings.currency = vm.currency_settings.currency
+                                ? vm.currency_settings.currency
+                                : '';
+
                             if(vm.currency_settings.currencyPosition === 'left'){
                                 val = vm.currency_settings.currency + val;
                             }
@@ -334,21 +344,25 @@ String.prototype.replaceAll = function (search, replace) {
                         });
                     },
 
-                    toggleModal: function (event, modalType = '') {
+                    toggleModal: function (event) {
                         let vm = this;
-
                         if(typeof event !== "undefined" && !event.screenX){
                             return;
                         }
 
                         vm.calcTotal = [];
-                        vm.modalType = modalType;
                         vm.toolZIndex = !vm.toolZIndex;
                         vm.modal.isOpen = !vm.modal.isOpen;
 
                         if (this.modal.isOpen) {
                             vm.temp = vm.checkTotalFields();
                             vm.previewSuccess = true;
+
+                            vm.response = {
+                                'stm-formula': vm.temp,
+                                'stm-fields': vm.readyFields,
+                            };
+                            vm.stmAutoCalc();
 
                             setTimeout(function () {
                                 vm.$sections = vm.$el.querySelectorAll('.ccb-modal-section');
@@ -383,12 +397,32 @@ String.prototype.replaceAll = function (search, replace) {
                         let totalDesc = [];
                         vm.redirectData = data.redirect;
 
+                        let dateCount = 0;
                         if(data && typeof data.descriptions !== "undefined")
                         data.descriptions.forEach(function (element) {
+                            const eValue = vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0;
+                            let value = element.allow_currency
+                                ? vm.currencyFormat(eValue)
+                                : eValue;
+
+                            if(element.alias && element.alias.indexOf('datePicker') !== -1) {
+                                let dataVal = vm.dateDescription[dateCount] ? vm.dateDescription[dateCount].value : 0;
+                                dateCount++;
+                                value += dataVal +'\n';
+                            }
+
+                            let options = '';
+                            if(vm.calcTotal[element.key].options && vm.calcTotal[element.key].options.length > 0 ){
+                                options += ' (' + vm.calcTotal[element.key].options.map(e => e.label).join(', ') + ') ';
+                            }
+
                             totalDesc.push({
+                                value,
+                                options,
                                 label: element.label,
-                                value: vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0,
-                                alias: vm.calcTotal[element.key] ? vm.calcTotal[element.key].label : ''
+                                allow_currency: element.allow_currency,
+                                alias: vm.calcTotal[element.key] ? vm.calcTotal[element.key].label : '',
+
                             });
                         });
 
@@ -404,6 +438,7 @@ String.prototype.replaceAll = function (search, replace) {
                             calcTotals: vm.formula,
                             sendFields: data.fields,
                             ccb_recaptcha: data.ccb_recaptcha,
+                            currency: vm.currency_settings,
                         }).then(function (response) {
                             let body = response.body;
                             if(body.success && body.redirect){
@@ -596,9 +631,7 @@ String.prototype.replaceAll = function (search, replace) {
                         copyText.setSelectionRange(0, 99999);
                         document.execCommand("copy");
                         copyText.setAttribute('type', 'hidden')
-
                         this.textCopy = 'Copied';
-                        // Copy shortcode
                     },
 
                     checkTotalFields: function () {
@@ -674,8 +707,6 @@ String.prototype.replaceAll = function (search, replace) {
                             vm.navZIndex = false;
                             vm.stmMainContainer = false;
                         }
-
-                        vm.projectName = '';
                     },
 
                     setSettings: function (field, id) {
@@ -779,8 +810,8 @@ String.prototype.replaceAll = function (search, replace) {
                         let totalFound = '';
                         let text = forms[0].formFields.body;
 
-
                         vm.nextButton = false;
+                        let dateCount = 0;
                         if(typeof descriptions !== "undefined")
                         descriptions.forEach(function (element) {
                             let value = vm.calcTotal[element.key] ? vm.calcTotal[element.key].value : 0;
@@ -788,15 +819,25 @@ String.prototype.replaceAll = function (search, replace) {
                             subtotal += element.label +': ';
 
                             if(alias) subtotal += ' ('+ alias +') ';
+                            if(vm.calcTotal[element.key].options && vm.calcTotal[element.key].options.length > 0)
+                                subtotal += ' (' + vm.calcTotal[element.key].options.map(e => e.label).join(', ') + ') ';
 
-                            subtotal += value +'\n';
+                            if(element.allow_currency)
+                                subtotal += vm.getCurrencyPos(value, currency);
+                            else
+                                if(element.alias && element.alias.indexOf('datePicker') !== -1) {
+                                    let dataVal = vm.dateDescription[dateCount] ? vm.dateDescription[dateCount].value : 0;
+                                    dateCount++;
+                                    subtotal += dataVal +'\n';
+                                } else
+                                    subtotal += value +'\n';
                         });
 
                         if (vm.formula && vm.formula.length > 0) {
                             vm.formula.forEach(function (element, index) {
                                 if (text.indexOf('[ccb-total-' + index + ']') !== -1) {
                                     let regex = '[ccb-total-' + index + ']';
-                                    text = text.replaceAll(regex, currency + element.total);
+                                    text = text.replaceAll(regex, vm.getCurrencyPos(vm.currencyFormat(element.total), currency))
                                 }
                             });
                         }
@@ -806,15 +847,20 @@ String.prototype.replaceAll = function (search, replace) {
                             text = text.replaceAll(regex, subtotal);
                         }
 
+                        let j = 0;
                         let replacement = '[ccb-total-';
-                        while (text.indexOf(replacement) !== -1) {
+                        while (text.indexOf(replacement) !== -1 && forms[0].formFields.allowContactForm) {
+
                             totalFound = replacement + i + ']';
                             let position = text.indexOf(totalFound);
-                            if (position !== -1) {
+
+                            if (position !== -1)
                                 text = text.replace(text.substr(position, totalFound.length), 0);
-                            } else {
+                            else
                                 i++;
-                            }
+
+                            j++;
+                            if(j === 100) break;
                         }
 
                         if (document.querySelector('.ccb-contact-form7')) {
@@ -823,6 +869,11 @@ String.prototype.replaceAll = function (search, replace) {
 
                             if($form.querySelector('.wpcf7-submit')) $form.querySelector('.wpcf7-submit').parentElement.style.display = 'block';
                             let textarea = document.querySelectorAll('.ccb-contact-form7')[vm.iteration].querySelector('textarea');
+
+                            const texts = document.querySelectorAll('.ccb-inner-wrapper.text-area textarea');
+                            const textAreasText = Array.from(texts).map(el => el && el.value + '\n').join('');
+
+                            if(textAreasText) text = textAreasText + '\n' + text;
                             if(textarea) textarea.value = text;
                             let redirect;
 
@@ -847,6 +898,23 @@ String.prototype.replaceAll = function (search, replace) {
 
                             vm.applyContactForm($form, redirect);
                         }
+                    },
+
+                    getCurrencyPos(value, currency) {
+                        let subtotal = '', vm = this;
+                        if(vm.currency_settings.currency_position === 'left')
+                            subtotal = currency + vm.currencyFormat(value) +'\n';
+
+                        else if(vm.currency_settings.currency_position === 'right')
+                            subtotal = vm.currencyFormat(value) + currency +'\n';
+
+                        else if(vm.currency_settings.currency_position === 'right_with_space')
+                            subtotal = vm.currencyFormat(value) + ' ' + currency +'\n';
+
+                        else
+                            subtotal = currency + ' ' + vm.currencyFormat(value) +'\n';
+
+                        return subtotal;
                     },
 
                     editField: function (key) {
@@ -883,7 +951,7 @@ String.prototype.replaceAll = function (search, replace) {
 
                                     let condition = response.body.message.conditions;
                                     vm.conditions = Array.isArray(condition) && condition.length ? condition[0] : [];
-
+                                    data.settings = Array.isArray(data.settings) ? data.settings : [data.settings];
 
                                     if (data.settings.length) {
                                         vm.settingsId = 0;
@@ -891,27 +959,34 @@ String.prototype.replaceAll = function (search, replace) {
                                         if(vm.settings[0] && vm.settings[0].currency)
                                             vm.currency_settings = vm.settings[0].currency;
                                     }
+
+                                    setTimeout(() => {
+                                        vm.isCalcReady = true;
+                                    }, 1000)
                                 }
                             });
                         } else if (vm.checkURI('action') === 'listing') {
                             vm.create = true;
+                            setTimeout(() => {
+                                vm.isCalcReady = true;
+                            }, 1000);
                             document.querySelector('#ccb-create-calc').removeAttribute('checked');
                             document.querySelector('#ccb-calc-list').setAttribute('checked', 'checked');
+                        }else {
+                            setTimeout(() => {
+                                vm.isCalcReady = true;
+                            }, 1000);
                         }
                     },
 
                     saveCondition: function(data, isFree){
-
                         let vm = this;
                         if(!isFree)
                             vm.conditions = data;
-
-                        vm.finish();
                     },
 
                     saveField: function (data, id = null, index = null) {
                         let vm = this;
-
                         if (id === null) {
                             if (index || index === 0) {
                                 let len = vm.readyFields.length + 1;
@@ -961,128 +1036,92 @@ String.prototype.replaceAll = function (search, replace) {
                         window.location.replace(vm.location_url + '/wp-admin/admin.php?page=cost_calculator_builder&action=listing');
                     },
 
-                    stmAutoCalc: function (response) {
+                    cloneVal(val) {
+                        return JSON.parse(JSON.stringify(val));
+                    },
+
+                    stmAutoCalc: function () {
                         let vm = this;
+                        let formula = vm.response['stm-formula'];
+                        if(vm.response['currency_settings'])
+                            vm.currency_settings = stmCalc.currency;
+                        if (vm.response['stm-fields'] && vm.response['stm-fields'].length) {
 
-                        if(typeof response === "undefined"){
-                            if (typeof stmCalculate !== 'undefined' && stmCalculate.hasOwnProperty('id')) {
-                                let currentId = stmCalculate.id;
-                                vm.$http.post(vm.location_url + '/wp-json/cost-calc/v1/auto-calc/', {
-                                    id: currentId,
-                                }).then(function (response) {
-                                    if (response.body.success) {
-                                        let fields = response.body.message;
-                                        let formula = fields['stm-formula'];
+                            vm.response['stm-fields'].forEach(function (elem, index) {
+                                let value;
+                                let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
 
-                                        if(fields['currency_settings'])
-                                            vm.currency_settings = fields['currency_settings'];
+                                if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
 
-                                        if (fields['stm-fields'] && fields['stm-fields'].length) {
-                                            fields['stm-fields'].forEach(function (elem, index) {
-                                                let value;
-                                                let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
-                                                if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
-
-                                                    if(elem.default.indexOf('_') !== -1){
-                                                        elem.default = elem.default.split('_')[0];
-                                                        let option = elem.options.find(_item => _item.optionValue === elem.default);
-                                                        value = {value: elem.default, label: option.optionText};
-                                                    }
-                                                    value = value || elem.default;
-                                                    vm.stmToCalculate(value, formula, index, elem.alias, unit);
-                                                }
-                                            });
-                                        }
+                                    let defaultVal = elem.default;
+                                    if(elem.default.indexOf('_') !== -1){
+                                        defaultVal = vm.cloneVal(elem.default.split('_')[0]);
+                                        let option = elem.options.find(_item => _item.optionValue === defaultVal);
+                                        value = {value: defaultVal, label: option.optionText};
                                     }
-                                    setTimeout(function () {
-                                        vm.isCalcReady = true;
-                                    }, 2000);
-                                });
-                            }
-                        }else{
-                            let formula = response['stm-formula'];
-                            if(response['currency_settings'])
-                                vm.currency_settings = response['currency_settings'];
-                            if (response['stm-fields'] && response['stm-fields'].length) {
 
-                                response['stm-fields'].forEach(function (elem, index) {
-                                    let value;
-                                    let unit = elem.hasOwnProperty('unit') ? elem.unit : 1;
-                                    if (elem.alias && elem.hasOwnProperty('default') && elem.type !== 'Date Picker') {
-                                        if(elem.default.indexOf('_') !== -1){
-                                            elem.default = elem.default.split('_')[0];
-                                            let option = elem.options.find(_item => _item.optionValue === elem.default);
-                                            value = {value: elem.default, label: option.optionText};
-                                        }
-                                        value = value || elem.default;
+                                    value = value || defaultVal;
 
-                                        vm.stmToCalculate(value, formula, index, elem.alias, unit);
-                                    }else if(elem && elem.alias && elem._tag === 'cost-checkbox') {
-                                        vm.stmToCalculate([], formula, index, elem.alias, 1, elem.allowCurrency);
-                                    }
-                                });
-
-                                let noFields = response['stm-fields'].find(element =>  element.hasOwnProperty('default') || (element._tag === 'cost-checkbox'|| element.type !== 'Total' || element.type === 'Date Picker'));
-                                if(noFields === undefined && typeof response['stm-fields'] !== "undefined") {
-                                    response['stm-fields'].forEach(element => {
-                                        vm.formula = [];
-                                        if(element.costCalcFormula.indexOf('_field_id_') === -1){
-                                            let summary = eval(element.costCalcFormula);
-                                            summary = summary !== summary || !isFinite(summary) ? 0 : summary;
-                                            let val = summary;
-                                            if(vm.currency_settings)
-                                                val = vm.get_currency_format(summary, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
-
-                                            vm.formula.push({
-                                                total: val,
-                                                id: element.id,
-                                                label: element.label
-
-                                            });
-                                        }
-                                    })
+                                    vm.stmToCalculate(value, formula, index, elem.alias, unit);
+                                }else if(elem && elem.alias && elem._tag === 'cost-checkbox') {
+                                    vm.stmToCalculate([], formula, index, elem.alias, 1, elem.allowCurrency);
                                 }
+                            });
 
+                            let noFields = vm.response['stm-fields'].find(element =>  element.hasOwnProperty('default') || (element._tag === 'cost-checkbox'|| element.type !== 'Total' || element.type === 'Date Picker'));
+                            if(noFields === undefined && typeof vm.response['stm-fields'] !== "undefined") {
+                                vm.response['stm-fields'].forEach(element => {
+                                    vm.formula = [];
+                                    if(element.costCalcFormula.indexOf('_field_id_') === -1){
+                                        let summary = eval(element.costCalcFormula);
+                                        summary = summary !== summary || !isFinite(summary) ? 0 : summary;
+                                        let val = summary;
+                                        if(vm.currency_settings)
+                                            val = vm.get_currency_format(summary, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+
+                                        vm.formula.push({
+                                            total: val,
+                                            id: element.id,
+                                            label: element.label
+
+                                        });
+                                    }
+                                });
                             }
-
-                            setTimeout(function () {
-                                vm.isCalcReady = true;
-                            }, 2000);
                         }
+
+                        setTimeout(function () {
+                            vm.isCalcReady = true;
+                        }, 2000);
                     },
 
 
-                    startCondition: function(conditions) {
+                    startCondition: function() {
                         let vm = this;
-                        if(!Array.isArray(conditions)) return;
-
                         let timeId = setInterval(() => {
-                            if(vm.isCalcReady) {
-                                vm.conditions = conditions[0];
+                            if(vm.isCalcReady || vm.modal.isOpen) {
+
                                 if(vm.conditions && typeof vm.conditions.links !== "undefined")
                                 vm.conditions.links.forEach((element, eIndex) => {
                                     // get current calc
-                                    const $form = $('*[data-calc-id="'+ vm.calcId +'"]');
+                                    const $form = $('*[data-calc-id="'+ vm.projectId +'"]');
                                     // options
                                     const optionsTo = element.options_to;
                                     const optionsFrom = element.options_from;
 
                                     // option left wrap for action
                                     let elementRightWrap = $form.find('.wrap_' + optionsTo.alias);
-
                                     // if is not calculable
                                     if( (!optionsTo.hasOwnProperty('alias') && elementRightWrap.length === 0)) {
                                         elementRightWrap = $form.find('.id_for_label_' + optionsTo._id);
                                     }
 
-
-                                    if(element && typeof element.condition !== "undefined")
+                                    if(element && typeof element.condition !== "undefined" && typeof optionsFrom !== "undefined")
                                     element.condition.forEach((condition, index) => {
-                                        let found = vm.calcTotal.find(e => e.alias === optionsFrom.alias);
+                                        let found = vm.calcTotal.find(e => e && e.alias === optionsFrom.alias);
                                         const key = 'element_' + eIndex + index;
                                         vm.valuesStore[key] = typeof vm.valuesStore[key] !== "undefined" ? vm.valuesStore[key] : {};
                                         if(typeof found !== "undefined" && vm.valuesStore[key][found.alias] !== found.value ){
-
                                             vm.valuesStore[key][found.alias] = JSON.parse(JSON.stringify(found.value));
                                             let result = eval( found.value + condition.condition + condition.value + '');
                                             if(result ) {
@@ -1092,7 +1131,6 @@ String.prototype.replaceAll = function (search, replace) {
                                             }
 
                                         }
-
                                     });
                                   });
 
@@ -1119,7 +1157,7 @@ String.prototype.replaceAll = function (search, replace) {
                                             calc.hide = false;
                                             elementRightWrap.slideDown();
                                             delete vm.tempVal[optionsTo.alias];
-                                            vm.stmToCalculate(val, stmCalc.autoCalc['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false);
+                                            vm.stmToCalculate(val, vm.response['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false);
 
                                         }
                                     }
@@ -1134,19 +1172,19 @@ String.prototype.replaceAll = function (search, replace) {
                                     if(calc.alias === optionsTo.alias) {
                                         calc.value = value;
                                         vm.setValue(value, elementRightWrap, calc.alias);
-                                        vm.stmToCalculate(calc.value, stmCalc.autoCalc['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false );
+                                        vm.stmToCalculate(calc.value, vm.response['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false );
                                     }
                                     return calc;
                                 }); break
                             }
 
                             case 'Set value and disable': {
-                                 vm.calcTotal = vm.calcTotal.map((calc, index) => {
+                                vm.calcTotal = vm.calcTotal.map((calc, index) => {
                                     if(calc.alias === optionsTo.alias) {
                                         calc.value = value;
                                         vm.setValue(value, elementRightWrap, calc.alias);
                                         elementRightWrap.addClass('calc-field-disable');
-                                        vm.stmToCalculate(calc.value, stmCalc.autoCalc['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false );
+                                        vm.stmToCalculate(calc.value, vm.response['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false );
                                     }
 
                                     return calc;
@@ -1160,7 +1198,7 @@ String.prototype.replaceAll = function (search, replace) {
                                             vm.tempVal[optionsTo.alias] = JSON.parse(JSON.stringify(calc.value));
                                             calc.value = 0;
                                             calc.hide = true;
-                                            vm.stmToCalculate(0, stmCalc.autoCalc['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false );
+                                            vm.stmToCalculate(0, vm.response['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false );
                                     }
 
                                     return calc;
@@ -1188,8 +1226,7 @@ String.prototype.replaceAll = function (search, replace) {
                                             val = JSON.parse(JSON.stringify(vm.tempVal[optionsTo.alias]));
                                             calc.hide = false;
                                             delete vm.tempVal[optionsTo.alias];
-                                            vm.stmToCalculate(val, stmCalc.autoCalc['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false);
-
+                                            vm.stmToCalculate(val, vm.response['stm-formula'], index, optionsTo.alias, optionsTo.unit ? optionsTo.unit : 1, false, false);
                                         }
                                     }
 
@@ -1375,12 +1412,31 @@ String.prototype.replaceAll = function (search, replace) {
                             vm.calcTotal[id] = {value: value ? value * unit : 0, alias: alias, id: parseInt(field_id)};
                         } else if (Array.isArray(value)) {
                             let total = 0;
+                            const options = [];
                             for (let j in value) {
-                                total += value[j];
+                                total += value[j].value || value[j] || 0;
+
+                                if(value[j] && value[j].value) {
+                                    options.push({
+                                        label: value[j].label,
+                                        value: value[j].value,
+                                    });
+                                }
                             }
-                            vm.calcTotal[id] = {value: total, alias: alias, id: parseInt(field_id)};
+
+                            vm.calcTotal[id] = {
+                                alias,
+                                options,
+                                value: total,
+                                id: parseInt(field_id),
+                            };
+
                         } else if(typeof value === 'object'){
-                            vm.calcTotal[id] = {value: value.value, alias: alias, label: value.label, id: parseInt(field_id)};
+                            vm.calcTotal[id] = {
+                                alias,
+                                value: value.value,
+                                label: value.label,
+                                id: parseInt(field_id)};
                         }
 
                         let temp = JSON.parse(JSON.stringify(vm.calcTotal));
@@ -1388,7 +1444,6 @@ String.prototype.replaceAll = function (search, replace) {
                         if(typeof _formula !== "undefined")
                         _formula.forEach(function (item) {
                             vm.calcTotal.forEach(element => {
-
                                 if(!element.hasOwnProperty('alias')) return;
 
                                 if(allowRound)
@@ -1457,8 +1512,18 @@ String.prototype.replaceAll = function (search, replace) {
                             });
                         });
 
-                        // if(typeof stmCalc.conditions !== "undefined" && condition)
-                        //     vm.startCondition(stmCalc.conditions);
+                        if(typeof stmCalc.conditions !== "undefined" || vm.modal.isOpen)
+                            vm.startCondition();
+                    },
+
+                    toggleCondition() {
+                        this.conditionOpen = !this.conditionOpen;
+                        setTimeout(() => {
+                            if(this.conditionOpen)
+                                jQuery('.ccb-condition').slideDown();
+                            else
+                                jQuery('.ccb-condition').slideUp();
+                        }, 0);
                     },
 
                     get_currency_format:function(amount, decimalCount = 2, decimal = ".", thousands = ",") {
@@ -1483,7 +1548,7 @@ String.prototype.replaceAll = function (search, replace) {
                             id: id,
                         }).then(function (response) {
                             if (response.body.success) {
-                                vm.listings = response.body.listings;
+                                vm.listings = response.body.calculators;
                                 vm.stmCloseModal('.ccb-duplicate-calc');
                             }
                         });
@@ -1587,7 +1652,5 @@ String.prototype.replaceAll = function (search, replace) {
 
             iteration++;
         });
-
     })
-
 })(jQuery);

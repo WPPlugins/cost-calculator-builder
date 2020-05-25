@@ -43,7 +43,7 @@ Vue.component('cost-text', {
     },
 
     template: `
-                <div class="ccb-inner-wrapper" :class="'id_for_label_' + args._id">
+                <div class="ccb-inner-wrapper text-area" :class="'id_for_label_' + args._id">
                     <label :for="id_for_label" :style="styles.labels" v-if="styles">{{label}}:</label>
                     <textarea :style="styles['text-area']" :id="id_for_label" v:style="additionalCss" :placeholder="placeholder"></textarea>
                     <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>

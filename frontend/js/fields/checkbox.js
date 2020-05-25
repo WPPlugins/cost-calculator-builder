@@ -16,9 +16,24 @@ Vue.component('checkbox-field', {
             this.btnMsg = 'Save';
             this.checkboxField = this.field;
         }
+
+        if(!this.checkboxField.default)  this.checkboxField.default = '';
     },
 
     methods: {
+
+        changeDefault(event, val, index) {
+            const vm = this;
+            let [,indexValue] = vm.checkboxField.default.split('_');
+            if(indexValue == index) vm.checkboxField.default = val + '_' + index;
+        },
+
+        removeOption(index, optionValue) {
+            if(this.checkboxField.default === optionValue + '_' + index)
+                this.checkboxField.default = '';
+            this.checkboxField.options.splice(index, 1)
+        },
+
         resetValue: function () {
             return {
                 _id: null,
@@ -85,20 +100,20 @@ Vue.component('checkbox-field', {
                                 <div class="ccb-col-half">
                                    <div class="ccb-input-group ccb-input-group-icon">
                                         <input type="text" placeholder="Checkbox Label"
-                                           v-model="option.optionText"/>
+                                           v-model="option.optionText" @input="changeDefault(event, option.optionValue, index)"/>
                                         <div class="ccb-input-icon"><i class="far fa-bookmark"></i></div>
                                     </div>
                                 </div>
                                 <div class="ccb-col-half">
                                     <div class="ccb-input-group ccb-input-group-icon">
-                                        <input type="text" placeholder="Checkbox Value"
-                                               v-model="option.optionValue"/>
+                                        <input type="number" placeholder="Checkbox Value"
+                                               v-model="option.optionValue" @input="changeDefault(event, option.optionValue, index)"/>
                                         <div class="ccb-input-icon"><i class="fas fa-calculator"></i></i></div>
                                     </div>
                                 </div>
                            
                                 <div class="ccb-col-half delete-option">
-                                    <button class="ccb-delete-option" v-on:click.prevent="checkboxField.options.splice(index, 1)"><i class="fa fa-trash"></i></button>
+                                    <button class="ccb-delete-option" v-on:click.prevent="removeOption(index, option.optionValue)"><i class="fa fa-trash"></i></button>
                                 </div>
                             </template>    
                         </div>

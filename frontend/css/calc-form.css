@@ -120,7 +120,6 @@ input[type="checkbox"] {
 
 .ccb-send-form-wrapper button {
     padding: 19px 39px 18px 39px;
-    color: #FFF;
     font-size: 18px;
     text-align: center;
     font-style: normal;
@@ -837,4 +836,8 @@ div.ccb-main-wrapper {
 .calc-field-disable {
     opacity: .4;
     pointer-events: none;
+}
+
+.ccb-inner-wrapper.text-area textarea{
+    padding: 10px 15px !important;
 }

@@ -36,10 +36,10 @@ Vue.component('cost-checkbox', {
     },
 
     methods: {
-        changed: function (event) {
+        changed: function (event, label) {
             let vm = this;
             if (event.target.checked) {
-                vm.checkboxValue.push(parseFloat(event.target.value));
+                vm.checkboxValue.push({value: parseFloat(event.target.value), label});
             } else {
                 vm.checkboxValue.forEach(function (element, index) {
                     if (parseInt(element) === parseInt(event.target.value))
@@ -77,7 +77,7 @@ Vue.component('cost-checkbox', {
     template: `<div class="ccb-inner-wrapper " :class="'wrap_' + alias">
                   <label :style="styles.labels" v-if="styles">{{label}}:</label>
                   <template v-for="(item, index) in checkboxes" :key="index">
-                     <input type="checkbox" v-bind:style="additionalCss" :id="labelFor + '_' + index" type="checkbox" :class="'checkbox_' + alias"  :value="item.optionValue" @change="changed">
+                     <input type="checkbox" v-bind:style="additionalCss" :id="labelFor + '_' + index" type="checkbox" :class="'checkbox_' + alias"  :value="item.optionValue" @change="changed(event,item.optionText)">
                      <label :style="styles['checkbox']" class="light" :for="labelFor + '_' + index" :class="classes">{{item.optionText}}</label><br>
                   </template>
                   <p class="ccb-inner-description" :style="styles['descriptions']"><small>{{description}}</small></p>

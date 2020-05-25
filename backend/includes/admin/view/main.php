@@ -1,13 +1,4 @@
 <div class="ccb-main-calc">
-<!--    <div id="customize_wrapper" :class="{'is-active': preloader}">-->
-<!--        <div class="ccb-spinner">-->
-<!--            <div></div>-->
-<!--            <div></div>-->
-<!--            <div></div>-->
-<!--            <div></div>-->
-<!--            <div></div>-->
-<!--        </div>-->
-<!--    </div>-->
     <div class="ccb-wrapper showContent">
         <div>
             <div class="ccb-calc-main clear-both">

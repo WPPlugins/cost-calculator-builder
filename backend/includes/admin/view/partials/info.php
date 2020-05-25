@@ -15,11 +15,11 @@
 </div>
 
 <div class="ccb-msg ccb-delete-calc">
-    <?php echo __('Item deleted', 'cost-calculator-builder') ?>
+    <?php echo __('Calculator deleted', 'cost-calculator-builder') ?>
 </div>
 
 <div class="ccb-msg ccb-duplicate-calc">
-    <?php echo __('Item duplicated', 'cost-calculator-builder') ?>
+    <?php echo __('Calculator duplicated', 'cost-calculator-builder') ?>
 </div>
 
 <div class="ccb-msg ccb-changes-saved">

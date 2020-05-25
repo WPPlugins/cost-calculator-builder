@@ -87,24 +87,13 @@ function stm_calc_short_code($atts)
     wp_enqueue_script('ccb-form', plugins_url('/frontend/js/form.js', STM_CALCULATE), array('jquery', 'ccb-vue', 'ccb-vue-resource'), time(), true);
     wp_enqueue_script('ccb-color', plugins_url('/frontend/js/vue-color.min.js', STM_CALCULATE), array(), time(), true);
     wp_enqueue_script('ccb-bundle', plugins_url('/frontend/dist/bundle.js', STM_CALCULATE), array('jquery', 'ccb-vue', 'ccb-vue-resource'), time(), true);
+    do_action('ccb-pro-enqueue-front-scripts');
 
     $params = shortcode_atts(array(
         'id' => null,
     ), $atts);
     $param_id = (int)$params['id'];
     $post = get_post_meta($param_id);
-
-    $conditions = apply_filters('ccb-get-conditions', $param_id);
-
-    $styles = !empty(get_post_meta($param_id,'ccb-custom-styles')[0]) ? get_post_meta($param_id,'ccb-custom-styles')[0] : \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles();
-    $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $param_id, 'data' =>  $styles]);
-
-    $defaults = !empty(get_post_meta($param_id,'ccb-custom-styles')[0]) ? $ccb_custom['data'] : $ccb_custom['data'];
-    wp_localize_script('ccb-bundle', 'stmCalc', array( 'calc_id' => $param_id, 'conditions' => $conditions,  'siteurl' => get_option('siteurl'), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data($param_id) ));
-    do_action('ccb-pro-enqueue-front-scripts');
-
-    wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $param_id]);
-
 
     return ccb_get_template_calc($post, $param_id);
 }
@@ -152,6 +141,14 @@ function ccb_get_template_calc($post, $calc_id)
                 }
             }
         }
+
+        $conditions = apply_filters('ccb-get-conditions', $calc_id);
+        $styles = !empty(get_post_meta($calc_id,'ccb-custom-styles')[0]) ? get_post_meta($calc_id,'ccb-custom-styles')[0] : \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles();
+        $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $calc_id, 'data' =>  $styles]);
+        $defaults = !empty(get_post_meta($calc_id,'ccb-custom-styles')[0]) ? $ccb_custom['data'] : $ccb_custom['data'];
+        wp_localize_script('ccb-bundle', 'stmCalc', array( 'calc_id' => $calc_id, 'currency' => $args, 'conditions' => $conditions,  'siteurl' => home_url(), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data($calc_id) ));
+        wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $calc_id]);
+
 
         if ($box_style === 'vertical') {
             return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $titles, $args);
@@ -243,8 +240,8 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
 
             } else {
 
-                $output .= "<li>
-                             <span :style=\"styleStore['total-summary']\">{$desc['label']}</span>
+                $output .= "<li :style=\"styleStore['total-summary']\">
+                             <span>{$desc['label']}</span>
                              <span>
                                  {{ dateDescription[$ccb_date] ? dateDescription[{$ccb_date}].value : 0 }}
                             </span>
@@ -508,7 +505,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                         $parsed_value = json_encode($recaptcha_access);
                         $id = uniqid();
                         $output .= "<div class='cbb-mt-40 form-wrapper-content form-inner-content' v-show='!nextButton' style='background: transparent'>
-                                    <cost-send-form ::styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' :enable='showStripe' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . esc_attr($form) . "' description='" . json_encode($descriptions) . "' :formula='formula' v-on:generate-stripe='sendFromStripe'  inline-template>
+                                    <cost-send-form :styles='styleStore[\"submit-button\"]' id=\"{$id}\" :iteration='iteration' value=\"{$recaptcha_info['siteKey']}\" :recaptcha=\"{$parsed_value}\" v-on:send-form='sendForm' :enable='showStripe' v-bind:currency='" . json_encode($currency) . "' v-bind:field='" . esc_attr($form) . "' description='" . json_encode($descriptions) . "' :formula='formula' v-on:generate-stripe='sendFromStripe'  inline-template>
                                         <form v-show='showForm' method=\"post\" class=\"form-inner-content ccb-send-form-wrapper\" style=\"background: transparent\">
                                             <fieldset v-show=\"!enable\">
                                                  <legend><span class=\"number\"><i class=\"fas fa-info\"></i></span>". __('Contact Form', 'cost-calculator-builder') ."</legend>
@@ -642,40 +639,29 @@ function get_currency_format($desc, $currency, $args, $subject)
 {
     $currency_position = $args['currency_position'];
 
-    if($desc){
+    if( $desc ){
         $symbol = isset($desc['allow_currency']) && boolval($desc['allow_currency']) ? $currency : '';
-
         $currency = $symbol ? $currency : false;
 
-        if(!$currency){
-
+        if( !$currency ) {
             $replacement = ['[left]' ,'[right]', '[right_with_space]', '[left_with_space]'];
-
             return str_replace($replacement, '', $subject);
         }
     }
 
 
     if ($currency_position === 'left') {
-
         $output = str_replace('[left]', $currency, $subject);
         $output = str_replace(['[right]', '[right_with_space]', '[left_with_space]'], '', $output);
-
-    } elseif ($currency_position === 'right') {
-
+    } elseif ( $currency_position === 'right' ) {
         $output = str_replace('[right]', $currency, $subject);
         $output = str_replace(['[left]', '[right_with_space]', '[left_with_space]'], '', $output);
-
-    } elseif ($currency_position === 'right_with_space') {
-
+    } elseif ( $currency_position === 'right_with_space' ) {
         $output = str_replace('[right_with_space]', ' ' . $currency, $subject);
         $output = str_replace(['[left]', '[right]', '[left_with_space]'], '', $output);
-
     } else {
-
         $output = str_replace('[left_with_space]', $currency . ' ', $subject);
         $output = str_replace(['[left]', '[right]', '[right_with_space]'], '', $output);
-
     }
 
 

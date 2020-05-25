@@ -17,10 +17,24 @@ Vue.component('radio-button', {
             this.radioField = this.field;
         }
 
-        console.log(this.radioField);
+        if(!this.radioField.default)  this.radioField.default = '';
     },
 
     methods: {
+
+        changeDefault(event, val, index) {
+            const vm = this;
+            let [,indexValue] = vm.radioField.default.split('_');
+            if(indexValue == index) vm.radioField.default = val + '_' + index;
+        },
+
+        removeOption(index, optionValue) {
+            if(this.radioField.default === optionValue + '_' + index)
+                this.radioField.default = '';
+            this.radioField.options.splice(index, 1)
+        },
+
+
         resetValue: function () {
             return {
                 label: '',
@@ -97,19 +111,19 @@ Vue.component('radio-button', {
                                 <div class="ccb-col-half">
                                     <div class="ccb-input-group ccb-input-group-icon">
                                         <input type="text" placeholder="Radio Button Label"
-                                               v-model="option.optionText"/>
+                                               v-model="option.optionText"@input="changeDefault(event, option.optionValue, index)"/>
                                         <div class="ccb-input-icon"><i class="far fa-bookmark"></i></div>
                                     </div>
                                 </div>
                                 <div class="ccb-col-half">
                                     <div class="ccb-input-group ccb-input-group-icon">
-                                        <input type="text" placeholder="Radio Button Value"
-                                               v-model="option.optionValue"/>
+                                        <input type="number" placeholder="Radio Button Value"
+                                               v-model="option.optionValue" @input="changeDefault(event, option.optionValue, index)"/>
                                         <div class="ccb-input-icon"><i class="fas fa-calculator"></i></div>
                                     </div>
                                 </div>
                                 <div class="ccb-col-half delete-option">
-                                    <button class="ccb-delete-option" v-on:click.prevent="radioField.options.splice(index, 1)"><i class="fa fa-trash"></i></button>
+                                    <button class="ccb-delete-option" v-on:click.prevent="removeOption(index, option.optionValue)"><i class="fa fa-trash"></i></button>
                                 </div>
                             </template>    
                         </div>
