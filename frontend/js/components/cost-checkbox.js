@@ -42,7 +42,7 @@ Vue.component('cost-checkbox', {
                 vm.checkboxValue.push({value: parseFloat(event.target.value), label});
             } else {
                 vm.checkboxValue.forEach(function (element, index) {
-                    if (parseInt(element) === parseInt(event.target.value))
+                    if (element.value + '_' + index === event.target.value + '_' + index)
                         vm.checkboxValue.splice(index, 1);
                 });
             }

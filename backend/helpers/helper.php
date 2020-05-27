@@ -323,7 +323,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                                                 </fieldset>
                                                 <p>                                                
                                                     <p v-if=\"successMessage || enable\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
-                                                    <div v-show=\"enable\" id=\"stm-lms-stripe\"></div>
+                                                    <div v-show=\"enable\" id=\"stm-lms-stripe_". $calc_id ."\"></div>
                                                     <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
                                                 </p>
                                             </form>
@@ -370,7 +370,7 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
                     $output .= '<li class="ccb-payment-method-stripe" :style="styleStore[\'total-summary\']"><input type="radio" v-model="paymentMethod" value="stripe" name="payment_methods" id="payment_methods_stripe"><label class="payment_methods_stripe" for="payment_methods_stripe">' . __('Stripe', 'cost-calculator-builder') . '</label></li>';
                 }
 
-                $output .= '<div v-show="paymentMethod === \'stripe\'" id="stm-lms-stripe"></div>';
+                $output .= '<div v-show="paymentMethod === \'stripe\'" id="stm-lms-stripe_'. $calc_id .'"></div>';
                 $output .= '</ul></div></div><div class="no-methods" :class="payment.status">{{payment.message}}</div><button :style="styleStore[\'submit-button\']" class="ccb-purchase"';
                 $output .= "@click.prevent='paymentMethodCallback($parsed_form, \"$project_name\")'";
                 $output .= '>' . __('Purchase', 'cost-calculator-builder') . '</button>';
@@ -535,7 +535,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                                             </fieldset>
                                                 <p>
                                                     <p v-if=\"successMessage || enable\" class=\"ccb-thanks-message\">". __('Thank you for your message. It has been sent.', 'cost-calculator-builder') ."</p>
-                                                    <div v-show=\"enable\" id=\"stm-lms-stripe\"></div>
+                                                    <div v-show=\"enable\" id=\"stm-lms-stripe_". $calc_id ."\"></div>
                                                     <button v-show=\"enable\" type=\"submit\" @click.prevent=\"getStripe\">". __('Purchase', 'cost-calculator-builder') ."</button>
                                                 </p>
                                         </form>
@@ -582,7 +582,7 @@ function ccb_get_horizontal_template($project_name, $f_models, $post, $totals, $
                     $output .= '<li class="ccb-payment-method-stripe" :style="styleStore[\'total-summary\']"><input type="radio" v-model="paymentMethod" value="stripe" name="payment_methods" class="payment_methods_stripe" id="payment_methods_stripe"><label for="payment_methods_stripe">' . __('Stripe', 'cost-calculator-builder') . '</label></li>';
                 }
 
-                $output .= '<div v-show="paymentMethod === \'stripe\'" id="stm-lms-stripe"></div>';
+                $output .= '<div v-show="paymentMethod === \'stripe\'" id="stm-lms-stripe_'. $calc_id .'"></div>';
                 $output .= '</ul></div></div><div class="no-methods" :class="payment.status">{{payment.message}}</div><button :style="styleStore[\'submit-button\']" class="ccb-purchase"';
                 $output .= "@click.prevent='paymentMethodCallback($parsed_form, \"$project_name\")'";
                 $output .= '>' . __('Purchase', 'cost-calculator-builder') . '</button>';

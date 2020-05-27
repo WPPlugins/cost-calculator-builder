@@ -332,9 +332,11 @@ input[type="checkbox"] {
 
 .ccb-total-description li {
     display: flex;
-    padding: 15px 25px;
-    border-top: 1px solid #ccc;
-    justify-content: space-between;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+    padding: 15px 25px !important;
+    border-top: 1px solid #ccc !important;
+    justify-content: space-between !important;
 }
 
 .ccb-summary-value:after {

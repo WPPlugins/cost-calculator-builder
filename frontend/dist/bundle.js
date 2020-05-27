@@ -353,7 +353,9 @@ String.prototype.replaceAll = function (search, replace) {
                     currencyFormat: function(val){
                         let vm = this;
                         if(vm.currency_settings){
-                            val = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+                            console.log('before: ', val);
+                            let test = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
+                            console.log('after: ', test)
                         }
 
                         return val;
@@ -435,7 +437,7 @@ String.prototype.replaceAll = function (search, replace) {
                             vm.stripe.stripe = Stripe(stripe_id);
                             let elements = vm.stripe.stripe.elements();
                             vm.stripe.stripeCard = elements.create('card');
-                            vm.stripe.stripeCard.mount('#stm-lms-stripe');
+                            vm.stripe.stripeCard.mount('#stm-lms-stripe_' + vm.projectId);
                             vm.stripe.stripeCard.addEventListener('change', function (event) {
                                 vm.stripe.stripeComplete = event.complete;
                             });
@@ -846,12 +848,12 @@ String.prototype.replaceAll = function (search, replace) {
                                         } else if(vm.redirectData.type === 'stripe') {
 
 
-                                            if(document.querySelector('#stm-lms-stripe')){
+                                            if(document.querySelector('#stm-lms-stripe_' + vm.projectId)){
                                                 vm.clearDom('block', 'none');
                                             }else {
 
                                                 let stripe = document.createElement('div');
-                                                stripe.id = 'stm-lms-stripe';
+                                                stripe.id = 'stm-lms-stripe_'  + vm.projectId;
 
                                                 let stripeBtnWrap = document.createElement('div');
                                                 let stripeBtn = document.createElement('button');
@@ -907,7 +909,6 @@ String.prototype.replaceAll = function (search, replace) {
                         let subtotal = '';
                         let totalFound = '';
                         let text = forms[0].formFields.body;
-
                         vm.nextButton = false;
                         let dateCount = 0;
                         if(typeof descriptions !== "undefined")
@@ -931,11 +932,12 @@ String.prototype.replaceAll = function (search, replace) {
                                     subtotal += value +'\n';
                         });
 
+
                         if (vm.formula && vm.formula.length > 0) {
                             vm.formula.forEach(function (element, index) {
                                 if (text.indexOf('[ccb-total-' + index + ']') !== -1) {
                                     let regex = '[ccb-total-' + index + ']';
-                                    text = text.replaceAll(regex, vm.getCurrencyPos(vm.currencyFormat(element.total), currency))
+                                    text = text.replaceAll(regex, vm.getCurrencyPos(element.total, currency))
                                 }
                             });
                         }
@@ -945,21 +947,22 @@ String.prototype.replaceAll = function (search, replace) {
                             text = text.replaceAll(regex, subtotal);
                         }
 
-                        let j = 0;
-                        let replacement = '[ccb-total-';
-                        while (text.indexOf(replacement) !== -1 && forms[0].formFields.allowContactForm) {
+                        // let j = 0;
+                        // let replacement = '[ccb-total-';
 
-                            totalFound = replacement + i + ']';
-                            let position = text.indexOf(totalFound);
-
-                            if (position !== -1)
-                                text = text.replace(text.substr(position, totalFound.length), 0);
-                            else
-                                i++;
-
-                            j++;
-                            if(j === 100) break;
-                        }
+                        // while (text.indexOf(replacement) !== -1 && forms[0].formFields.allowContactForm) {
+                        //
+                        //     totalFound = replacement + i + ']';
+                        //     let position = text.indexOf(totalFound);
+                        //
+                        //     if (position !== -1)
+                        //         text = text.replace(text.substr(position, totalFound.length), 0);
+                        //     else
+                        //         i++;
+                        //
+                        //     j++;
+                        //     if(j === 100) break;
+                        // }
 
                         if (document.querySelector('.ccb-contact-form7')) {
                             let $form = document.querySelector('.ccb-contact-form7 form');
@@ -1009,8 +1012,9 @@ String.prototype.replaceAll = function (search, replace) {
                         else if(vm.currency_settings.currency_position === 'right_with_space')
                             subtotal = vm.currencyFormat(value) + ' ' + currency +'\n';
 
-                        else
+                        else {
                             subtotal = currency + ' ' + vm.currencyFormat(value) +'\n';
+                        }
 
                         return subtotal;
                     },
@@ -1488,7 +1492,7 @@ String.prototype.replaceAll = function (search, replace) {
 
                     clearDom: function(hide, show) {
                         if(document.querySelector('#ccb-thanks-message')) document.querySelector('#ccb-thanks-message').style.display = hide;
-                        if(document.querySelector('#stm-lms-stripe')) document.querySelector('#stm-lms-stripe').style.display = hide;
+                            if(document.querySelector('#stm-lms-stripe_' + this.projectId)) document.querySelector('#stm-lms-stripe_' + this.projectId).style.display = hide;
                         if(document.querySelector('.ccb-stripeBtn-wrap')) document.querySelector('.ccb-stripeBtn-wrap').style.display = hide;
                         if(document.querySelector('.ccb-contact-form7 form')) document.querySelector('.ccb-contact-form7 form').style.display = show;
                     },
@@ -1630,7 +1634,7 @@ String.prototype.replaceAll = function (search, replace) {
                             decimalCount = isNaN(decimalCount) ? 2 : decimalCount;
 
                             const negativeSign = amount < 0 ? "-" : "";
-
+                            amount = parseInt(amount);
                             let i = parseInt(amount = Math.abs(Number(amount) || 0).toFixed(decimalCount)).toString();
                             let j = (i.length > 3) ? i.length % 3 : 0;
 
