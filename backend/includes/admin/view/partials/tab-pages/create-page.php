@@ -1,4 +1,4 @@
-<div class="show-content" :class="{'is-ready': isCalcReady}">
+<div class="show-content" :class="{'is-ready': isCalcReady}" v-if="isCalcReady">
     <div id="ccb-crete">
         <label for="create-input" class="ccb-create-input">
             <input type="text" id="create-input" placeholder="&nbsp;" v-model="projectName">

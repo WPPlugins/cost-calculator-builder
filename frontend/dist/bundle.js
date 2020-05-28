@@ -134,6 +134,7 @@ String.prototype.replaceAll = function (search, replace) {
                         conditions: [],
                         calcTotal: [],
                         valuesStore: {},
+                        stmCalcData: {},
                         wcProducts: [],
                         modalField: '',
                         showForm: true,
@@ -170,7 +171,7 @@ String.prototype.replaceAll = function (search, replace) {
                         showWooCommerce: false,
                         currency_settings: null,
                         container: "v-container",
-                        location_url: stmCalc.siteurl,
+                        location_url: '',
                         paymentMethod: '',
 
                         textCopy: "Copy shortcode",
@@ -226,25 +227,34 @@ String.prototype.replaceAll = function (search, replace) {
                     }
                 },
 
-                created() {
+                mounted() {
                     let vm = this;
-                    if (typeof stmCalc !== "undefined" && typeof stmCalc.autoCalc !== "undefined") {
+                    vm.preloader = false;
+                    if (typeof stmCalc !== "undefined" && Array.isArray(stmCalc)) {
+
                         window.stripe_id = '';
                         if(typeof stripeData !== "undefined") window.stripe_id = stripeData.id;
 
-                        if(typeof stmCalc.defaults !== "undefined"){
-                            vm.projectId = stmCalc.calc_id;
-                            vm.styleStore = Object.assign({}, vm.styleStore, stmCalc.defaults);
+                        stmCalc.forEach(element => {
+                            if(parseInt(element.id) === parseInt(this.$refs.calc.dataset.calcId))
+                                vm.stmCalcData = element;
+                        });
+
+                        vm.location_url = vm.stmCalcData.siteurl;
+                        if(typeof vm.stmCalcData.defaults !== "undefined"){
+                            vm.projectId = vm.stmCalcData.calc_id;
+                            vm.styleStore = Object.assign({}, vm.styleStore, vm.stmCalcData.defaults);
                         }
 
-                        vm.response = stmCalc.autoCalc;
+                        vm.response = vm.stmCalcData.autoCalc;
                         vm.stmAutoCalc();
 
-                        if(typeof stmCalc.conditions !== "undefined"){
-                            vm.conditions = stmCalc.conditions[0];
+                        if(typeof vm.stmCalcData.conditions !== "undefined"){
+                            vm.conditions = vm.stmCalcData.conditions[0];
                             vm.startCondition();
                         }
-                    } else {
+                    } else if(typeof stmCalcAdmin !== "undefined"){
+                        vm.location_url = stmCalcAdmin.siteurl;
                         vm.initListings();
                         vm.editItem();
                     }
@@ -353,9 +363,7 @@ String.prototype.replaceAll = function (search, replace) {
                     currencyFormat: function(val){
                         let vm = this;
                         if(vm.currency_settings){
-                            console.log('before: ', val);
                             let test = this.get_currency_format(val, vm.currency_settings.num_after_integer, vm.currency_settings.decimal_separator, vm.currency_settings.thousands_separator);
-                            console.log('after: ', test)
                         }
 
                         return val;
@@ -918,7 +926,7 @@ String.prototype.replaceAll = function (search, replace) {
                             subtotal += element.label +': ';
 
                             if(alias) subtotal += ' ('+ alias +') ';
-                            if(vm.calcTotal[element.key].options && vm.calcTotal[element.key].options.length > 0)
+                            if(vm.calcTotal[element.key] && vm.calcTotal[element.key].options && vm.calcTotal[element.key].options.length > 0)
                                 subtotal += ' (' + vm.calcTotal[element.key].options.map(e => e.label).join(', ') + ') ';
 
                             if(element.allow_currency)
@@ -947,22 +955,21 @@ String.prototype.replaceAll = function (search, replace) {
                             text = text.replaceAll(regex, subtotal);
                         }
 
-                        // let j = 0;
-                        // let replacement = '[ccb-total-';
+                        let j = 0;
+                        let replacement = '[ccb-total-';
+                        while (text.indexOf(replacement) !== -1 && forms[0].formFields.allowContactForm) {
 
-                        // while (text.indexOf(replacement) !== -1 && forms[0].formFields.allowContactForm) {
-                        //
-                        //     totalFound = replacement + i + ']';
-                        //     let position = text.indexOf(totalFound);
-                        //
-                        //     if (position !== -1)
-                        //         text = text.replace(text.substr(position, totalFound.length), 0);
-                        //     else
-                        //         i++;
-                        //
-                        //     j++;
-                        //     if(j === 100) break;
-                        // }
+                            totalFound = replacement + i + ']';
+                            let position = text.indexOf(totalFound);
+
+                            if (position !== -1)
+                                text = text.replace(text.substr(position, totalFound.length), 0);
+                            else
+                                i++;
+
+                            j++;
+                            if(j === 100) break;
+                        }
 
                         if (document.querySelector('.ccb-contact-form7')) {
                             let $form = document.querySelector('.ccb-contact-form7 form');
@@ -1146,7 +1153,7 @@ String.prototype.replaceAll = function (search, replace) {
                         let vm = this;
                         let formula = vm.response['stm-formula'];
                         if(vm.response['currency_settings'])
-                            vm.currency_settings = stmCalc.currency;
+                            vm.currency_settings = vm.stmCalcData.currency;
                         if (vm.response['stm-fields'] && vm.response['stm-fields'].length) {
 
                             vm.response['stm-fields'].forEach(function (elem, index) {
@@ -1614,7 +1621,7 @@ String.prototype.replaceAll = function (search, replace) {
                             });
                         });
 
-                        if(typeof stmCalc.conditions !== "undefined" || vm.modal.isOpen)
+                        if(typeof vm.stmCalcData.conditions !== "undefined" || vm.modal.isOpen)
                             vm.startCondition();
                     },
 
@@ -1745,11 +1752,6 @@ String.prototype.replaceAll = function (search, replace) {
                         vm.order = vm.generateId();
                     }
                 },
-
-                mounted: function () {
-                    let vm = this;
-                    vm.preloader = false;
-                }
             });
 
             iteration++;

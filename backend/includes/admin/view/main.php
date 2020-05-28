@@ -1,4 +1,4 @@
-<div class="ccb-main-calc">
+<div class="ccb-main-calc" >
     <div class="ccb-wrapper showContent">
         <div>
             <div class="ccb-calc-main clear-both">

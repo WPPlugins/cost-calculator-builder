@@ -1,6 +1,7 @@
 <?php
 global $recaptcha;
 global $recaptcha_info;
+$GLOBALS['calc_data'] = [];
 function stm_update_or_create_post($stm_temp, $extra, $formula, $settings, $conditions, $fields = null, $styles = null)
 {
     $title = is_string($extra) ? $extra : $extra[1];
@@ -146,9 +147,9 @@ function ccb_get_template_calc($post, $calc_id)
         $styles = !empty(get_post_meta($calc_id,'ccb-custom-styles')[0]) ? get_post_meta($calc_id,'ccb-custom-styles')[0] : \STM_CALC\backend\includes\Controllers\STM_CustomFields::custom_default_styles();
         $ccb_custom = apply_filters('ccb-custom-styles', ['id' => $calc_id, 'data' =>  $styles]);
         $defaults = !empty(get_post_meta($calc_id,'ccb-custom-styles')[0]) ? $ccb_custom['data'] : $ccb_custom['data'];
-        wp_localize_script('ccb-bundle', 'stmCalc', array( 'calc_id' => $calc_id, 'currency' => $args, 'conditions' => $conditions,  'siteurl' => home_url(), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data($calc_id) ));
-        wp_localize_script('ccb-bundle', 'stmCalculate', ['id' => $calc_id]);
 
+        $GLOBALS['calc_data'] = array_merge($GLOBALS['calc_data'],  [ $calc_id => ['id' => $calc_id, 'currency' => $args, 'conditions' => $conditions,  'siteurl' => home_url(), 'defaults' => $defaults, 'autoCalc' => \STM_CALC\backend\includes\Controllers\STM_Rest_Api_Callbacks::get_data($calc_id)]]);
+        wp_localize_script('ccb-bundle', 'stmCalc',  $GLOBALS['calc_data']);
 
         if ($box_style === 'vertical') {
             return ccb_get_vertical_template($project_name, $f_models, $post, $totals, $form, $parsed_form, $calc_id, $titles, $args);
@@ -170,8 +171,8 @@ function ccb_get_vertical_template($project_name, $f_models, $post, $totals, $fo
 
     $currency = $args['currency'];
 
-    $output = '<div class="ccb-main-calc" data-calc-id="'. esc_attr($calc_id) .'">
-                      <div style="display: none" class="ccb-main-wrapper" :class="{\'is-block\': isCalcReady}">
+    $output = '<div class="ccb-main-calc" ref="calc" data-calc-id="'. esc_attr($calc_id) .'">
+                      <div style="display: none" class="ccb-main-wrapper" :class="{\'is-block\': isCalcReady}" v-if="isCalcReady">
                         <div class="form-wrapper">
 		                    <div v-bind:style="styleStore[\'v-container\']" class="form-wrapper-content ccb-left-form-wrapper">';
 
