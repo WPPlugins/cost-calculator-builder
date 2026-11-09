@@ -8,86 +8,148 @@
  * License: GNU General Public License v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: cost-calculator-builder
- * Version: 1.2.7
+ * Version: 4.0.21
  */
 
-namespace STM_CALC;
-if (!defined('ABSPATH')) exit;
-
-use STM_CALC\backend\includes\Controllers\STM_Rest_Api;
-use STM_CALC\backend\includes\Controllers\STM_EnqueueController;
-use STM_CALC\backend\includes\Controllers\STM_SettingsController;
-
-define('CALC_VERSION', '1.2.6');
-define('STM_CALCULATE', __FILE__);
-define('STM_CALCULATE_PATH', dirname(__FILE__));
-define('STM_CALCULATE_URL', plugins_url('', __FILE__));
-update_option('ccb_version', sanitize_text_field(CALC_VERSION));
-
-spl_autoload_register(__NAMESPACE__ . '\\stm_autoload');
-add_action('plugins_loaded', array(new STM_CALC, 'stm_init'));
-
-require STM_CALCULATE_PATH . '/backend/includes/autoload.php';
-register_activation_hook( __FILE__,  'ccb_plugin_activation');
-register_uninstall_hook( __FILE__, 'ccb_plugin_uninstall');
-
-class STM_CALC
-{
-    private $rest_api;
-    public static $settings;
-
-    public function __construct()
-    {
-        $this->rest_api = new STM_Rest_Api();
-        load_plugin_textdomain('cost-calculator-builder', false, basename(dirname(__FILE__)) . '/languages');
-        $this->stm_init();
-    }
-
-    public function ccb_widgets_load()
-    {
-        // Check required version
-        $elementor_version_required = '2.6.7';
-        if ( defined('ELEMENTOR_VERSION') && ! version_compare( ELEMENTOR_VERSION, $elementor_version_required, '>=' ) ) {
-            add_action( 'admin_notices', array($this, 'ccb_widgets_fail_load_out_of_date') );
-            return;
-        }
-
-        // Require the main plugin file
-        require( __DIR__ . '/plugin.php' );
-    }
-
-    public function ccb_widgets_fail_load_out_of_date()
-    {
-        if ( ! current_user_can( 'update_plugins' ) ) {
-            return;
-        }
-
-        $file_path = 'elementor/elementor.php';
-
-        $upgrade_link = wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' ) . $file_path, 'upgrade-plugin_' . $file_path );
-        $message = '<p>' . __( 'Elementor CCB Widgets is not working because you are using an old version of Elementor.', 'cost-calculator' ) . '</p>';
-        $message .= '<p>' . sprintf( '<a href="%s" class="button-primary">%s</a>', $upgrade_link, __( 'Update Elementor Now', 'cost-calculator' ) ) . '</p>';
-
-        echo '<div class="error">' . $message . '</div>';
-    }
-    
-    public function stm_init()
-    {
-        add_action('init', array($this->rest_api, 'stm_init'));
-        load_plugin_textdomain('cost-calculator-builder', false, basename(dirname(__FILE__)) . '/languages');
-        add_action('admin_enqueue_scripts', array(STM_EnqueueController::stmGetInstance(), 'stm_enqueue_admin_scripts'));
-        add_action('admin_menu', array(STM_SettingsController::stmGetInstance(), 'stm_init'));
-        add_action( 'plugins_loaded', array($this, 'ccb_widgets_load') );
-    }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-function stm_autoload($class = '')
-{
-    if (strpos($class, 'STM_CALC') !== 0) {
-        return;
-    }
+define( 'CALC_DIR', __DIR__ );
+define( 'CALC_FILE', __FILE__ );
+define( 'CALC_VERSION', '4.0.21' );
+define( 'CALC_WP_TESTED_UP', '7.0' );
+define( 'CALC_DB_VERSION', '4.0.13' );
+define( 'CALC_PATH', dirname( CALC_FILE ) );
+define( 'CALC_URL', plugins_url( '', CALC_FILE ) );
 
-    $return = str_replace('STM_CALC\\', '', $class);
-    $return = str_replace('\\', '/', $return);
-    require $return . '.php';
+/*** mailchimp integration */
+if ( is_admin() ) {
+	if ( file_exists( CALC_DIR . '/includes/lib/stm-mailchimp-integration/stm-mailchimp.php' ) ) {
+		require_once CALC_DIR . '/includes/lib/stm-mailchimp-integration/stm-mailchimp.php';
+
+		$plugin_pages   = array(
+			'cost_calculator_builder',
+			'page' => 'cost_calculator_orders',
+			'stm-support-page-ccb',
+		);
+		$plugin_actions = array(
+			'stm_mailchimp_integration_add_cost-calculator-builder',
+			'stm_mailchimp_integration_remove_cost-calculator-builder',
+			'stm_mailchimp_integration_not_allowed_cost-calculator-builder',
+		);
+
+		if ( stm_mailchimp_is_show_page( $plugin_actions, $plugin_pages, array() ) !== false ) {
+
+			if ( ! function_exists( 'is_plugin_active' ) ) {
+				include_once ABSPATH . 'wp-admin/includes/plugin.php';
+			}
+
+			add_action( 'plugins_loaded', 'init_mailchimp', 10, 1 );
+			function init_mailchimp() {
+				$installed_plugins = get_plugins();
+				$pro_slug          = 'cost-calculator-builder-pro/cost-calculator-builder-pro.php';
+				$is_pro_exist      = array_key_exists( $pro_slug, $installed_plugins ) || in_array( $pro_slug, $installed_plugins, true );
+
+				$init_data = array(
+					'plugin_title' => 'Cost Calculator',
+					'plugin_name'  => 'cost-calculator-builder',
+					'is_pro'       => $is_pro_exist,
+				);
+				if ( function_exists( 'wp_get_current_user' ) ) {
+					stm_mailchimp_admin_init( $init_data );
+				}
+			}
+		}
+	}
+}
+
+/*** mailchimp integration | end */
+
+if ( is_admin() ) {
+	require_once CALC_PATH . '/includes/lib/admin-notices/admin-notices.php';
+	require_once CALC_PATH . '/includes/admin/enqueue.php';
+	require_once CALC_PATH . '/includes/admin/item-announcements.php';
+	require_once CALC_PATH . '/includes/classes/CCBBuilderAdminMenu.php';
+	require_once CALC_PATH . '/includes/admin/support-page-integration.php';
+}
+
+require_once CALC_PATH . '/includes/functions.php';
+require_once CALC_PATH . '/includes/helpers/sanitizer/svg-scanner.php';
+require_once CALC_PATH . '/includes/classes/old_custom_fields/autoload.php';
+require_once CALC_PATH . '/includes/classes/CCBContactFormSeven.php';
+require_once CALC_PATH . '/includes/classes/CCBUpdates.php';
+require_once CALC_PATH . '/includes/classes/CCBUpdatesCallbacks.php';
+require_once CALC_PATH . '/includes/classes/CCBSettingsData.php';
+require_once CALC_PATH . '/includes/classes/CCBAjaxCallbacks.php';
+require_once CALC_PATH . '/includes/classes/CCBAjaxAction.php';
+require_once CALC_PATH . '/includes/classes/pdf-manager/CCBPdfManagerHelper.php';
+require_once CALC_PATH . '/includes/classes/pdf-manager/CCBPdfManagerTemplates.php';
+require_once CALC_PATH . '/includes/classes/pdf-manager/CCBPdfManager.php';
+require_once CALC_PATH . '/includes/classes/CCBCalculators.php';
+require_once CALC_PATH . '/includes/classes/CCBCalculatorsHandler.php';
+require_once CALC_PATH . '/includes/classes/CCBCalculatorTemplates.php';
+require_once CALC_PATH . '/includes/classes/CCBCategory.php';
+require_once CALC_PATH . '/includes/classes/CCBExportImport.php';
+require_once CALC_PATH . '/includes/classes/CCBTemplate.php';
+require_once CALC_PATH . '/includes/classes/CCBTranslations.php';
+require_once CALC_PATH . '/includes/classes/appearance/CCBCssLoader.php';
+require_once CALC_PATH . '/includes/classes/CCBFrontController.php';
+require_once CALC_PATH . '/includes/classes/CCBDiscountController.php';
+require_once CALC_PATH . '/includes/classes/CCBOrderController.php';
+require_once CALC_PATH . '/includes/classes/CCBAdminActions.php';
+require_once CALC_PATH . '/includes/classes/CCBEmbedCalculator.php';
+require_once CALC_PATH . '/includes/classes/CCBForms.php';
+require_once CALC_PATH . '/includes/classes/OrdersPatch.php';
+require_once CALC_PATH . '/includes/classes/vendor/DataBaseModel.php';
+require_once CALC_PATH . '/includes/classes/models/Orders.php';
+require_once CALC_PATH . '/includes/classes/models/CalcOrders.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersStatuses.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersPayments.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersFormsDetails.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersCalculatorFields.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersCalcBasicFields.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersCalcFieldsAttrs.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersCalcFieldsMultiOptions.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersTotals.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersCurrency.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersDiscounts.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersPromocodes.php';
+require_once CALC_PATH . '/includes/classes/models/OrdersNotes.php';
+require_once CALC_PATH . '/includes/classes/models/Forms.php';
+require_once CALC_PATH . '/includes/classes/models/FormFields.php';
+require_once CALC_PATH . '/includes/classes/models/FormFieldsAttributes.php';
+require_once CALC_PATH . '/includes/classes/models/Payments.php';
+require_once CALC_PATH . '/includes/classes/models/Discounts.php';
+require_once CALC_PATH . '/includes/classes/models/Condition.php';
+require_once CALC_PATH . '/includes/classes/models/AnalyticsViews.php';
+require_once CALC_PATH . '/includes/classes/models/AnalyticsInteractions.php';
+require_once CALC_PATH . '/includes/classes/models/Promocodes.php';
+require_once CALC_PATH . '/includes/helpers/CCBCleanHelper.php';
+require_once CALC_PATH . '/includes/helpers/CCBConditionsHelper.php';
+require_once CALC_PATH . '/includes/helpers/CCBFieldsHelper.php';
+require_once CALC_PATH . '/includes/helpers/CCBOrderFormFieldsHelper.php';
+require_once CALC_PATH . '/includes/helpers/vite-integration.php';
+require_once CALC_PATH . '/includes/classes/appearance/autoload.php';
+require_once CALC_PATH . '/widgets/CCB_VC.php';
+require_once CALC_PATH . '/includes/widget.php';
+require_once CALC_PATH . '/includes/gutenberg-block/gutenberg-block.php';
+require_once CALC_PATH . '/includes/install.php';
+require_once CALC_PATH . '/includes/init.php';
+require_once CALC_PATH . '/includes/mixpanel/mixpanel_init.php';
+
+
+if ( is_admin() && defined( 'CCB_PRO_VERSION' ) !== false && version_compare( CCB_PRO_VERSION, '2.1.9', '<' ) ) {
+	$init_data = array(
+		'notice_type'          => 'animate-circle-notice',
+		'notice_logo'          => 'attent_circle.svg',
+		'notice_title'         => esc_html__( 'Please update Cost Calculator Builder plugin!', 'cost-calculator-builder' ),
+		'notice_desc'          => esc_html__( 'Cost Calculator Builder Pro plugin update required. We added new features, and need to update your plugin to the latest version!', 'cost-calculator-builder' ),
+		'notice_btn_one'       => admin_url( 'plugins.php' ),
+		'notice_btn_one_title' => esc_html__( 'Update Plugin', 'cost-calculator-builder' ),
+	);
+
+	stm_admin_notices_init( $init_data );
+
+	return;
 }

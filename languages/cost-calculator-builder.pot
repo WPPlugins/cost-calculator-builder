@@ -3,120 +3,1771 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cost Calculator Builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-12-09 07:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
 "Language: \n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.3.1; wp-5.3"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-05-06 08:55+0000\n"
+"X-Generator: Loco https://localise.biz/"
 
-#: backend/helpers/post_type/cost-calc.php:47
-#: backend/helpers/post_type/cost-calc.php:52
+#: templates/admin/settings/currency.php:13
+msgid " and turn off the setting"
+msgstr ""
+
+#: templates/admin/general-settings/currency.php:52
+msgid " Apostrophe "
+msgstr ""
+
+#: templates/admin/general-settings/currency.php:50
+#: templates/admin/general-settings/currency.php:76
+msgid " Comma "
+msgstr ""
+
+#: templates/admin/general-settings/currency.php:51
+#: templates/admin/general-settings/currency.php:77
+msgid " Dot "
+msgstr ""
+
+#: includes/init.php:144 includes/init.php:149
 #, php-format
 msgctxt " name"
 msgid "%s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:9
+#: templates/admin/general-settings/currency.php:53
+msgid " Space "
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:173
+msgid "%"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:236
+msgid "1 year"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:301
+msgid "24h Format"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:50
+msgid "2Checkout Merchant Code"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:62
+msgid "2Checkout Private Key"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:56
+msgid "2Checkout Public Key"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:65
+msgid ""
+"A selection of many versatile and customizable calculator elements with "
+"unique styles."
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:89
+msgid "Accent (button & pickers)"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:42
+msgid ""
+"Accept payments seamlessly with PayPal. Cost Calculator ensures secure and "
+"convenient transactions for you and your customers."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:36
+msgid ""
+"Accept payments seamlessly with Stripe. Cost Calculator ensures secure and "
+"convenient transactions for you and your customers."
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:867
+#: templates/admin/components/header.php:45
+msgid "Account"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:110
+msgid "Action"
+msgstr ""
+
+#: templates/admin/pages/categories.php:47
 msgid "Actions"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:48
+#: includes/classes/CCBTranslations.php:414
+msgid "Actions / Options"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:285
+msgid "Active"
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1054
+msgid "Active Days Background Color"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:251
+msgid "Add"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:97
+msgid ""
+"Add a condition/s if you want two or more conditions to show one action."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:60
+msgid ""
+"Add a date picker element to your calculator. And let your customers add "
+"important dates and date ranges to their calculations."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:97
+msgid ""
+"Add a File upload element to set a module where the users may attach any "
+"type of file onto the calculator."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:54
+msgid ""
+"Add a floating button or a sticky banner to make viewing the calculator on "
+"your pages more engaging for users."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:91
+msgid ""
+"Add a group field element to your calculator. It lets you group fields "
+"together, show them based on user input, and make forms more interactive."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:78
+msgid ""
+"Add a Multi Range element and give different ranges independently. Give your "
+"customers more flexibility in their calculations."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:66
+msgid ""
+"Add a time picker element to your calculator. And let your customers choose "
+"the time for their appointments."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:109
+msgid ""
+"Add an Image dropdown element and engage the users by placing the dropdown "
+"with a set of images."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:415
+msgid "Add Condition"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:353
+msgid "Add condition"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:267
+msgid "Add Discount"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:340
+msgid "Add Fields"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:307
+msgid "Add fields from the sidebar to begin."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:338
+msgid "Add Form"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:419
+msgid "Add Link"
+msgstr ""
+
+#: includes/init.php:145
 #, php-format
 msgid "Add New %s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/modal.php:64
-msgid "Are you sure to delete this item?"
+#: includes/classes/CCBTranslations.php:237
+msgid "Add note"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:115
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:170
-msgid "Background-Color"
+#: includes/classes/CCBTranslations.php:333
+msgid "Add Section"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:109
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:164
-msgid "Border-Radius"
+#: includes/classes/CCBTranslations.php:208
+msgid "Add widget"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:90
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:145
-msgid "Box-shadow"
+#: includes/classes/CCBOrderController.php:408
+msgid "Added to cart successfully"
 msgstr ""
 
-#: backend/includes/admin/view/partials/info.php:2
-#: backend/includes/admin/view/partials/info.php:14
-msgid "Calculator created"
+#: includes/classes/CCBTranslations.php:47
+msgid "Addition (+)"
 msgstr ""
 
-#: backend/includes/admin/view/partials/info.php:6
-msgid "Calculator saved"
+#: includes/classes/CCBTranslations.php:324
+msgid "Additional Classes"
 msgstr ""
 
-#: backend/includes/admin/view/partials/info.php:22
-msgid "Changes saved"
+#: includes/classes/CCBTranslations.php:140
+#: includes/classes/CCBTranslations.php:427
+msgid "Affected by other fields"
 msgstr ""
 
-#: backend/includes/Controllers/STM_SettingsController.php:12
-#: backend/includes/admin/view/main.php:12
+#: includes/classes/CCBTranslations.php:450
+msgid "After"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:65
+msgid "After field"
+msgstr ""
+
+#: includes/functions.php:1055 includes/functions.php:1058
+#: includes/functions.php:1063
+msgid "ago"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:645
+#: templates/admin/general-settings/ai.php:4
+msgid "AI Formula"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:138
+#: includes/classes/CCBTranslations.php:220
+#: includes/classes/CCBTranslations.php:425
+msgid "All"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:24
+msgid "All dates"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:185
+msgid "All statuses"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:177
+msgid "All time"
+msgstr ""
+
+#: templates/admin/general-settings/share-quote-form.php:6
+msgid "Allow customers to send their ready quote via email to others."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:87
+msgid "Allowed limit is"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:229
+#: includes/classes/models/CalcOrders.php:1051
+msgid "Amount"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:42
+msgid ""
+"An extensive knowledge base and a playlist on our YouTube channel help "
+"explore plugin features."
+msgstr ""
+
+#: includes/functions.php:816 includes/classes/CCBSettingsData.php:839
+#: includes/classes/CCBBuilderAdminMenu.php:104
+#: includes/classes/CCBBuilderAdminMenu.php:105
+#: includes/classes/CCBBuilderAdminMenu.php:137
+#: includes/classes/CCBBuilderAdminMenu.php:138
+#: includes/classes/CCBTranslations.php:174
+#: includes/classes/CCBTranslations.php:364
+#: templates/admin/components/header.php:22
+msgid "Analytics"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:416
+msgid "AND"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:101
+msgid "And"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:103
+msgid "and"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:155
+msgid "Annual"
+msgstr ""
+
+#: templates/admin/settings/currency.php:49
+msgid "Apostrophe"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:697
+#: templates/admin/pages/welcome.php:78
+msgid "Appearance"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:339
+msgid "Applied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:96
+#: includes/classes/CCBTranslations.php:155
+msgid "Applied promo codes"
+msgstr ""
+
+#: includes/functions.php:985 includes/classes/CCBTranslations.php:95
+#: includes/classes/CCBTranslations.php:198
+#: includes/classes/CCBTranslations.php:306
+msgid "Apply"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:92
+msgid "Apply accent color to SVG icons"
+msgstr ""
+
+#: templates/admin/general-settings/currency.php:18
+msgid "Apply for all calculators"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:122
+#, php-format
+msgid "Are you sure to \"%s\" choosen Calculators?"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:277
+msgid "Are you sure to delete chosen discounts?"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:276
+msgid "Are you sure to delete this discount?"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:376
+msgid "Are you sure to delete this theme?"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:330
+msgid "Arrangement"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:442
+msgid "Arrow"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:253
+msgid "Assign a status for completed orders"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:252
+msgid "Assign an initial status to new orders"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:352
+msgid "At least one form must remain"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:245
+#: includes/classes/models/CalcOrders.php:986
+msgid "Attachments"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:138
+msgid "Auto backup (last 3 saves)"
+msgstr ""
+
+#: templates/admin/settings/send-form.php:5
+#: templates/admin/settings/form-manager.php:5
+#: templates/admin/general-settings/email.php:5
+#: templates/admin/general-settings/payment-gateway.php:5
+#: templates/admin/general-settings/email-template.php:5
+#: templates/admin/general-settings/share-quote-form.php:5
+#: templates/admin/general-settings/backup-settings.php:5
+#: templates/admin/general-settings/geolocation.php:5
+#: templates/admin/general-settings/invoice.php:5
+#: templates/admin/general-settings/captcha.php:5
+#: templates/admin/general-settings/ai.php:5
+msgid "Available in PRO version"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:113
+msgid "Back"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:157
+msgid "Background blur"
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1063
+msgid "Background color for uploaded file name"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:132
+msgid "Backup & changes restore"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:638
+msgid "Backup Settings"
+msgstr ""
+
+#: templates/admin/general-settings/backup-settings.php:4
+msgid "Backup settings"
+msgstr ""
+
+#: templates/admin/single-calc/modals/history.php:12
+msgid "Backup version"
+msgstr ""
+
+#: templates/admin/pages/global-settings.php:10
+#: templates/admin/single-calc/modals/condition.php:136
+msgid "Basic"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:160
+#: includes/helpers/CCBFieldsHelper.php:165
+msgid "Basic slider"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:449
+msgid "Before"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:64
+msgid "Before field"
+msgstr ""
+
+#: includes/gutenberg-block/build/block.json:1
+#: includes/gutenberg-block/src/block.json:1
+msgctxt "block description"
+msgid "Insert a calculator form you have created with Cost Calculator Builder."
+msgstr ""
+
+#: includes/gutenberg-block/build/block.json:1
+#: includes/gutenberg-block/src/block.json:1
+msgctxt "block title"
+msgid "Cost Calculator Builder"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:128
+msgid "Blur"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:64
+msgid "Boolean operator "
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:65
+msgid "Boolean operator ||"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:67
+msgid "Borders"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:441
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:103
+msgid "Bottom"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:395
+msgid "Brand Themes"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:358
+msgid "Builder"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:72
+msgid "Button border"
+msgstr ""
+
+#: templates/admin/components/pro-feature.php:6
+msgid "Buy now"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:388
+msgid "Calculation result"
+msgstr ""
+
+#: widgets/CCB_Elementor_Widget.php:98 includes/classes/CCBTranslations.php:256
+#: includes/classes/models/CalcOrders.php:1033
+msgid "Calculator"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:317
+msgid "Calculator admin data fetched successfully"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:1257
+msgid "Calculator configs saved successfully"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:91
+#: includes/classes/CCBCalculatorsHandler.php:161
+#: includes/classes/CCBCalculators.php:1225
+msgid "Calculator created successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:127
+msgid "Calculator Deleted"
+msgstr ""
+
+#: includes/classes/models/CalcOrders.php:980
+msgid "Calculator details"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:128
+msgid "Calculator Duplicated"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:285
+msgid "Calculator duplicated successfully"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:118
+msgid "Calculator edited successfully"
+msgstr ""
+
+#: includes/functions.php:975
+msgid "Calculator embed options"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:173
+msgid "Calculator List"
+msgstr ""
+
+#: includes/functions.php:988
+msgid "Calculator Shortcode"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:438
+msgid "Calculator Width"
+msgstr ""
+
+#: includes/functions.php:830 includes/classes/CCBSettingsData.php:827
+#: includes/classes/CCBBuilderAdminMenu.php:47
+#: includes/classes/CCBBuilderAdminMenu.php:48
+#: includes/classes/CCBTranslations.php:176
+#: includes/classes/CCBTranslations.php:362
+#: templates/admin/components/header.php:10
+#: templates/admin/pages/pro-features.php:171
+msgid "Calculators"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:235
+msgid "Calculators deleted successfully"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:27
+msgid "Calculators fetched successfully"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:202
+msgid "Calculators updated successfully"
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1052
+msgid "Calendar background color"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:42
+#: includes/classes/CCBTranslations.php:196
+#: includes/classes/CCBTranslations.php:239
+#: templates/admin/modal/create-new.php:25
+#: templates/admin/pages/categories.php:75
+#: templates/admin/single-calc/modals/payment-settings.php:125
+msgid "Cancel"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:13
+msgid "Capitalize"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:652
+#: templates/admin/general-settings/captcha.php:4
+msgid "Captcha"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:386
+msgid "Card"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:387
+msgid "Cash"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:144
+#: includes/classes/CCBTranslations.php:147
+#: includes/classes/models/CalcOrders.php:753
+msgid "Cash Payment"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:396
+msgid "Cash payment applied successfully"
+msgstr ""
+
+#: includes/classes/CCBBuilderAdminMenu.php:73
+#: includes/classes/CCBBuilderAdminMenu.php:74
+msgid "Categories"
+msgstr ""
+
+#: includes/classes/CCBCategory.php:72
+msgid "Category deleted successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:349
+msgid "Changes applied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:126
+msgid "Changes Saved"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:1327
+msgid "Changes successfully rolled back"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:295
+msgid "Character Limit"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:88
+msgid "characters"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:99
+msgid "characters max"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:188
+msgid "Charts"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:120
+#: includes/helpers/CCBFieldsHelper.php:125
+msgid "Checkbox"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:45
+msgid "Choose file"
+msgstr ""
+
+#: templates/admin/pages/go-pro-feature.php:240
+msgid "Choose the best option. Upgrade to Pro version just for $59"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:26
+msgid "Choose the day"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:153
+msgid "Choose the pricing plan for your business"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:254
+msgid "Clear"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:41
+msgid "Clear location"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:53
+msgid "Close bracket )"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:249
+msgid "Color"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:84
+msgid "Colors"
+msgstr ""
+
+#: templates/admin/settings/currency.php:47
+#: templates/admin/settings/currency.php:73
+msgid "Comma"
+msgstr ""
+
+#: includes/functions.php:866
+msgid "Community"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:146
+msgid "Complete"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:186
+msgid "Completed"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:429
+#: templates/admin/single-calc/modals/condition.php:24
+msgid "Condition"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:129
+msgid "Condition Link Saved"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:17
+msgid "Conditional system"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:682
+#: includes/classes/CCBTranslations.php:359
+msgid "Conditions"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:313
+msgid "Confirm email"
+msgstr ""
+
+#: templates/admin/settings/thank-you-page.php:12
+msgid "Confirmation Page"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:157
+msgid "Contact Form 7"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:87
+msgid "Container"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:70
+msgid "Container border"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:109
+msgid "Container margin (px)"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:110
+msgid "Container padding (px)"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:56
+msgid "Container shadow"
+msgstr ""
+
+#: widgets/CCB_VC.php:46
+msgid "Content"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:123
+#: includes/classes/CCBTranslations.php:280
+msgid "Copied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:281
+msgid "Copy code"
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:85
+msgid "Cost breakdown in summary"
+msgstr ""
+
+#: includes/functions.php:792 includes/classes/CCBBuilderAdminMenu.php:36
+#: includes/classes/CCBBuilderAdminMenu.php:37
+#: templates/admin/components/header.php:59
+#: templates/admin/pages/pro-features.php:201
+#: templates/admin/pages/go-pro.php:132
 msgid "Cost Calculator"
 msgstr ""
 
 #. Name of the plugin
+#: widgets/CCB_Elementor_Widget.php:44 widgets/CCB_VC.php:44
 msgid "Cost Calculator Builder"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-menu.php:3
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:170
+#: cost-calculator-builder.php:147
+msgid ""
+"Cost Calculator Builder Pro plugin update required. We added new features, "
+"and need to update your plugin to the latest version!"
+msgstr ""
+
+#: includes/admin/support-page-integration.php:42
+msgid "Cost Calculator Help Center"
+msgstr ""
+
+#: includes/functions.php:1077
+msgid "Cost Calculator Pro Features"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:235
+#: templates/admin/pages/pro-features.php:304
+msgid "Cost Calculator Pro!"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:217
+msgid "Could not delete calculator, please try again!"
+msgstr ""
+
+#: includes/classes/CCBCategory.php:62
+msgid "Could not delete category, please try again!"
+msgstr ""
+
+#: includes/classes/CCBCalculatorTemplates.php:140
+msgid "Could not delete template, please try again!"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:146
+#: includes/classes/CCBCalculatorsHandler.php:288
+#: includes/classes/CCBCalculators.php:1211
+msgid "Could not duplicate calculator, please try again!"
+msgstr ""
+
+#: includes/classes/CCBCalculatorTemplates.php:243
+msgid "Could not lock templates"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:1295
+msgid "Could not rollback settings, please try again!"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:1241
+msgid "Could not save calculator config, please try again!"
+msgstr ""
+
+#: includes/classes/CCBCalculatorTemplates.php:214
+msgid "Could not send code to email!"
+msgstr ""
+
+#: includes/classes/CCBCalculatorTemplates.php:169
+msgid "Could not toggle favorite, please try again!"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:78
+msgid "Country code "
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:677
+#: includes/classes/CCBTranslations.php:273
 msgid "Create"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:3
-msgid "Create Cost Calculator"
+#: templates/admin/pages/welcome.php:37
+msgid ""
+"Create a calculator by dragging & dropping elements. Apply conditions with "
+"multiple totals to get dynamic and accurate results."
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-menu.php:13
+#: templates/admin/settings/send-form.php:11
+#: templates/admin/settings/form-manager.php:11
+msgid "Create a custom order form that perfectly fits your business needs."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:272
+msgid "Create a new discount from scratch"
+msgstr ""
+
+#: includes/functions.php:842
+msgid "Create Calculator"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:18
+msgid ""
+"Create detailed and practical forms with fields that adapt based on "
+"conditions. Your customers interact only with what they need."
+msgstr ""
+
+#: templates/admin/pages/welcome.php:12
+msgid ""
+"Create freely powerful and nice-looking cost estimation forms on your "
+"website."
+msgstr ""
+
+#: templates/admin/pages/categories.php:28
+msgid "Create new"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:30
+msgid ""
+"Create order forms in your calculator. They can get more information about "
+"your clients by filling in the form."
+msgstr ""
+
+#: includes/functions.php:983 includes/classes/CCBTranslations.php:166
+msgid "Create Page"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:115
+msgid ""
+"Create several calculators on any page of your website. With this, you can "
+"give more tailored experiences for your users."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:48
+msgid ""
+"Create step-by-step calculators and break down the calculator into several "
+"pages. This makes navigation for users easier."
+msgstr ""
+
+#: templates/admin/single-calc/modals/quick-tour-start.php:15
+msgid "Create your own custom calculator and add it to your website."
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:541
+#: includes/classes/CCBSettingsData.php:601
+#: templates/admin/settings/currency.php:6
+#: templates/admin/general-settings/currency.php:6
+#: templates/admin/single-calc/modals/payment-settings.php:35
+#: templates/admin/single-calc/modals/payment-settings.php:68
+#: templates/admin/single-calc/modals/payment-settings.php:107
+msgid "Currency"
+msgstr ""
+
+#: templates/admin/settings/currency.php:29
+#: templates/admin/general-settings/currency.php:32
+msgid "Currency Position"
+msgstr ""
+
+#: templates/admin/settings/currency.php:23
+#: templates/admin/general-settings/currency.php:26
+msgid "Currency Sign"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:184
 msgid "Custom"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:62
-msgid "Customize Form"
+#: templates/admin/settings/send-form.php:4
+#: templates/admin/settings/form-manager.php:4
+msgid "Custom Order Form"
 msgstr ""
 
-#: backend/includes/admin/view/partials/modal.php:65
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:33
+#: templates/admin/pages/pro-features.php:126
+msgid "Custom webhooks"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:103
+msgid "Customization"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:397
+msgid "Customize"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:81
+msgid ""
+"Customize the calculator's appearance effortlessly with intuitive design "
+"options"
+msgstr ""
+
+#: templates/admin/general-settings/email.php:6
+msgid ""
+"Customize the email from the Contact form with settings such as Email, "
+"Subject, and Button Text."
+msgstr ""
+
+#: templates/admin/general-settings/email-template.php:6
+msgid "Customize your emails from the Contact form to match your brand style."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:175
+msgid "Dashboard"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:50
+msgid "Dashed"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:223
+#: includes/classes/models/CalcOrders.php:1027
+#: templates/admin/single-calc/modals/condition.php:230
+msgid "Date"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:369
+msgid "Date and Time"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:180
+#: includes/helpers/CCBFieldsHelper.php:185
+msgid "Date picker"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:59
+msgid "Date picker element"
+msgstr ""
+
+#: includes/functions.php:1063
+msgid "day"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:38
+msgid "day(s)"
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1053
+msgid "Days Background Color"
+msgstr ""
+
+#: templates/admin/settings/currency.php:69
+#: templates/admin/general-settings/currency.php:72
+msgid "Decimal Separator"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:244
+#: templates/admin/single-calc/modals/condition.php:359
+#: templates/admin/single-calc/modals/payment-settings.php:120
 msgid "Delete"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:27
+#: includes/classes/CCBTranslations.php:242
+msgid "Delete order from database"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:353
+msgid "Delete selected form?"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:199
+msgid "Deleted"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:274
+msgid "Deleted successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:422
+msgid "Deleting a Space will also remove all its Conditions."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:318
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:167
+msgid "Description"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:115
+msgid "Description position"
+msgstr ""
+
+#: templates/admin/single-calc/modals/modal-preview.php:3
+msgid "Desktop Preview"
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:66
+msgid "Details expanded by default"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:37
+msgid "Developer Oriented"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:268
+msgid "Discount name"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:270
+msgid "Discount Period"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:692
+#: includes/classes/CCBTranslations.php:360
+msgid "Discounts"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:23
+msgid "Discounts feature"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:278
+#: includes/helpers/CCBFieldsHelper.php:283
+msgid "Divider"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:49
+msgid "Division (/)"
+msgstr ""
+
+#: templates/admin/modal/create-new.php:2
+msgid "Do you Want To Save Current Calculator?"
+msgstr ""
+
+#: includes/functions.php:879 templates/admin/components/header.php:98
+msgid "Documentation"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:266
+#: templates/admin/single-calc/modals/payment-settings.php:128
+msgid "Done"
+msgstr ""
+
+#: templates/admin/modal/create-new.php:18
+msgid "Dont save & Create New"
+msgstr ""
+
+#: templates/admin/settings/currency.php:48
+#: templates/admin/settings/currency.php:74
+msgid "Dot"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:49
+msgid "Dotted"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:52
+msgid "Double"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:246
+msgid "Download all"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:241
+msgid "Download attachments"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:350
+msgid "Draft form created. Click Apply to save"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:404
+msgid "Drag option"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:332
+msgid "Drag widgets here"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:80
+msgid "Dropdown"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:85
+msgid "Dropdown list"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:275
+msgid "Duplicated successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:100
 msgid "Edit"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:50
+#: includes/init.php:147
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-menu.php:8
-msgid "Existing"
+#: includes/classes/CCBTranslations.php:303
+msgid "Edit Field"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:29
-msgid "Existing Calculators"
+#: templates/admin/single-calc/modals/condition.php:6
+msgid "Edit Link"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:25
-msgid "Font-Size"
+#: includes/classes/CCBTranslations.php:316
+msgid "Element name"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:14
-msgid "H-Container"
+#: includes/classes/CCBTranslations.php:319
+msgid "Element Width (%)"
+msgstr ""
+
+#: includes/widget.php:14
+msgid ""
+"Elementor CCB Widgets is not working because you are using an old version of "
+"Elementor."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:365
+#: templates/admin/pages/welcome.php:64
+msgid "Elements"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:108
+#: includes/classes/CCBTranslations.php:224
+#: includes/classes/models/CalcOrders.php:1021
+msgid "Email"
+msgstr ""
+
+#: templates/admin/settings/texts.php:80
+msgid "Email format message"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:104
+msgid "Email Quote"
+msgstr ""
+
+#: includes/classes/CCBUpdatesCallbacks.php:371
+msgid "Email Quote Successfully Sent!"
+msgstr ""
+
+#: templates/admin/settings/texts.php:86
+msgid "Email required message"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:631
+msgid "Email Template"
+msgstr ""
+
+#: templates/admin/general-settings/email-template.php:4
+msgid "Email template"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:240
+msgid "Emailed to"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:361
+msgid "Embed"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:156
+msgid "Embed Calculator"
+msgstr ""
+
+#: includes/functions.php:981 includes/classes/CCBTranslations.php:157
+msgid "Embed manually"
+msgstr ""
+
+#: includes/functions.php:977 includes/classes/CCBTranslations.php:159
+msgid "Embed to existing page"
+msgstr ""
+
+#: includes/functions.php:979 includes/classes/CCBTranslations.php:161
+msgid "Embed to new page"
+msgstr ""
+
+#: includes/functions.php:980 includes/classes/CCBTranslations.php:162
+#: includes/classes/CCBTranslations.php:163
+msgid "Embed your calculator into a newly created page."
+msgstr ""
+
+#: includes/functions.php:978 includes/classes/CCBTranslations.php:160
+#: includes/classes/CCBTranslations.php:164
+msgid "Embed your calculator into an existing page."
+msgstr ""
+
+#: includes/functions.php:10 includes/functions.php:110
+#: includes/classes/CCBCalculators.php:1363
+msgid "empty name"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:195
+msgid "Enable all"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:133
+msgid "Enable automatic backup and restore changes made in your calculator."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:297
+msgid "Enable Confirmation"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:57
+msgid ""
+"Enable payment methods and efficiently manage orders with our streamlined "
+"system."
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:178
+msgid "End"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:286
+msgid "Ended"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:158
+msgid ""
+"Enhance functionality by integrating with Contact Form 7. This integration "
+"helps you create the best customer experience."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:145
+msgid ""
+"Ensure the security and reject internet bots by enabling ReCaptcha. Add a "
+"popular service providing anti-abuse security to protect your website."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:325
+msgid "Enter additional classes"
+msgstr ""
+
+#: templates/admin/pages/categories.php:91
+msgid "Enter Category slug"
+msgstr ""
+
+#: templates/admin/pages/categories.php:85
+msgid "Enter category title"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:69
+msgid "Enter Currency"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:36
+#: templates/admin/single-calc/modals/payment-settings.php:108
+msgid "Enter currency"
+msgstr ""
+
+#: templates/admin/settings/currency.php:24
+#: templates/admin/general-settings/currency.php:27
+msgid "Enter currency sign"
+msgstr ""
+
+#: templates/admin/general-settings/currency.php:64
+msgid "Enter decimals"
+msgstr ""
+
+#: templates/admin/settings/currency.php:61
+msgid "Enter decimals count"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:423
+msgid "Enter field name"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:96
+msgid "Enter key ID"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:292
+msgid "Enter label"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:51
+msgid "Enter Merchant code"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:107
+#: templates/admin/settings/texts.php:37 templates/admin/settings/texts.php:81
+#: templates/admin/settings/texts.php:87 templates/admin/settings/texts.php:93
+#: templates/admin/settings/texts.php:99 templates/admin/settings/texts.php:105
+msgid "Enter message"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:421
+msgid "Enter name"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:167
+msgid "Enter page name"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:294
+msgid "Enter placeholder"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:63
+msgid "Enter Private Key"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:57
+msgid "Enter Public Key"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:24
+msgid "Enter public key"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:30
+#: templates/admin/single-calc/modals/payment-settings.php:102
+msgid "Enter secret key"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:136
+#: includes/classes/CCBTranslations.php:327
+msgid "Enter title"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:436
+msgid "Enter width"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:381
+msgid "Enter your promo code"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:91
+msgid "Error Color"
+msgstr ""
+
+#: templates/admin/settings/texts.php:7
+msgid "Error message in calculator"
+msgstr ""
+
+#: templates/admin/settings/texts.php:30
+msgid "Error messages in calculator"
+msgstr ""
+
+#: templates/admin/settings/texts.php:51 templates/admin/settings/texts.php:74
+msgid "Error messages in Order Forms"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:77
+msgid "Example: "
+msgstr ""
+
+#: templates/admin/pages/welcome.php:111
+msgid "Facebook Community"
+msgstr ""
+
+#: includes/classes/CCBContactFormSeven.php:35
+msgid "Failed to load contact form content"
+msgstr ""
+
+#: templates/admin/pages/go-pro-feature.php:246
+msgid "Features"
+msgstr ""
+
+#: templates/admin/components/header.php:108
+msgid "Feedback"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:130
+msgid "Field & button height (px)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:317
+msgid "Field label"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:107
+msgid "Field side indent"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:108
+msgid "Field spacing (px)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:336
+msgid "Fields"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:176
+msgid "Fields & buttons text"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:71
+msgid "Fields border"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:141
+msgid "File format is not supported."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:30
+msgid "File size is too big"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:220
+#: includes/helpers/CCBFieldsHelper.php:225
+msgid "File upload"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:96
+msgid "File upload element"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:39
+msgid "file(s)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:135
+msgid "Find Element"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:452
+msgid "Finish & Exit"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:435
+msgid "Footer Position"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:283
+msgid "For total price"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:284
+msgid "Forever"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:345
+msgid "Form applied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:348
+msgid "Form created and saved"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:347
+msgid "Form created, saved and applied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:355
+msgid "Form deleted"
+msgstr ""
+
+#: includes/classes/models/CalcOrders.php:974
+msgid "Form details"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:351
+msgid "Form duplicated"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:90
+msgid "Form fields"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:566
+#: includes/classes/CCBTranslations.php:337
+msgid "Form Manager"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:341
+msgid "Form name cannot be empty"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:241
+#: includes/helpers/CCBFieldsHelper.php:246
+msgid "Formula"
+msgstr ""
+
+#: templates/admin/pages/go-pro-feature.php:247
+msgid "Free"
+msgstr ""
+
+#: templates/admin/pages/go-pro-feature.php:237
+msgid "Free vs Pro"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:251
+#: templates/admin/pages/pro-features.php:320
+msgid "Frequent updates"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:249
+msgid "From"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:750
+msgid "General settings data"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:70
+msgid "Generate accurate quotations and offer PDF download or email delivery."
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:666
+#: includes/helpers/CCBFieldsHelper.php:231
+#: includes/helpers/CCBFieldsHelper.php:236
+#: templates/admin/general-settings/geolocation.php:4
+msgid "Geolocation"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:71
+msgid "Geolocation element"
+msgstr ""
+
+#: includes/admin/support-page-integration.php:86
+msgid "Get Cost Calculator and Enjoy PRO Features"
+msgstr ""
+
+#: templates/admin/pages/go-pro-feature.php:262
+msgid "Get Cost Calculator Pro"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:266
+#: templates/admin/pages/pro-features.php:335
+msgid "Get Now"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:223
+msgid "Get now"
+msgstr ""
+
+#: templates/admin/general-settings/payment-gateway.php:6
+msgid "Get payments integration in Cost Calculator Pro."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:447
+msgid "Get PRO"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:120
+msgid "Get Pro 10% Off"
+msgstr ""
+
+#: templates/admin/pages/global-settings.php:47
+msgid "Global setting"
+msgstr ""
+
+#: includes/functions.php:854 includes/classes/CCBSettingsData.php:851
+#: includes/classes/CCBBuilderAdminMenu.php:83
+#: includes/classes/CCBBuilderAdminMenu.php:84
+#: templates/admin/components/header.php:28
+#: templates/admin/pages/pro-features.php:183
+msgid "Global Settings"
+msgstr ""
+
+#: templates/admin/settings/currency.php:12
+msgid "Global settings applied"
+msgstr ""
+
+#: templates/admin/settings/currency.php:15
+msgid "Go to Settings"
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:146
+msgid "Grand Total Title"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:174
+msgid "Grand totals"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:53
+msgid "Groove"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:269
+msgid "Group"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:90
+msgid "Group element"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:274
+msgid "Group Field"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:371
+msgid "Grouping"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:290
+msgid "GUIDE"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:378
+msgid "Have a promo code ?"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:91
+msgid "Have a promo code?"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:434
+msgid "Header Position"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:163
+msgid "Header text"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:393
+msgid "Headphones"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:398
+msgid "Hello Templates"
+msgstr ""
+
+#: templates/admin/components/header.php:83
+msgid "Help"
+msgstr ""
+
+#: includes/classes/CCBBuilderAdminMenu.php:114
+#: includes/classes/CCBBuilderAdminMenu.php:115
+#: includes/classes/CCBBuilderAdminMenu.php:164
+#: includes/classes/CCBBuilderAdminMenu.php:165
+msgid "Help Center"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:95
+msgid "Help Desk"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:444
+#: includes/classes/appearance/CCBAppearanceDataStore.php:58
+msgid "Hidden"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:321
+msgid "Hidden by Default"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:97
+#: includes/classes/CCBTranslations.php:204
+#: includes/classes/CCBTranslations.php:379
+msgid "Hide"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:162
+msgid "Hide calculator title"
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1051
+msgid "Highlight Color"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:409
+msgid "Hint"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:27
+msgid "Horizontal"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:136
+msgid "Horizontal max-width (px)"
+msgstr ""
+
+#: includes/functions.php:1058
+msgid "hour"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:200
+msgid "Hourly"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:446
+msgid "How does it work?"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:288
+msgid "How it works"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:292
+msgid "How to Build a Calculator"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:11
+#: templates/admin/single-calc/modals/payment-settings.php:12
+msgid "How to integrate payments"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:250
+msgid "HTML"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:255
+msgid "HTML element"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:367
+msgid "HTML Widget"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:366
+msgid "HTML Widgets"
 msgstr ""
 
 #. Author URI of the plugin
@@ -127,185 +1778,2080 @@ msgstr ""
 msgid "https://wordpress.org/plugins/cost-calculator-builder/"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:6
+#: templates/admin/pages/categories.php:35
 msgid "ID"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:38
-msgid "Import Calculators"
+#: includes/classes/CCBTranslations.php:63
+msgid "If else operator"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:96
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:151
-msgid "Inset Box-Shadow"
+#: includes/classes/CCBTranslations.php:62
+msgid "If operator"
 msgstr ""
 
-#: backend/includes/admin/view/partials/info.php:18
-msgid "Item deleted"
+#: templates/admin/settings/currency.php:13
+msgid "If you want to set up a specific calculator, please go to"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:8
+#: includes/helpers/CCBFieldsHelper.php:130
+#: includes/helpers/CCBFieldsHelper.php:135
+msgid "Image checkbox"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:90
+#: includes/helpers/CCBFieldsHelper.php:95
+msgid "Image dropdown"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:108
+msgid "Image dropdown element"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:110
+#: includes/helpers/CCBFieldsHelper.php:115
+msgid "Image radio"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:426
+msgid "Impact othe fields"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:139
+msgid "Impact other fields"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:403
+msgid "Import completed"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:400
+msgid "Import failed: there is an error with the file."
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:293
+msgid "in WordPress with No Code"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:32
+msgid "Incorrect email format"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:55
+msgid "Inset"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:7
+msgid "Integration"
+msgstr ""
+
+#: templates/admin/pages/global-settings.php:30
+msgid "Integrations"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:209
+msgid "Interactions"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:98
+#: includes/classes/CCBOrderController.php:446
+#: includes/classes/CCBOrderController.php:460
+#: includes/classes/CCBOrderController.php:632
+#: includes/classes/CCBOrderController.php:680
+#: includes/classes/CCBOrderController.php:711
+#: includes/classes/CCBOrderController.php:808
+#: includes/classes/CCBOrderController.php:842
+#: includes/classes/CCBOrderController.php:880
+#: includes/classes/CCBOrderController.php:922
+#: includes/classes/CCBOrderController.php:959
+#: includes/classes/CCBOrderController.php:995
+#: includes/classes/CCBOrderController.php:1055
+#: includes/classes/CCBOrderController.php:1108
+msgid "Invalid data"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:79
+msgid "Invalid email"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:113
+#: includes/classes/CCBCalculatorsHandler.php:312
+msgid "Invalid input"
+msgstr ""
+
+#: includes/classes/CCBContactFormSeven.php:23
+msgid "Invalid JSON format"
+msgstr ""
+
+#: includes/classes/CCBContactFormSeven.php:27
+msgid "Invalid or missing contact form ID"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:424
+msgid "Invalid payment method"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:81
+msgid "Invalid phone number"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:80
+msgid "Invalid url"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:132
+msgid "Items successfully deleted"
+msgstr ""
+
+#: includes/functions.php:1052
+msgid "just now"
+msgstr ""
+
+#: widgets/CCB_VC.php:32
+msgid "Keep empty"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:720
+msgid "Key updated successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:391
+msgid "Keyboard"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:291
 msgid "Label"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:4
-msgid "Loading"
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:165
+msgid "Label text (form labels)"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:59
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:78
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:133
+#: includes/classes/CCBTranslations.php:181
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:180
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:182
+msgid "Last 90 days"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:256
+msgid "Last Update:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:183
+msgid "Last year"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:430
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:145
+msgid "Layout"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:448
+msgid "Learn More"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:141
+msgid "Learn more."
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:109
+#: templates/admin/settings/currency.php:33
+#: templates/admin/general-settings/currency.php:36
+msgid "Left"
+msgstr ""
+
+#: templates/admin/settings/currency.php:35
+#: templates/admin/general-settings/currency.php:38
+msgid "Left with space"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:85
+msgid ""
+"Let your customers calculate costs for several items or people in a single "
+"form with a Repeater element."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:121
+msgid ""
+"Let your customers get a detailed invoice with costs for services after the "
+"calculation. They will be able to download, print, or send an invoice via "
+"email."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:72
+msgid ""
+"Let your customers use their current location or choose start and end points "
+"to calculate distance and cost."
+msgstr ""
+
+#: templates/admin/general-settings/invoice.php:6
+msgid "Let your users download the summary of their calculations in PDF."
+msgstr ""
+
+#: templates/admin/general-settings/geolocation.php:6
+msgid "Let your users share their location or choose the pickup location"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:127
+msgid ""
+"Let your website do things automatically so you save lots of time and effort."
+" Make apps or services share information with calculator webhooks in real "
+"time."
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:160 templates/admin/pages/go-pro.php:236
+msgid "Lifetime"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:79
+msgid "Live"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:15
+msgid "Lowercase"
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1050
+msgid "Main Color"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:36
+msgid "Main Features"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:211
+#: includes/classes/CCBSettingsData.php:435
+msgid "Make order"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:290
+msgid "Make this field required"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:158
+msgid "Makes the calculator background color transparent with a blur effect."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:12
+msgid ""
+"Manage orders and view payment details for paid ones on the dashboard. Track,"
+" operate, and confirm your customers’ orders."
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1055
 msgid "Margin"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:7
+#: includes/classes/CCBTranslations.php:56
+msgid "Math.abs(x)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:57
+msgid "Math.ceil(x) returns the value of x rounded up to its nearest integer:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:60
+msgid ""
+"Math.floor(x) returns the value of x rounded down to its nearest integer:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:59
+msgid ""
+"Math.max(x, y) returns the value of x rounded down to its nearest integer:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:58
+msgid ""
+"Math.min(x, y) returns the value of x rounded down to its nearest integer:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:54
+msgid "Math.pow(x, y) returns the value of x to the power of y:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:61
+msgid "Math.round(x) returns the value of x rounded to its nearest integer:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:55
+msgid "Math.sqrt(x) returns the square root of x:"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:86
+msgid "Max"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:34
+msgid "Max value must be greater than min value"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:437
+msgid "Max Width (px)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:109
+msgid "Message"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:85
+msgid "Min"
+msgstr ""
+
+#: includes/functions.php:1055
+msgid "minute"
+msgstr ""
+
+#: templates/admin/single-calc/modals/modal-preview.php:4
+msgid "Mobile Preview"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:74
+msgid "Mode"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:394
+msgid "Monitor"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:202
+msgid "Monthly"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:221
+msgid "More"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:32
+msgid "Most Popular"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:392
+msgid "Mouse"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:170
+#: includes/helpers/CCBFieldsHelper.php:175
+msgid "Multi range"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:77
+msgid "Multi range element"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:51
+msgid "Multiplication (*)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:298
+msgid "Multiselect"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:396
+msgid "My Themes"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:101
+#: includes/classes/CCBTranslations.php:225
+#: includes/classes/models/CalcOrders.php:1015
 msgid "Name"
 msgstr ""
 
-#: backend/includes/admin/view/partials/info.php:10
-msgid "Name field is empty"
+#: templates/admin/settings/texts.php:92
+msgid "Name required message"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:17
-msgid "Name:"
+#: includes/classes/CCBTranslations.php:432
+msgid "Navigation Buttons"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:49
+#: includes/init.php:146
 #, php-format
 msgid "New %s"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:56
+#: templates/admin/pages/welcome.php:16
+msgid "New Form"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:204
+msgid "New Order"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:433
+msgid "New order"
+msgstr ""
+
+#: includes/init.php:153
 #, php-format
 msgid "No %s found in Trash."
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:55
+#: includes/init.php:152
 #, php-format
 msgid "No %s found."
 msgstr ""
 
-#: backend/helpers/helper.php:123
+#: widgets/CCB_VC.php:39
 msgid "No calculator was found"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:53
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:84
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:139
+#: includes/classes/CCBTranslations.php:124
+msgid "No calculators were selected"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:344
+msgid "No Conditions Yet"
+msgstr ""
+
+#: includes/classes/CCBContactFormSeven.php:17
+msgid "No content provided"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:278
+msgid "No discounts"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:304
+msgid "No editor available for this field type."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:137
+msgid "No elements on  canvas"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:402
+msgid "No import data is available."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:230
+msgid "No orders found"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:33
+#: includes/classes/CCBTranslations.php:143
+#: includes/classes/CCBTranslations.php:151
+#: includes/classes/CCBTranslations.php:152
+#: includes/classes/models/CalcOrders.php:752
+#: includes/classes/models/CalcOrders.php:776
+msgid "No Payment"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:424
+msgid "No results found"
+msgstr ""
+
+#: includes/classes/CCBFrontController.php:259
+#: includes/classes/CCBFrontController.php:379
+msgid "No selected calculator"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:16
+#: includes/classes/appearance/CCBAppearanceDataStore.php:57
+msgid "None"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:901
+#: includes/classes/CCBOrderController.php:938
+msgid "Note not found"
+msgstr ""
+
+#: includes/classes/models/CalcOrders.php:992
+msgid "Notes"
+msgstr ""
+
+#: templates/admin/settings/currency.php:59
+#: templates/admin/general-settings/currency.php:62
+msgid "Number of Decimals"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:112
+msgid "off"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:197
+#: includes/classes/CCBTranslations.php:255
+msgid "OK"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:52
+msgid "Open bracket ("
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:44
+msgid "Open map"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:67
+msgid "Operator less than"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:68
+msgid "Operator less than equal"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:66
+msgid "Operator more than"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:69
+msgid "Operator more than equal"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:70
+msgid "Operator not equal"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:71
+msgid "Operator strict equal"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:408
+#: templates/admin/single-calc/modals/condition.php:67
+#: templates/admin/single-calc/modals/condition.php:204
+#: templates/admin/single-calc/modals/condition.php:265
+#: templates/admin/single-calc/modals/condition.php:279
+#: templates/admin/single-calc/modals/condition.php:313
+msgid "Option"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:407
+msgid "Option image"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:20
+msgid "option is required"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:314
+#: templates/admin/single-calc/modals/condition.php:76
+msgid "option(s) selected"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:410
+msgid "Options"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:21
+msgid "options are required"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:72
+#: templates/admin/single-calc/modals/condition.php:209
+#: templates/admin/single-calc/modals/condition.php:284
+#: templates/admin/single-calc/modals/condition.php:318
+msgid "options selected"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:102
+msgid "Or"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:40
+msgid "Order created"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:832
+msgid "Order deleted successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:213
+msgid "Order Details Settings"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:559
+#: includes/classes/CCBSettingsData.php:623
+msgid "Order Form"
+msgstr ""
+
+#: templates/admin/general-settings/email.php:4
+#: templates/admin/pages/pro-features.php:29
+msgid "Order form"
+msgstr ""
+
+#: templates/admin/settings/send-form.php:7
+#: templates/admin/settings/form-manager.php:7
+msgid ""
+"Order form for the calculator helps you collect and process customer orders. "
+"Add fields for contact information, shipping addresses, reward cards, and "
+"biometric data. Choose custom elements like text area, dropdown, radio "
+"button and more. You can adjust the length and layout and change the "
+"appearance of the fields."
+msgstr ""
+
+#: includes/classes/models/CalcOrders.php:1009
+msgid "Order ID"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:56
+msgid "Order Management"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:641
+#: includes/classes/CCBOrderController.php:824
+#: includes/classes/CCBOrderController.php:1076
+msgid "Order not found"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:236
+msgid "Order note"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:865
+msgid "Order note created successfully"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:946
+msgid "Order note deleted successfully"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:909
+msgid "Order note updated successfully"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:655
+msgid "Order status updated successfully"
+msgstr ""
+
+#: includes/functions.php:802 includes/classes/CCBSettingsData.php:833
+#: includes/classes/CCBSettingsData.php:860
+#: includes/classes/CCBBuilderAdminMenu.php:93
+#: includes/classes/CCBBuilderAdminMenu.php:94
+#: includes/classes/CCBBuilderAdminMenu.php:125
+#: includes/classes/CCBBuilderAdminMenu.php:126
+#: includes/classes/CCBTranslations.php:211
+#: includes/classes/CCBTranslations.php:219
+#: includes/classes/CCBTranslations.php:363
+#: templates/admin/components/header.php:16
+#: templates/admin/components/header.php:38
+#: templates/admin/pages/pro-features.php:177
+msgid "Orders"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:11
+msgid "Orders dashboard"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:985
+msgid "Orders deleted successfully"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:494
+msgid "Orders fetched successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:235
+msgid "Orders settings"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:738
+msgid "Orders settings restored successfully"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:718
+msgid "Orders settings saved successfully"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:1024
+msgid "Orders status updated successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:370
+msgid "Other"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:189
+msgid "Others"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:56
+msgid "Outset"
+msgstr ""
+
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1056
 msgid "Padding"
 msgstr ""
 
-#: backend/helpers/helper.php:265 backend/helpers/helper.php:426
-msgid "Pal"
+#: templates/admin/pages/pro-features.php:47
+msgid "Page breaker"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:54
+#: includes/classes/CCBTranslations.php:191
+msgid "Page settings"
+msgstr ""
+
+#: includes/functions.php:986
+msgid "pages selected"
+msgstr ""
+
+#: includes/init.php:151
 #, php-format
 msgid "Parent %s:"
 msgstr ""
 
-#: backend/helpers/helper.php:265 backend/helpers/helper.php:426
-msgid "Pay"
+#: includes/classes/CCBTranslations.php:226
+#: includes/classes/models/CalcOrders.php:1039
+msgid "Payment"
 msgstr ""
 
-#: backend/helpers/helper.php:262 backend/helpers/helper.php:423
+#: templates/admin/settings/payment-gateway.php:11
+msgid "Payment gateway"
+msgstr ""
+
+#: templates/admin/general-settings/payment-gateway.php:4
+msgid "Payment Gateways"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:384
 msgid "Payment Methods"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:137
-msgid "Please drag & drop calculator elements here"
+#: includes/classes/CCBSettingsData.php:584
+#: includes/classes/CCBSettingsData.php:659
+msgid "Payments"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:45
+#: includes/classes/CCBTranslations.php:149
+#: includes/classes/CCBTranslations.php:385
+#: includes/classes/models/CalcOrders.php:754
+msgid "PayPal"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:41
+msgid "PayPal integration"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:399
+msgid "Paypal payment applied successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:390
+msgid "PDF Download"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:608
+#: templates/admin/general-settings/invoice.php:4
+msgid "PDF Entries"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:120
+msgid "PDF entries"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:1121
+msgid "PDF settings fetched successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:145
+#: includes/classes/CCBTranslations.php:187
+msgid "Pending"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:335
+msgid "per page"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:192 templates/admin/pages/go-pro.php:199
+msgid "per year"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:239
+msgid "Period"
+msgstr ""
+
+#: templates/admin/settings/texts.php:98
+msgid "Phone required message"
+msgstr ""
+
+#: widgets/CCB_VC.php:47
+msgid "Place Cost Calculator Builder"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:293
+msgid "Placeholder"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:133
+msgid "Please choose at least one value"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:89
+msgid "Please enter a valid email address"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:90
+msgid "Please enter a valid URL"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:17
+msgid "Please select correct date range values"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:16
+msgid "Please select the second date"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:18
+msgid "Please select the second time"
+msgstr ""
+
+#: cost-calculator-builder.php:146
+msgid "Please update Cost Calculator Builder plugin!"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:51
+msgid "Plugin Documentation"
+msgstr ""
+
+#: includes/init.php:142
 msgctxt "post type singular name"
 msgid "Calc"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:47
-msgid "Premium Add-on"
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:192
+msgid "Preloader icon"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:22
+#: templates/admin/pages/pro-features.php:243
+#: templates/admin/pages/pro-features.php:312
+msgid "Premium features"
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:68
+#: templates/admin/settings/total-summary.php:87
+#: templates/admin/settings/total-summary.php:109
+#: templates/admin/settings/total-summary.php:132
 msgid "Preview"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:7
-msgid "Project Name"
+#: templates/admin/single-calc/modals/history.php:4
+msgid "Previous version"
 msgstr ""
 
-#: backend/helpers/helper.php:275 backend/helpers/helper.php:436
-msgid "Purchase"
+#: includes/classes/CCBTranslations.php:296
+msgid "Primary Email"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:179
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:187
+#: includes/classes/CCBTranslations.php:142
+msgid "Primary mean of communication"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:259
+#: templates/admin/pages/pro-features.php:328
+msgid "Priority ticket support"
+msgstr ""
+
+#: templates/admin/pages/go-pro-feature.php:248
+msgid "Pro"
+msgstr ""
+
+#: includes/classes/CCBBuilderAdminMenu.php:156
+#: includes/classes/CCBBuilderAdminMenu.php:157
+msgid "Pro Features"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:94
+#: includes/classes/CCBTranslations.php:282
+msgid "Promo code"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:92
+msgid "Promo code does not exist"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:93
+msgid "Promo code is already applied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:288
+msgid "Promocode copied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:232
+msgid "Promote your products or services, and new orders will appear soon"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:323
+msgid "Properties"
+msgstr ""
+
+#: templates/admin/general-settings/captcha.php:6
+msgid "Protect your website by adding security forms."
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:80
+msgid "px"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:150
+#: includes/helpers/CCBFieldsHelper.php:155
+msgid "Quantity field"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:69
+msgid "Quotations"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:100
+#: includes/helpers/CCBFieldsHelper.php:105
+msgid "Radio select"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:81
+msgid "Radius"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:299
+msgid "Range Date"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:300
+msgid "Range Time"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:150
+#: includes/classes/models/CalcOrders.php:751
+msgid "Razorpay"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:95
+msgid "Razorpay key ID"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:405
+msgid "Razorpay payment applied successfully"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:101
+msgid "Razorpay secret key"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:10
+msgid "Read our documentation about getting paid from your website."
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:5
+msgid "Ready calculator templates"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:144
+msgid "reCaptcha"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:50
+msgid "Remainder (%)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:405
+msgid "Remove option"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:413
+msgid "Remove period"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:260
+msgid "Repeater"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:84
+msgid "Repeater element"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:265
+msgid "Repeater Field"
+msgstr ""
+
+#: templates/admin/components/header.php:79
+msgid "Request feature"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:320
+msgid "Required"
+msgstr ""
+
+#: templates/admin/settings/texts.php:36
+msgid "Required field message"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:431
+msgid "Reset"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:247
+msgid "Reset defaults"
+msgstr ""
+
+#: templates/admin/single-calc/modals/history.php:18
+msgid "Restore"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:210
+msgid "Revenue"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:54
+msgid "Ridge"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:440
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:97
+#: templates/admin/settings/currency.php:34
+#: templates/admin/general-settings/currency.php:37
+msgid "Right"
+msgstr ""
+
+#: templates/admin/settings/currency.php:36
+#: templates/admin/general-settings/currency.php:39
+msgid "Right with space"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:238
+#: templates/admin/general-settings/currency.php:86
+#: templates/admin/pages/categories.php:76
+#: templates/admin/single-calc/modals/condition.php:362
 msgid "Save"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:53
+#: templates/admin/modal/create-new.php:12
+msgid "Save & Create new"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:43
+msgid "Save location"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:151
+msgid ""
+"Seamlessly integrate your site with WooCommerce. Cost Calculator ensures "
+"secure and convenient transactions for you and your customers."
+msgstr ""
+
+#: includes/init.php:150
 #, php-format
 msgid "Search %s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:8
-msgid "Short Code"
+#: includes/classes/CCBTranslations.php:356
+msgid "Search for a field"
 msgstr ""
 
-#: backend/helpers/helper.php:269 backend/helpers/helper.php:430
+#: includes/classes/CCBTranslations.php:110
+msgid "Select"
+msgstr ""
+
+#: includes/functions.php:611
+msgid "select"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:113
+msgid "Select action"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:265
+msgid "Select all"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:134
+msgid "Select an image"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:39
+#: templates/admin/single-calc/modals/condition.php:59
+msgid "Select any"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:125
+msgid "Select bulk action"
+msgstr ""
+
+#: widgets/CCB_Elementor_Widget.php:91 widgets/CCB_VC.php:51
+msgid "Select calculator"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:27
+msgid "Select condition"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:23
+#: includes/classes/CCBTranslations.php:312
+msgid "Select Date"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:22
+msgid "Select Date Range"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:406
+msgid "Select image"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:315
+msgid "Select item"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:418
+msgid "Select items"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:38
+#: templates/admin/single-calc/modals/condition.php:58
+#: templates/admin/single-calc/modals/condition.php:79
+#: templates/admin/single-calc/modals/condition.php:212
+#: templates/admin/single-calc/modals/condition.php:287
+#: templates/admin/single-calc/modals/condition.php:321
+msgid "Select option"
+msgstr ""
+
+#: includes/functions.php:987
+msgid "Select Pages"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:190
+#: includes/classes/CCBTranslations.php:412
+msgid "Select period"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:82
+msgid "Select value"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:83
+msgid "Select values"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:207
+msgid "Select widget"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:228
+msgid "Selected"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:368
+msgid "Selection"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:258
+msgid "Send"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:257
+msgid "Send To Email"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:259
+msgid "Separate several emails with commas"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:25
+msgid "Set discount period"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:103
+msgid ""
+"Set guidelines for user data entry to ensure correct formatting and accurate "
+"calculations for fields like name, email, and URL."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:331
+msgid "SET UP"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:24
+msgid ""
+"Set up discounts and create promo codes for your customers. Choose start and "
+"end dates for sales and run limited or ongoing discounts."
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:21
+msgid "Set up the summary section and choose additional values to display."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:417
+msgid "Set Value"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:51
+msgid "Set value"
+msgstr ""
+
+#: templates/admin/pages/global-settings.php:44
+msgid "Setting menu"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:687
+#: includes/classes/CCBTranslations.php:445
+msgid "Settings"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:399
+msgid "Settings saved, but theme changes were not saved"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:782
+msgid "Settings updated successfully"
+msgstr ""
+
+#: templates/admin/settings/currency.php:13
+msgid "Settings → Currency"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:114
+msgid "Several forms on a page"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:53
+msgid "Shadows"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:388
+msgid "Share PDF"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:615
+#: templates/admin/general-settings/share-quote-form.php:4
+msgid "Share Quote Form"
+msgstr ""
+
+#: includes/functions.php:989
+msgid "Shortcode copied successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:98
+#: includes/classes/CCBTranslations.php:380
+msgid "Show"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:80
+#: includes/classes/CCBCalculators.php:433
+msgid "Show after field"
+msgstr ""
+
+#: includes/classes/CCBCalculators.php:79
+#: includes/classes/CCBCalculators.php:432
+msgid "Show before field"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:322
+msgid "Show in Grand Total"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:127
+msgid "Sizes"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:451
+msgid "Skip"
+msgstr ""
+
+#: templates/admin/single-calc/modals/quick-tour-start.php:29
+msgid "Skip this and don't show again"
+msgstr ""
+
+#: templates/admin/pages/categories.php:41
+#: templates/admin/pages/categories.php:90
+msgid "Slug"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:205
+msgid "Small/Large"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:51
+msgid "Solid"
+msgstr ""
+
+#: templates/admin/components/notice-mobile.php:6
+msgid ""
+"Some features may not be available on mobile. Please visit from Desktop "
+"computer"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:428
+#: templates/admin/settings/currency.php:50
+msgid "Space"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:420
+msgid "Spaces"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:104
+msgid "Spacing & Positions"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:155
+msgid "Start"
+msgstr ""
+
+#: templates/admin/single-calc/modals/quick-tour-start.php:19
+msgid "Start Quick Tour"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:227
+#: includes/classes/models/CalcOrders.php:1045
+msgid "Status"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:250
+msgid "Status name"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:648
+#: includes/classes/CCBOrderController.php:1016
+msgid "Status not found"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:233
+msgid "Status settings"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:600
+msgid "Statuses updated successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:328
+msgid "Sticky"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:553
+#: templates/admin/pages/pro-features.php:53
+msgid "Sticky calculator"
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:107
+#: templates/admin/settings/total-summary.php:128
+msgid "Sticky Summary block"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:148
+#: includes/classes/models/CalcOrders.php:755
 msgid "Stripe"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:35
+msgid "Stripe integration"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:402
+msgid "Stripe payment applied successfully"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:23
+msgid "Stripe public key"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:29
+msgid "Stripe secret key"
 msgstr ""
 
 #. Author of the plugin
 msgid "StylemixThemes"
 msgstr ""
 
-#: backend/helpers/helper.php:249 backend/helpers/helper.php:279
-#: backend/helpers/helper.php:412 backend/helpers/helper.php:440
-msgid "Submit"
+#: includes/classes/CCBTranslations.php:389
+msgid "Submit Order"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:47
-msgid "Text-shadow"
+#: includes/classes/CCBSettingsData.php:212
+#: includes/classes/CCBSettingsData.php:436
+msgid "Submit order"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/listing-page.php:43
-msgid "There are no calculators yet"
+#: includes/classes/CCBTranslations.php:382
+msgid "Subtotal"
 msgstr ""
 
-#: backend/includes/admin/view/main.php:46
-msgid "This feature is part of"
+#: includes/classes/CCBTranslations.php:48
+msgid "Subtraction (-)"
 msgstr ""
 
-#: backend/includes/Controllers/STM_Rest_Api_Callbacks.php:153
-msgid "Total Descriptions"
+#: includes/classes/CCBEmbedCalculator.php:117
+msgid "Success"
 msgstr ""
 
-#: backend/helpers/helper.php:164 backend/helpers/helper.php:332
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:48
-#: backend/includes/admin/view/partials/tab-pages/create-page.php:89
+#: includes/classes/CCBTranslations.php:15
+#: includes/classes/CCBTranslations.php:121
+#: templates/admin/settings/total-summary.php:147
+msgid "Summary"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:535
+#: templates/admin/settings/total-summary.php:18
+msgid "Summary block "
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:11
+msgid ""
+"Summary Block settings are now editable inside the calculator builder. "
+"Simply select the block as you do with other elements."
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:31
+msgid "Summary details"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:169
+msgid "Summary header"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:433
+msgid "Summary Position"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:171
+msgid "Summary text"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:439
+msgid "Summary Width"
+msgstr ""
+
+#: templates/admin/components/header.php:102
+msgid "Support"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:141
+msgid "Supported file formats: JPG, PNG"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:140
+#: includes/helpers/CCBFieldsHelper.php:145
+msgid "Switch toggle"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:234
+msgid "Table settings"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:761
+msgid "Table settings restored successfully"
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:687
+msgid "Table settings saved successfully"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:383
+msgid "Tax"
+msgstr ""
+
+#: includes/classes/CCBCalculatorTemplates.php:157
+msgid "Template deleted successfully"
+msgstr ""
+
+#: includes/classes/CCBBuilderAdminMenu.php:63
+#: includes/classes/CCBBuilderAdminMenu.php:64
+msgid "Templates"
+msgstr ""
+
+#: includes/classes/CCBCalculatorsHandler.php:50
+msgid "Templates fetched successfully"
+msgstr ""
+
+#: templates/admin/settings/texts.php:104
+msgid "Terms & Conditions required message"
+msgstr ""
+
+#: templates/admin/single-calc/modals/payment-settings.php:78
+msgid "Test"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:272
+msgid "Tested up to:"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:88
+msgid "Text color"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:200
+#: includes/helpers/CCBFieldsHelper.php:205
+msgid "Text field"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:271
+msgid "There are no discounts yet"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:74
+msgid "There is only one form left and it can't be deleted"
+msgstr ""
+
+#: templates/admin/components/pro-feature.php:5
+msgid "This feature is part of Premium Add-on"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:19
+#: includes/classes/CCBTranslations.php:130
+msgid "This field is required"
+msgstr ""
+
+#: templates/admin/settings/currency.php:43
+#: templates/admin/general-settings/currency.php:46
+msgid "Thousands Separator"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:190
+#: includes/helpers/CCBFieldsHelper.php:195
+msgid "Time picker"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:65
+msgid "Time picker element"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:248
+#: includes/classes/CCBTranslations.php:326
+#: templates/admin/pages/categories.php:38
+#: templates/admin/pages/categories.php:84
+msgid "Title"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:374
+msgid "Title changes applied"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:343
+msgid "Title updated. Click Apply to save changes"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:256
+msgid "To"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:27
+msgid "To date must be greater than from date"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:75
+msgid ""
+"To delete this field, enable the 'Primary mean of communication' option in "
+"another email field."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:28
+msgid "To value must be greater than from value"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:178
+msgid "Today"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:357
+msgid "Toggle sidebar"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:443
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:91
+msgid "Top"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:102
+#: includes/classes/CCBTranslations.php:111
+#: includes/classes/CCBTranslations.php:243
+msgid "Total"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:377
 msgid "Total Summary"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:11
-msgid "V-Container"
+#: includes/classes/appearance/CCBAppearanceDataStore.php:31
+msgid "Two columns"
 msgstr ""
 
-#: backend/helpers/post_type/cost-calc.php:51
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:137
+msgid "Two columns max-width (px)"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:206
+#: templates/admin/pages/categories.php:44
+msgid "Type"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:106
+msgid "Type your Email"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:311
+msgid "Type your email"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:105
+#: includes/classes/CCBTranslations.php:310
+msgid "Type your name"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:309
+msgid "Type your phone"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:308
+msgid "Type your text"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:159
+msgid "Typography"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:346
+msgid "Unable to apply changes"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:373
+msgid "Unable to apply title changes"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:289
+msgid "Unable to copy promocode"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:354
+msgid "Unable to delete form"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:401
+msgid "Unable to load import totals."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:375
+msgid "Unable to save customized theme"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:342
+msgid "Unable to update form name"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:233
+#: templates/admin/pages/pro-features.php:302
+msgid "Unlock all pro features"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:117
+msgid "Unlock more extra features, unlimited form and more"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:279
+msgid "Untitled"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:287
+msgid "Upcoming"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:305
+msgid "Update"
+msgstr ""
+
+#: includes/widget.php:16
+msgid "Update Elementor Now"
+msgstr ""
+
+#: cost-calculator-builder.php:149
+msgid "Update Plugin"
+msgstr ""
+
+#: includes/functions.php:893 includes/classes/CCBBuilderAdminMenu.php:147
+#: includes/classes/CCBBuilderAdminMenu.php:148
+#: templates/admin/components/header.php:89
+#: templates/admin/pages/pro-features.php:222
+msgid "Upgrade"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:194
+msgid "Upgrade now"
+msgstr ""
+
+#: includes/admin/support-page-integration.php:87
+msgid ""
+"Upgrade now and unlock multi-step forms, conditional logic, file uploads, "
+"and advanced styling options. Create smarter, more interactive calculators "
+"that fit your business."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:193
+msgid ""
+"Upgrade now to unlock insights, track users, optimize sales, and grow your "
+"revenue."
+msgstr ""
+
+#: templates/admin/pages/welcome.php:118
+msgid ""
+"Upgrade to Cost Calculator Pro for essential features: pro elements, "
+"conditions, contact form, payment methods, PDF entries, and field "
+"customization to make them required."
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:14
+msgid "Uppercase"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:269
+msgid "Usage/Limit"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:19
+msgid "Use a Template"
+msgstr ""
+
+#: includes/functions.php:982 includes/classes/CCBTranslations.php:158
+#: includes/classes/CCBTranslations.php:165
+msgid "Use a WordPress shortcode to embed the calculator into any place."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:231
+msgid "Use less strict filters"
+msgstr ""
+
+#: includes/helpers/CCBFieldsHelper.php:210
+#: includes/helpers/CCBFieldsHelper.php:215
+msgid "Validated form"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:102
+msgid "Validated form element"
+msgstr ""
+
+#: templates/admin/single-calc/modals/condition.php:35
+#: templates/admin/single-calc/modals/condition.php:55
+#: templates/admin/single-calc/modals/condition.php:128
+msgid "Value"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:37
+msgid "Value can't be greater than max value"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:36
+msgid "Value can't be less than min value"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:84
+msgid "Value must be between"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:35
+msgid "Value must be between min and max values"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:411
+msgid "Values"
+msgstr ""
+
+#: templates/admin/components/header.php:61
+#: templates/admin/pages/pro-features.php:203
+msgid "Version"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:245
+msgid "Version:"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceDataStore.php:23
+msgid "Vertical"
+msgstr ""
+
+#: includes/classes/appearance/presets/CCBPresetGenerator.php:135
+msgid "Vertical max-width (px)"
+msgstr ""
+
+#: templates/admin/single-calc/modals/quick-tour-start.php:22
+msgid "Video Tutorial"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:41
+msgid "Video Tutorials and Documentation"
+msgstr ""
+
+#: includes/init.php:148
 #, php-format
 msgid "View %s"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:30
-msgid "Weight/Style"
+#: templates/admin/pages/go-pro.php:250
+msgid "View Changelog"
 msgstr ""
 
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:73
-#: backend/includes/admin/view/partials/tab-pages/custom-page.php:128
+#: includes/classes/CCBTranslations.php:212
+msgid "Views"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:547
+msgid "Warning messages"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:47
+msgid "Watch Tutorials"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:299
+msgid "Watch Video"
+msgstr ""
+
+#: includes/functions.php:976
+msgid "We can help embed your calculator with just a few clicks!"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:590
+#: templates/admin/settings/webhooks.php:11
+msgid "Webhooks"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:201
+msgid "Weekly"
+msgstr ""
+
+#: templates/admin/pages/welcome.php:9
+msgid "Welcome to Cost Calculator Plugin for WordPress"
+msgstr ""
+
+#: templates/admin/single-calc/modals/quick-tour-start.php:12
+msgid "Welcome to Cost Calculator!"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:845
+#: includes/classes/CCBBuilderAdminMenu.php:55
+#: includes/classes/CCBBuilderAdminMenu.php:56
+msgid "What's New"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:189
+msgid "Widgets"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:334
+#: includes/classes/old_custom_fields/CCBCustomFields.php:1049
 msgid "Width"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:302
+msgid "Width (columns)"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:234
+#: templates/admin/pages/pro-features.php:303
+msgid "with"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:6
+msgid ""
+"With hundreds of calculator templates to choose from, you can find the "
+"perfect fit for your business. So you can create customized forms quickly "
+"and easily."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:154
+msgid "Woo"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:578
+#: templates/admin/settings/woo-checkout.php:14
+msgid "Woo Checkout"
+msgstr ""
+
+#: includes/classes/CCBSettingsData.php:572
+msgid "Woo Products"
+msgstr ""
+
+#: templates/admin/settings/woo-products.php:14
+msgid "Woo products"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:153
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/classes/models/CalcOrders.php:750
+msgid "Woocommerce"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:150
+msgid "WooCommerce checkout"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:222
+msgid "WooCommerce Orders"
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:264
+msgid "Wordpress Version:"
 msgstr ""
 
 #. Description of the plugin
 msgid ""
 "WP Cost Calculator helps you to build any type of estimation forms on a few "
 "easy steps. The plugin offers its own calculation builder."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:31
+msgid "Wrong file format"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:29
+msgid "Wrong file url"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:129
+msgid "X"
+msgstr ""
+
+#: includes/classes/appearance/CCBAppearanceTypeGenerator.php:130
+msgid "Y"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:203
+msgid "Yearly"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:179
+msgid "Yesterday"
+msgstr ""
+
+#: includes/functions.php:1060
+msgid "yesterday"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:131
+msgid "You are going to delete order"
+msgstr ""
+
+#: includes/classes/CCBEmbedCalculator.php:10
+#: includes/classes/CCBEmbedCalculator.php:49
+#: includes/classes/CCBEmbedCalculator.php:94
+#: includes/classes/CCBOrderController.php:476
+#: includes/classes/CCBOrderController.php:514
+#: includes/classes/CCBOrderController.php:615
+#: includes/classes/CCBOrderController.php:666
+#: includes/classes/CCBOrderController.php:697
+#: includes/classes/CCBOrderController.php:728
+#: includes/classes/CCBOrderController.php:751
+#: includes/classes/CCBOrderController.php:812
+#: includes/classes/CCBOrderController.php:846
+#: includes/classes/CCBOrderController.php:884
+#: includes/classes/CCBOrderController.php:926
+#: includes/classes/CCBOrderController.php:963
+#: includes/classes/CCBOrderController.php:999
+#: includes/classes/CCBOrderController.php:1059
+#: includes/classes/CCBOrderController.php:1115
+#: includes/classes/CCBContactFormSeven.php:8
+#: includes/classes/CCBCalculatorsHandler.php:18
+#: includes/classes/CCBCalculatorsHandler.php:41
+#: includes/classes/CCBCalculatorsHandler.php:69
+#: includes/classes/CCBCalculatorsHandler.php:102
+#: includes/classes/CCBCalculatorsHandler.php:131
+#: includes/classes/CCBCalculatorsHandler.php:176
+#: includes/classes/CCBCalculatorsHandler.php:212
+#: includes/classes/CCBCalculatorsHandler.php:246
+#: includes/classes/CCBCalculatorsHandler.php:301
+#: includes/classes/CCBCalculatorsHandler.php:327
+#: includes/classes/CCBExportImport.php:19
+#: includes/classes/CCBExportImport.php:53
+#: includes/classes/CCBExportImport.php:74
+#: includes/classes/CCBCalculators.php:96
+#: includes/classes/CCBCalculators.php:131
+#: includes/classes/CCBCalculators.php:160
+#: includes/classes/CCBCalculators.php:192
+#: includes/classes/CCBCalculators.php:411
+#: includes/classes/CCBCalculators.php:493
+#: includes/classes/CCBCalculators.php:616
+#: includes/classes/CCBCalculators.php:636
+#: includes/classes/CCBCalculators.php:655
+#: includes/classes/CCBCalculators.php:703
+#: includes/classes/CCBCalculators.php:732
+#: includes/classes/CCBCalculators.php:763
+#: includes/classes/CCBCalculators.php:881
+#: includes/classes/CCBCalculators.php:915
+#: includes/classes/CCBCalculators.php:931
+#: includes/classes/CCBCalculators.php:960
+#: includes/classes/CCBCalculators.php:995
+#: includes/classes/CCBCalculators.php:1048
+#: includes/classes/CCBCalculators.php:1076
+#: includes/classes/CCBCalculators.php:1104
+#: includes/classes/CCBCalculators.php:1138
+#: includes/classes/CCBCalculators.php:1169
+#: includes/classes/CCBCalculators.php:1199
+#: includes/classes/CCBCalculators.php:1237
+#: includes/classes/CCBCalculators.php:1290
+#: includes/classes/CCBCalculators.php:1398
+#: includes/classes/CCBCalculators.php:1427
+#: includes/classes/CCBCalculators.php:1487
+#: includes/classes/CCBCalculators.php:1520
+#: includes/classes/CCBCalculators.php:1552
+#: includes/classes/CCBCalculators.php:1586
+#: includes/classes/CCBCalculatorTemplates.php:42
+#: includes/classes/CCBCalculatorTemplates.php:105
+#: includes/classes/CCBCalculatorTemplates.php:135
+#: includes/classes/CCBCalculatorTemplates.php:173
+#: includes/classes/CCBCalculatorTemplates.php:209
+#: includes/classes/CCBCalculatorTemplates.php:238
+#: includes/classes/CCBCategory.php:11 includes/classes/CCBCategory.php:56
+#: includes/classes/CCBCategory.php:82 includes/classes/CCBCategory.php:103
+#: includes/classes/CCBForms.php:13 includes/classes/CCBForms.php:27
+#: includes/classes/CCBForms.php:50 includes/classes/CCBForms.php:82
+#: includes/classes/CCBForms.php:110 includes/classes/CCBForms.php:150
+#: includes/classes/CCBForms.php:185
+#: includes/classes/CCBDiscountController.php:14
+#: includes/classes/CCBDiscountController.php:133
+#: includes/classes/CCBDiscountController.php:262
+#: includes/classes/CCBDiscountController.php:323
+#: includes/classes/CCBDiscountController.php:384
+#: includes/classes/CCBDiscountController.php:413
+msgid "You are not allowed to run this action"
+msgstr ""
+
+#: templates/admin/general-settings/ai.php:6
+msgid "You can generate formula for different calculators with AI helper."
+msgstr ""
+
+#: templates/admin/general-settings/backup-settings.php:6
+msgid ""
+"You can restore  up to last 3 saved  changes, Each save creates a backup"
+msgstr ""
+
+#: templates/admin/pages/pro-features.php:139
+msgid ""
+"You can restore the last changes in case of any mistakes. Back up the last "
+"three saves in the calculator."
+msgstr ""
+
+#: templates/admin/pages/go-pro.php:237
+#, php-format
+msgid ""
+"You get <a href=\"%1$s\"><span %2$s>1 year</span> updates and support</a> "
+"from the date of purchase. We offer 14 days Money Back Guarantee based on <a "
+"href=\"%1$s\">Refund Policy</a>."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:344
+msgid "You have unsaved changes. Click OK to save, or Cancel to discard."
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:372
+msgid ""
+"You have unsaved title changes. Click OK to apply changes, or Cancel to "
+"discard."
+msgstr ""
+
+#: includes/classes/CCBOrderController.php:393
+msgid "Your order has been placed"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:329
+#: templates/admin/settings/total-summary.php:55
+msgid "Zero values in Orders, PDF Entries, Emails"
+msgstr ""
+
+#: templates/admin/settings/total-summary.php:44
+msgid "Zero values in summary list"
+msgstr ""
+
+#: includes/classes/CCBTranslations.php:192
+msgid "🔒 Analytics is available in the Pro version"
 msgstr ""
